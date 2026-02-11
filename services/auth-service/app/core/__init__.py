@@ -23,6 +23,6 @@ EN: Centralized configuration, security, and utilities
 VI: Cấu hình tập trung, bảo mật và tiện ích
 """
 
-from .config import Settings, get_settings
+from app.core.config import Settings, get_settings
 
 __all__ = ["Settings", "get_settings"]

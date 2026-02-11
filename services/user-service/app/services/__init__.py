@@ -18,5 +18,5 @@ GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 """
 # File Path: services/user-service/app/services/__init__.py
 
-from .user_service import UserService
-from .feedback_service import FeedbackService
+from app.services.user_service import UserService
+from app.services.feedback_service import FeedbackService

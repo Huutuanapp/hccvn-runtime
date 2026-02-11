@@ -34,7 +34,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.core.config import get_settings
 
-router = APIRouter(prefix="/explain", tags=["Explainability"])
+router = APIRouter(prefix="/api/explain", tags=["Explainability"])
 
 
 @router.get("/{trace_id}")

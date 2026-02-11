@@ -30,11 +30,11 @@ Status: NEW FILE
 
 # Import (EN): Export key AI helper classes for convenient access
 # Import (VI): Xuất các lớp AI chính để truy cập thuận tiện
-from .document_analyzer import DocumentAnalyzer
-from .procedure_classifier import ProcedureClassifier
-from .legal_mapper import LegalMapper
-from .workflow_trainer import WorkflowTrainer
-from .data_extractor import DataExtractor
+from app.services.ai.document_analyzer import DocumentAnalyzer
+from app.services.ai.procedure_classifier import ProcedureClassifier
+from app.services.ai.legal_mapper import LegalMapper
+from app.services.ai.workflow_trainer import WorkflowTrainer
+from app.services.ai.data_extractor import DataExtractor
 
 __all__ = [
     "DocumentAnalyzer",

@@ -21,7 +21,7 @@ import imaplib
 from typing import Callable
 from email.message import Message
 
-from ..settings import get_settings
+from app.core.settings import get_settings
 
 settings = get_settings()
 

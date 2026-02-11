@@ -62,16 +62,5 @@ python-jose[cryptography]==3.3.0
 # structlog: Structured logging for Python
 structlog==24.1.0
 
-# Testing (Development)
-pytest==7.4.4
-pytest-asyncio==0.23.3
-pytest-cov==4.1.0
-httpx==0.26.0  # For testing async requests
-
-# Code Quality (Development)
-black==23.12.1
-flake8==7.0.0
-mypy==1.8.0
-
 # Data processing
 pandas>=2.2.0

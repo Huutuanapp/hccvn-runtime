@@ -18,7 +18,7 @@ GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 """
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from .settings import get_settings
+from app.core.settings import get_settings
 
 settings = get_settings()
 engine = create_engine(settings.DATABASE_URL, future=True)

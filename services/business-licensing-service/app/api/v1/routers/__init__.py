@@ -21,10 +21,10 @@ File: services/business-licensing-service/app/api/v1/routers/__init__.py
 Purpose: V1 routers for UC-01 through UC-04 API endpoints
 """
 
-from . import uc01_registration
-from . import uc02_amendment
-from . import uc03_termination
-from . import uc04_authorization
+from app.api.v1.routers import uc01_registration
+from app.api.v1.routers import uc02_amendment
+from app.api.v1.routers import uc03_termination
+from app.api.v1.routers import uc04_authorization
 
 __all__ = [
     "uc01_registration",

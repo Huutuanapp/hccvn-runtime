@@ -197,7 +197,7 @@ async def root():
 
 
 # Health check (liveness probe)
-@app.get("/health", tags=["health"])
+@app.get("/health", tags=["health"], include_in_schema=False)
 async def health():
     """
     EN: Liveness probe endpoint (Kubernetes)
@@ -213,7 +213,7 @@ async def health():
 
 
 # Prometheus metrics endpoint
-@app.get("/metrics", tags=["observability"])
+@app.get("/metrics", tags=["observability"], include_in_schema=False)
 async def metrics():
     """
     EN: Prometheus metrics endpoint for monitoring
@@ -241,7 +241,7 @@ def _generate_latest():
 
 
 # Readiness check (readiness probe)
-@app.get("/ready", tags=["health"])
+@app.get("/ready", tags=["health"], include_in_schema=False)
 async def readiness():
     """
     EN: Readiness probe endpoint (Kubernetes)

@@ -41,9 +41,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from core.logging import get_logger
-from core.config import get_settings
-from api.routes import router as sandbox_router
+from app.core.logging import get_logger
+from app.core.config import get_settings
+from app.api.routes import router as sandbox_router
 
 settings = get_settings()
 logger = get_logger("agent-sandbox")

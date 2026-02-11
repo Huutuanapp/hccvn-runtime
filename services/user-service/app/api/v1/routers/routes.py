@@ -29,8 +29,8 @@ VI:
 
 from fastapi import APIRouter
 
-from .users import router as users_router
-from .health import router as health_router
+from app.api.v1.routers.users import router as users_router
+from app.api.v1.routers.health import router as health_router
 
 router = APIRouter(prefix="/api/v1")
 

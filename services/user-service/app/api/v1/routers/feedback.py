@@ -36,7 +36,7 @@ from uuid import UUID
 from datetime import datetime
 
 from app.core.deps import get_current_user_id
-from app.core.db.session import get_db
+from app.core.database import get_db
 from app.schemas.feedback import (
     FeedbackCreateRequest,
     FeedbackResponse,

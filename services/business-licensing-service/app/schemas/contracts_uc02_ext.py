@@ -34,7 +34,7 @@ from datetime import datetime, date
 from pydantic import BaseModel, Field, field_validator, model_validator, ConfigDict
 from decimal import Decimal
 from enum import Enum
-from .contracts_uc01_ext import (
+from app.schemas.contracts_uc01_ext import (
     SubmissionMethod,
     AuthenticationMethod,
     AuthenticationData,

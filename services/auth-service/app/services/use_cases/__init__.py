@@ -19,6 +19,6 @@ GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 APPLICATION LAYER – Use cases for auth workflows
 DDD: Coordinates domain services, handles DB via repositories, no business logic
 """
-from .register_user_use_case import RegisterUserUseCase
+from app.services.use_cases.register_user_use_case import RegisterUserUseCase
 
 __all__ = ["RegisterUserUseCase"]

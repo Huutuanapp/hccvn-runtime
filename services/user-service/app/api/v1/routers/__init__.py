@@ -18,5 +18,5 @@ GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 """
 # File Path: services/user-service/app/api/v1/routers/__init__.py
 
-from . import users
-from . import health
+from app.api.v1.routers import users
+from app.api.v1.routers import health

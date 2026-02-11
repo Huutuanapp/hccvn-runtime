@@ -39,6 +39,11 @@ from app.core.utils.trace import get_or_create_trace_id, TRACE_HEADER
 
 router = APIRouter(prefix="/api/route", tags=["Proxy"])
 
+# EN: Placeholder routers for procedure/intake paths referenced by app.main
+# VI: Router placeholder cho duong dan procedure/intake tham chieu trong app.main
+procedures_router = APIRouter(prefix="/api/procedures", tags=["Procedures"])
+intake_router = APIRouter(prefix="/api/intake", tags=["Intake"])
+
 
 @router.post("/")
 async def route_request(request: Request):

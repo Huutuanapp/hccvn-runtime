@@ -23,10 +23,10 @@ EN: Password hashing, JWT tokens, email delivery, TOTP 2FA
 VI: Băm mật khẩu, token JWT, gửi email, TOTP 2FA
 """
 
-from .password_service import hash_password, verify_password, validate_password_strength
-from .jwt_service import create_access_token, create_refresh_token, verify_token
-from .email_service import send_activation_email, send_password_reset_email
-from .otp_service import TOTPService
+from app.services.password_service import hash_password, verify_password, validate_password_strength
+from app.services.jwt_service import create_access_token, create_refresh_token, verify_token
+from app.services.email_service import send_activation_email, send_password_reset_email
+from app.services.otp_service import TOTPService
 
 __all__ = [
     "hash_password",

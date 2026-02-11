@@ -1,5 +1,5 @@
 # ============================================
-# File: hccvn-runtime/services/agent-sandbox/app/adapters/openapi_reader.py
+# File: hccvn-runtime/services/agent-sandbox/app/services/adapters/openapi_reader.py
 # Description (EN):
 # Module source file.
 # Description (VI):
@@ -17,7 +17,7 @@
 GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 """
 """
-File Path: services/agent-sandbox/app/adapters/openapi_reader.py
+File Path: services/agent-sandbox/app/services/adapters/openapi_reader.py
 
 Purpose (EN):
 Adapter to read OpenAPI specification from gateway service
@@ -31,8 +31,8 @@ Truy cập CHỈ ĐỌC - chỉ tìm nạp và phân tích spec
 import httpx
 import json
 from typing import Dict, Any, Optional
-from core.config import get_settings
-from core.logging import get_logger
+from app.core.config import get_settings
+from app.core.logging import get_logger
 
 logger = get_logger("openapi-reader")
 logger.service = "openapi-reader"

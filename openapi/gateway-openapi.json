@@ -1,0 +1,241 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "gateway-service",
+    "description": "Gateway for HCCVN-AI services",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login",
+        "description": "User login\n\nPOST /api/auth/login\nBody: {\"email\": \"user@example.com\", \"password\": \"password\"}\nResponse: {\"access_token\": \"...\", \"token_type\": \"bearer\", \"expires_in\": 3600}",
+        "operationId": "login_api_auth_login_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Register",
+        "description": "User registration\n\nPOST /api/auth/register\nBody: {\"email\": \"...\", \"password\": \"...\", \"full_name\": \"...\"}\nResponse: {\"user\": {...}, \"access_token\": \"...\"}",
+        "operationId": "register_api_auth_register_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Refresh Token",
+        "description": "Refresh access token\n\nPOST /api/auth/refresh\nBody: {\"refresh_token\": \"...\"}\nResponse: {\"access_token\": \"...\", \"token_type\": \"bearer\"}",
+        "operationId": "refresh_token_api_auth_refresh_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Current User",
+        "description": "Get current user profile (requires auth)\n\nGET /api/auth/me\nHeaders: Authorization: Bearer <token>\nResponse: {\"id\": \"...\", \"email\": \"...\", \"full_name\": \"...\", \"roles\": [...]}",
+        "operationId": "get_current_user_api_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/.well-known/jwks.json": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Jwks",
+        "description": "Get JSON Web Key Set for JWT verification\n\nGET /api/auth/.well-known/jwks.json\nResponse: {\"keys\": [{...}]}",
+        "operationId": "get_jwks_api_auth__well_known_jwks_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/health": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Health",
+        "description": "Auth proxy health check (no forwarding)",
+        "operationId": "health_api_auth_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/route/": {
+      "post": {
+        "tags": [
+          "Proxy"
+        ],
+        "summary": "Route Request",
+        "description": "EN:\nForward request body to Agent Router `/route` endpoint.\n\nVI:\nChuy\u1ec3n ti\u1ebfp request body sang endpoint `/route` c\u1ee7a Agent Router.",
+        "operationId": "route_request_api_route__post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/explain/{trace_id}": {
+      "get": {
+        "tags": [
+          "Explainability"
+        ],
+        "summary": "Explain Trace",
+        "description": "EN: Explain decision flow by trace_id.\nVI: Gi\u1ea3i tr\u00ecnh lu\u1ed3ng quy\u1ebft \u0111\u1ecbnh theo trace_id.",
+        "operationId": "explain_trace_api_explain__trace_id__get",
+        "parameters": [
+          {
+            "name": "trace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

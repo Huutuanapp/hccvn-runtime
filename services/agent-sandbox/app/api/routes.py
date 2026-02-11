@@ -38,10 +38,10 @@ from fastapi import APIRouter, HTTPException, Query
 from typing import Optional, Dict, Any, List
 from pydantic import BaseModel
 
-from adapters.openapi_reader import OpenAPIReader
-from adapters.audit_reader import AuditReader
-from handlers.decision_simulator import DecisionSimulator
-from core.logging import get_logger
+from app.services.adapters.openapi_reader import OpenAPIReader
+from app.services.adapters.audit_reader import AuditReader
+from app.services.handlers.decision_simulator import DecisionSimulator
+from app.core.logging import get_logger
 
 logger = get_logger("sandbox-routes")
 logger.service = "sandbox-routes"

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Tuple
 from hashlib import sha256
 
-from .settings import get_settings
+from app.core.settings import get_settings
 
 settings = get_settings()
 

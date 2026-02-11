@@ -30,10 +30,10 @@ Status: NEW FILE
 
 # Import (EN): Export service classes for convenient imports across the app
 # Import (VI): Xuất các lớp dịch vụ để import thuận tiện trong ứng dụng
-from .storage_service import StorageService
-from .document_service import DocumentService
-from .ai_analysis_service import AIAnalysisService
-from .workflow_service import WorkflowService
+from app.services.storage_service import StorageService
+from app.services.document_service import DocumentService
+from app.services.ai_analysis_service import AIAnalysisService
+from app.services.workflow_service import WorkflowService
 
 __all__ = [
     "StorageService",

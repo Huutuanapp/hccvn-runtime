@@ -23,8 +23,8 @@ EN: FastAPI routers for authentication endpoints
 VI: Router FastAPI cho các endpoint xác thực
 """
 
-from .auth import router as auth_router
-from .admin import router as admin_router
-from .cases import router as cases_router
+from app.api.auth import router as auth_router
+from app.api.admin import router as admin_router
+from app.api.cases import router as cases_router
 
 __all__ = ["auth_router", "admin_router", "cases_router"]

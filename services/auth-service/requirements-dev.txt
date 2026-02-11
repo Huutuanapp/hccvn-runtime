@@ -1,0 +1,2 @@
+# Development and test dependencies for auth-service
+pytest>=7.4.3

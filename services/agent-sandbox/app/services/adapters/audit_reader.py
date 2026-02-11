@@ -1,5 +1,5 @@
 # ============================================
-# File: hccvn-runtime/services/agent-sandbox/app/adapters/audit_reader.py
+# File: hccvn-runtime/services/agent-sandbox/app/services/adapters/audit_reader.py
 # Description (EN):
 # Module source file.
 # Description (VI):
@@ -17,7 +17,7 @@
 GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 """
 """
-File Path: services/agent-sandbox/app/adapters/audit_reader.py
+File Path: services/agent-sandbox/app/services/adapters/audit_reader.py
 
 Purpose (EN):
 Adapter to read audit logs from user service
@@ -30,8 +30,8 @@ Truy cập CHỈ ĐỌC - chỉ tìm nạp và lọc bản ghi kiểm toán
 
 import httpx
 from typing import Dict, Any, Optional, List
-from core.config import get_settings
-from core.logging import get_logger
+from app.core.config import get_settings
+from app.core.logging import get_logger
 
 logger = get_logger("audit-reader")
 logger.service = "audit-reader"

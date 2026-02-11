@@ -158,7 +158,7 @@ async def log_request_middleware(request, call_next):
         raise
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def root() -> dict:
     """
     EN: Return basic service info for smoke checks.
@@ -171,7 +171,7 @@ def root() -> dict:
     }
 
 
-@app.get("/health")
+@app.get("/health", include_in_schema=False)
 def health() -> dict:
     """
     EN: Liveness probe - returns 200 if process is running.
@@ -180,7 +180,7 @@ def health() -> dict:
     return {"status": "healthy", "service": "business-licensing-service"}
 
 
-@app.get("/ready")
+@app.get("/ready", include_in_schema=False)
 async def readiness() -> dict:
     """
     EN: Readiness probe - verifies external service URLs are configured.
@@ -225,7 +225,7 @@ async def readiness() -> dict:
         )
 
 
-@app.get("/metrics")
+@app.get("/metrics", include_in_schema=False)
 def metrics() -> Response:
     """
     EN: Expose default Prometheus metrics for scraping.

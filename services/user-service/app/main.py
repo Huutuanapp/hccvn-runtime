@@ -147,7 +147,7 @@ async def request_logger(request: Request, call_next):
 # ======================================================
 # HEALTH PROBES (INFRA ONLY)
 # ======================================================
-@app.get("/", tags=["health"])
+@app.get("/", tags=["health"], include_in_schema=False)
 def root():
     return {
         "service": settings.APP_NAME,
@@ -157,12 +157,12 @@ def root():
     }
 
 
-@app.get("/health", tags=["health"])
+@app.get("/health", tags=["health"], include_in_schema=False)
 def health():
     return {"status": "healthy"}
 
 
-@app.get("/ready", tags=["health"])
+@app.get("/ready", tags=["health"], include_in_schema=False)
 def ready():
     """
     EN: Readiness probe (DB connectivity)

@@ -30,8 +30,8 @@ Status: NEW FILE
 
 # Import (EN): Re-export schema modules for convenience
 # Import (VI): Tái xuất các module schema để tiện sử dụng
-from .procedure_input import ProcedureAnalysisRequest, DocumentUploadRequest
-from .analysis_result import (
+from app.schemas.procedure_input import ProcedureAnalysisRequest, DocumentUploadRequest
+from app.schemas.analysis_result import (
     ExtractedField,
     DocumentSection,
     DocumentAnalysisResult,
@@ -39,7 +39,7 @@ from .analysis_result import (
     LegalRequirement,
     CombinedAnalysis,
 )
-from .workflow_schema import (
+from app.schemas.workflow_schema import (
     WorkflowTemplateCreate,
     WorkflowTemplateResponse,
     TrainingDataCreate,

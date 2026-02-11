@@ -30,10 +30,10 @@ Status: NEW FILE
 
 # Import (EN): Re-export routers for app inclusion
 # Import (VI): Tái xuất các router để gắn vào ứng dụng
-from .procedure_analysis import router as procedure_analysis_router
-from .document_upload import router as document_upload_router
-from .workflow_training import router as workflow_training_router
-from .legal_guidance import router as legal_guidance_router
+from app.api.procedure_analysis import router as procedure_analysis_router
+from app.api.document_upload import router as document_upload_router
+from app.api.workflow_training import router as workflow_training_router
+from app.api.legal_guidance import router as legal_guidance_router
 
 __all__ = [
     "procedure_analysis_router",

@@ -1,5 +1,5 @@
 # ============================================
-# File: hccvn-runtime/services/agent-sandbox/app/handlers/decision_simulator.py
+# File: hccvn-runtime/services/agent-sandbox/app/services/handlers/decision_simulator.py
 # Description (EN):
 # Module source file.
 # Description (VI):
@@ -17,7 +17,7 @@
 GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 """
 """
-File Path: services/agent-sandbox/app/handlers/decision_simulator.py
+File Path: services/agent-sandbox/app/services/handlers/decision_simulator.py
 
 Purpose (EN):
 Decision simulator for agent sandbox
@@ -37,7 +37,7 @@ Mô phỏng quyết định agent KHÔNG ảnh hưởng đến trạng thái h�
 from typing import Dict, Any, Optional, List
 from dataclasses import dataclass
 from datetime import datetime
-from core.logging import get_logger
+from app.core.logging import get_logger
 
 logger = get_logger("decision-simulator")
 logger.service = "decision-simulator"

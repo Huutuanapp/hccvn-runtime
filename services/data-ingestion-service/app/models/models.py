@@ -19,7 +19,7 @@ GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
 import uuid
 from sqlalchemy import Column, String, DateTime, text, UniqueConstraint, Text, JSON
 from sqlalchemy.dialects.postgresql import UUID
-from .db import Base
+from app.core.db import Base
 
 
 class IngestedFile(Base):

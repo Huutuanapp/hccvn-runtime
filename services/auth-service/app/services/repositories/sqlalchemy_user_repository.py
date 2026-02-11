@@ -22,7 +22,7 @@ DDD: Only DB access, transformation to/from ORM models, no business logic
 from typing import Optional
 from sqlalchemy.orm import Session
 from app.models.user import User, UserRole
-from .user_repository_interface import IUserRepository
+from app.services.repositories.user_repository_interface import IUserRepository
 
 
 class SQLAlchemyUserRepository(IUserRepository):

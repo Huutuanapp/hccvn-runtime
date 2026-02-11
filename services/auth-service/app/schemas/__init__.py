@@ -23,7 +23,7 @@ EN: Pydantic models for API input/output validation
 VI: Mô hình Pydantic cho xác thực đầu vào/đầu ra API
 """
 
-from .auth_schemas import (
+from app.schemas.auth_schemas import (
     UserRegisterRequest,
     UserRegisterResponse,
     UserLoginRequest,
@@ -39,7 +39,7 @@ from .auth_schemas import (
     Disable2FAResponse,
 )
 
-from .admin_schemas import (
+from app.schemas.admin_schemas import (
     AdminCreateUserRequest,
     AdminCreateUserResponse,
     AdminUpdateRoleRequest,
@@ -49,7 +49,7 @@ from .admin_schemas import (
     UserListItem,
 )
 
-from .case_schemas import (
+from app.schemas.case_schemas import (
     CaseCreateRequest,
     CaseResponse,
     CaseListResponse,

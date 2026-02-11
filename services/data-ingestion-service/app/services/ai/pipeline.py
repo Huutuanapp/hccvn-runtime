@@ -27,9 +27,9 @@ from sqlalchemy.orm import Session
 
 from app.services.audit import audit
 from app.models import IngestedFile
-from .ocr_adapter import run_ocr, OCRUnavailable
-from .nlp_processor import normalize_text, sentence_split, keyword_extract
-from .classifier import classify
+from app.services.ai.ocr_adapter import run_ocr, OCRUnavailable
+from app.services.ai.nlp_processor import normalize_text, sentence_split, keyword_extract
+from app.services.ai.classifier import classify
 
 AI_VERSION = "ai-pipeline-v1"
 

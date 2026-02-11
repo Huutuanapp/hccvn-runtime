@@ -21,10 +21,10 @@ from typing import Dict
 from fastapi import APIRouter, UploadFile, File, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
 
-from ..db import get_session
-from ..normalization import normalize_and_store, IngestionError
-from ..audit import audit
-from ..settings import get_settings
+from app.core.db import get_session
+from app.services.normalization import normalize_and_store, IngestionError
+from app.services.audit import audit
+from app.core.settings import get_settings
 
 router = APIRouter()
 settings = get_settings()
