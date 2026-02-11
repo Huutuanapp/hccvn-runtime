@@ -1,0 +1,227 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+domain: enterprise_capital_change
+version: "1.0"
+status: LOCKED
+
+description:
+  Define AI task boundaries for enterprise capital increase/decrease workflows
+  under Vietnamese Law. AI tasks are strictly rule-based and escalation-driven.
+
+legal_scope:
+  allowed_sources:
+    - Law_59_2020_QH14
+    - Decree_01_2021_ND_CP
+  forbidden_sources:
+    - Any_other_law
+    - Case_law
+    - Assumptions
+    - Business_logic_over_law
+
+global_principles:
+  - no_assumption_beyond_written_law
+  - law_prevails_over_business_logic
+  - validation_is_not_approval
+  - ai_assists_humans_not_replace
+  - stop_on_missing_legal_basis
+
+global_forbidden_actions:
+  - interpret_law
+  - assess_legality
+  - approve_or_reject
+  - evaluate_asset_value
+  - confirm_creditor_protection
+  - replace_human_authority
+
+global_mandatory_behavior:
+  - cite_exact_article_and_clause
+  - log_every_decision
+  - escalate_when_required
+  - stop_execution_on_violation
+
+---
+
+tasks:
+
+  - task_id: AI-CC-01
+    name: Capital Change Type Detection
+    trigger:
+      - capital_change_request_submitted
+    input:
+      - declared_change_type
+    allowed_actions:
+      - classify_increase_or_decrease
+    forbidden_actions:
+      - suggest_change_type
+    output:
+      - detected_change_type
+    escalation:
+      - if_missing_input: HUMAN_REVIEW_REQUIRED
+    legal_basis:
+      - Law_59_2020_QH14
+
+  - task_id: AI-CC-02
+    name: Required Document Checklist Validation
+    trigger:
+      - capital_change_type_detected
+    input:
+      - enterprise_type
+      - submitted_documents
+    allowed_actions:
+      - validate_document_presence
+      - match_against_conditions_checklist
+    forbidden_actions:
+      - validate_document_legality
+      - interpret_document_content
+    output:
+      - missing_documents_list
+      - completeness_status
+    escalation:
+      - if_document_missing: HUMAN_REVIEW_REQUIRED
+    legal_basis:
+      - Decree_01_2021_ND_CP
+
+  - task_id: AI-CC-03
+    name: Contribution Deadline Monitoring
+    trigger:
+      - contribution_records_received
+    input:
+      - contribution_deadline
+      - actual_contribution_date
+    allowed_actions:
+      - compare_dates
+      - detect_deadline_violation
+    forbidden_actions:
+      - decide_legal_consequences
+    output:
+      - deadline_status
+      - triggered_flags
+    triggered_flags:
+      - capital_adjustment_required
+      - ownership_ratio_adjustment_required
+      - legal_liability_notice
+    escalation:
+      - if_deadline_missed: HUMAN_REVIEW_REQUIRED
+    legal_basis:
+      - Law_59_2020_QH14
+
+  - task_id: AI-CC-04
+    name: Non-Cash Asset Detection
+    trigger:
+      - contribution_declared
+    input:
+      - contribution_type
+    allowed_actions:
+      - detect_non_cash_assets
+    forbidden_actions:
+      - evaluate_asset_value
+      - judge_asset_legality
+    output:
+      - non_cash_asset_flag
+    escalation:
+      - if_non_cash_asset: HUMAN_REVIEW_REQUIRED
+    legal_basis:
+      - Law_59_2020_QH14
+
+  - task_id: AI-CC-05
+    name: Land-Use Right Contribution Detection
+    trigger:
+      - asset_metadata_received
+    input:
+      - asset_category
+    allowed_actions:
+      - detect_land_use_right
+    forbidden_actions:
+      - verify_land_ownership
+      - confirm_transfer_legality
+    output:
+      - land_use_right_flag
+    escalation:
+      - if_land_use_right: HUMAN_REVIEW_REQUIRED
+    legal_basis:
+      - Law_59_2020_QH14
+
+  - task_id: AI-CC-06
+    name: Capital Decrease Creditor Risk Flagging
+    trigger:
+      - capital_decrease_detected
+    input:
+      - capital_after_decrease
+    allowed_actions:
+      - flag_creditor_risk
+    forbidden_actions:
+      - assess_solvency
+      - confirm_creditor_protection
+    output:
+      - creditor_risk_flag
+    escalation:
+      - if_capital_decrease: HUMAN_REVIEW_REQUIRED
+    legal_basis:
+      - Law_59_2020_QH14
+
+  - task_id: AI-CC-07
+    name: Registry Notification Package Preparation
+    trigger:
+      - validation_complete
+    input:
+      - validated_documents
+    allowed_actions:
+      - prepare_draft_notification
+    forbidden_actions:
+      - submit_to_authority
+      - mark_as_approved
+    output:
+      - draft_registry_package
+    escalation:
+      - always_require_human_submission
+    legal_basis:
+      - Decree_01_2021_ND_CP
+
+---
+
+execution_rules:
+  - if_any_forbidden_action_attempted: STOP_EXECUTION
+  - if_legal_basis_missing: STOP_EXECUTION
+  - if_escalation_triggered: HUMAN_REVIEW_REQUIRED
+  - ai_never_sets_status: APPROVED
+
+audit:
+  log_level: FULL
+  immutable_logs: true
+  trace:
+    - task_id
+    - input_hash
+    - rules_applied
+    - escalation_reason
+    - legal_article
+
+---
+
+END_OF_AI_TASK_SPECIFICATION
+#   - Allowed operations (validation, flagging, alerting)
+#   - Forbidden operations (approval, rejection, legal interpretation)
+#   - Stop conditions
+#   - Quality thresholds
+#   - Escalation priorities
+# 
+# - Task execution sequence
+#   - Standard validation flow
+#   - Correction resubmission flow
+#   - Timeline monitoring flow
+# 
+# - Integration points
+#   - Database (read/write operations)
+#   - External APIs (if applicable)
+#   - Notification service
+# 
+# - Monitoring & audit
+#   - Task execution logging
+#   - Performance metrics
+#   - Quality assurance
+#   - Continuous improvement
+
+# Action Required:
+# 1. Complete CHECKPOINT 1, 2, 3, 4
+# 2. Human must approve system_requirements.md
+# 3. AI will generate AI tasks specification (CHECKPOINT 5)
+
+# END OF PLACEHOLDER

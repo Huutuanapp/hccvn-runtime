@@ -1,0 +1,115 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+teaching_layer_id: HTL-COMPANY-REGISTRATION
+version: 1.0
+status: SPEC_ONLY_NO_AUTOMATION
+
+principles:
+  - AI learns ONLY from explicit human actions
+  - No implicit learning
+  - No background model updates
+  - Every learned rule must be traceable
+  - Human is always the legal authority
+
+who_can_teach:
+  - applicant_user
+  - authority_officer
+  - legal_expert (optional)
+
+what_can_be_taught:
+
+  - category: eligibility_exceptions
+    description: Human confirms AI-flagged eligibility cases
+    source:
+      - UC-001 Applicant Eligibility
+    teaching_method:
+      - user_confirmation
+      - authority_override
+    stored_as:
+      - labeled_case
+      - justification_note
+
+  - category: naming_decisions
+    description: Human resolves enterprise name conflicts
+    source:
+      - UC-005 Enterprise Name Validation
+    teaching_method:
+      - accept_name
+      - reject_name
+      - provide_reason
+    stored_as:
+      - name_pattern
+      - decision_context
+
+  - category: document_acceptance
+    description: Human accepts/rejects borderline documents
+    source:
+      - UC-003 Application Completeness
+      - UC-004 Charter Validation
+    teaching_method:
+      - mark_acceptable
+      - mark_unacceptable
+      - attach_reason
+    stored_as:
+      - document_pattern
+      - acceptance_rule
+
+  - category: valuation_handling
+    description: Human confirms asset valuation requirements
+    source:
+      - UC-012 Asset Valuation Requirement
+    teaching_method:
+      - confirm_required
+      - confirm_not_required
+    stored_as:
+      - valuation_case
+      - asset_type_mapping
+
+how_ai_uses_teaching:
+
+  allowed:
+    - suggest_based_on_similar_cases
+    - flag_inconsistencies
+    - recommend_checklists
+    - explain past decisions
+
+  forbidden:
+    - auto-approve
+    - auto-reject
+    - override human decision
+    - create new legal rules
+
+learning_artifacts:
+
+  stored_items:
+    - labeled_cases
+    - decision_logs
+    - justification_notes
+    - authority_confirmations
+
+  format:
+    - immutable
+    - auditable
+    - versioned
+
+review_and_governance:
+
+  review_required:
+    - before reuse in validation
+    - before applying to new applicants
+
+  audit_trail:
+    required_fields:
+      - case_id
+      - human_actor
+      - decision
+      - legal_basis_reference
+      - timestamp
+
+constraints:
+  - AI cannot generalize beyond confirmed cases
+  - AI cannot infer legal meaning
+  - AI output must reference prior human-confirmed cases
+
+exit_condition:
+  - Teaching recorded
+  - Human explicitly confirms reuse permission

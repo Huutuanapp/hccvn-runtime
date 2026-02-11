@@ -1,0 +1,301 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+openapi: "3.0.3"
+info:
+  title: Dissolution API (DRAFT – DESIGN ONLY, NO IMPLEMENTATION OR DECISION LOGIC)
+  version: "0.1.0-DRAFT"
+  description: >
+    DRAFT – DESIGN ONLY, NO IMPLEMENTATION OR DECISION LOGIC.
+    API design for dissolution procedure tracking under Law 59/2020/QH14 and Decree 01/2021/ND-CP.
+    This API specification does NOT implement approvals, eligibility assessments, or registry decisions.
+
+servers:
+  - url: /api/enterprise/dissolution
+
+tags:
+  - name: Requests
+  - name: Validation
+  - name: HumanReview
+  - name: RegistryDecision
+  - name: Audit
+
+x-legal-scope:
+  allowed_sources:
+    - Law_59_2020_QH14
+    - Decree_01_2021_ND_CP
+  forbidden:
+    - legal_interpretation
+    - approval_or_rejection
+    - eligibility_determination
+    - tax_obligation_assessment
+    - litigation_resolution
+
+paths:
+
+  /requests:
+    post:
+      tags: [Requests]
+      summary: Create dissolution request
+      description: >
+        DESIGN ONLY. Structural intake endpoint for dissolution requests.
+      x-purpose: "Procedural intake of dissolution request"
+      x-actor: "AI"
+      x-related-use-cases: ["UC-DIS-01", "UC-DIS-02", "UC-DIS-03", "UC-DIS-04", "UC-DIS-05", "UC-DIS-06", "UC-DIS-07", "UC-DIS-08"]
+      x-related-audit-stage: "request_created"
+      x-mandatory-escalation: ["UC-DIS-06", "UC-DIS-07"]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DissolutionRequest"
+      responses:
+        "201":
+          description: Request created (procedural record only)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RequestReceipt"
+        "400":
+          description: Structural validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /requests/{id}/validate:
+    post:
+      tags: [Validation]
+      summary: Structural validation (AI only)
+      description: >
+        DESIGN ONLY. AI performs format, presence, completeness checks; no legal determinations.
+      x-purpose: "Structural validation of submitted data"
+      x-actor: "AI"
+      x-related-use-cases: ["UC-DIS-01", "UC-DIS-02", "UC-DIS-03", "UC-DIS-04", "UC-DIS-05", "UC-DIS-06", "UC-DIS-07", "UC-DIS-08"]
+      x-related-audit-stage: "validation_performed"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Validation results recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationResult"
+        "400":
+          description: Structural validation failure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /requests/{id}/human-review:
+    post:
+      tags: [HumanReview]
+      summary: Record human authority review (MANDATORY for UC-DIS-06, UC-DIS-07)
+      description: >
+        DESIGN ONLY. Human-only endpoint to record legal determinations; AI cannot call or automate.
+        MANDATORY for UC-DIS-06 (tax obligations) and UC-DIS-07 (litigation).
+      x-purpose: "Record human legal determination"
+      x-actor: "HUMAN"
+      x-related-use-cases: ["UC-DIS-01", "UC-DIS-02", "UC-DIS-03", "UC-DIS-04", "UC-DIS-05", "UC-DIS-06", "UC-DIS-07", "UC-DIS-08"]
+      x-related-audit-stage: "human_reviewed"
+      x-human-only: true
+      x-mandatory-for: ["UC-DIS-06", "UC-DIS-07"]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HumanReviewInput"
+      responses:
+        "200":
+          description: Human determination recorded (procedural)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusResponse"
+        "400":
+          description: Invalid payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /requests/{id}/registry-decision:
+    post:
+      tags: [RegistryDecision]
+      summary: Record BRO submission preparation
+      description: >
+        DESIGN ONLY. Procedural record of dossier preparation for BRO; not an approval decision.
+      x-purpose: "Record preparation for registry submission"
+      x-actor: "HUMAN"
+      x-related-use-cases: ["UC-DIS-01", "UC-DIS-02", "UC-DIS-03", "UC-DIS-04", "UC-DIS-05", "UC-DIS-06", "UC-DIS-07", "UC-DIS-08"]
+      x-related-audit-stage: "registry_decision_received"
+      x-human-only: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistryDecisionInput"
+      responses:
+        "200":
+          description: Submission preparation recorded (procedural)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusResponse"
+        "400":
+          description: Invalid submission payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /requests/{id}:
+    get:
+      tags: [Requests]
+      summary: Get request status
+      description: >
+        DESIGN ONLY. Returns procedural status only; no approval meaning.
+      x-purpose: "Retrieve procedural status"
+      x-actor: "AI"
+      x-related-use-cases: ["UC-DIS-01", "UC-DIS-02", "UC-DIS-03", "UC-DIS-04", "UC-DIS-05", "UC-DIS-06", "UC-DIS-07", "UC-DIS-08"]
+      x-related-audit-stage: "procedure_completed"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current procedural status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusResponse"
+        "404":
+          description: Request not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+
+  schemas:
+
+    DissolutionRequest:
+      type: object
+      description: "DRAFT request schema"
+      required:
+        - enterprise_id
+        - use_case_id
+      properties:
+        enterprise_id:
+          type: string
+        use_case_id:
+          type: string
+          enum: ["UC-DIS-01", "UC-DIS-02", "UC-DIS-03", "UC-DIS-04", "UC-DIS-05", "UC-DIS-06", "UC-DIS-07", "UC-DIS-08"]
+        dissolution_reason:
+          type: string
+        owner_confirmation:
+          type: boolean
+
+    RequestReceipt:
+      type: object
+      description: "DRAFT response schema"
+      properties:
+        request_id:
+          type: string
+        status:
+          type: string
+          enum: [DRAFT, PENDING_REVIEW, ESCALATED, SUBMITTED_TO_BRO]
+        created_at:
+          type: string
+          format: date-time
+
+    ValidationResult:
+      type: object
+      description: "DRAFT validation result"
+      properties:
+        request_id:
+          type: string
+        validation_status:
+          type: string
+        issues:
+          type: array
+          items:
+            type: string
+
+    HumanReviewInput:
+      type: object
+      description: "DRAFT human review input"
+      required:
+        - determination
+      properties:
+        determination:
+          type: string
+        notes:
+          type: string
+
+    RegistryDecisionInput:
+      type: object
+      description: "DRAFT registry submission input"
+      required:
+        - submitted_by
+      properties:
+        submitted_by:
+          type: string
+        registry_reference:
+          type: string
+
+    StatusResponse:
+      type: object
+      description: "DRAFT status response"
+      properties:
+        request_id:
+          type: string
+        status:
+          type: string
+          enum: [DRAFT, PENDING_REVIEW, ESCALATED, SUBMITTED_TO_BRO]
+        last_updated:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      description: "DRAFT error model"
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        error_type:
+          type: string
+          enum: [STRUCTURAL_ERROR, HUMAN_DECISION_REQUIRED]
+
+x-global-constraints:
+  - "DESIGN ONLY – no implementation or decision logic"
+  - "AI never approves, rejects, or determines eligibility"
+  - "AI never assesses tax obligations or resolves litigation"
+  - "All outputs are procedural drafts only"
+  - "Human authority required for all legal determinations"
+  - "UC-DIS-06 and UC-DIS-07 ALWAYS require human review"

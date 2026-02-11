@@ -1,0 +1,1278 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# ENTERPRISE MEMBER/SHAREHOLDER CHANGE — WORKFLOW DEFINITION
+
+# Status: DRAFT - AWAITING HUMAN LEGAL REVIEW
+# Legal Basis: Law 59/2020/QH14, Decree 01/2021/ND-CP
+# Created: December 18, 2025
+
+---
+
+## 1. WORKFLOW PURPOSE & SCOPE
+
+### Purpose
+Define the complete UI workflow for enterprise member/shareholder changes including:
+- Addition of new members/shareholders
+- Removal of existing members/shareholders
+- Member stake transfers
+- Voluntary member withdrawals
+- Correction of member information
+- Member changes due to corporate restructuring
+- Capital contribution increases
+- Member entity conversions
+
+### Workflow Participants
+- **User (Enterprise Representative):** Initiates member change requests
+- **AI System:** Validates documents, performs rule-based checking, escalates determinations
+- **Human Authority:** Makes legal determinations, approves/rejects changes
+- **Business Registration Office (BRO):** Registers final member changes
+
+### Workflow Constraints
+- AI CANNOT approve or reject member changes
+- AI CANNOT assess member eligibility or qualification
+- AI CANNOT evaluate capital appropriateness or fairness
+- All legal determinations MUST be escalated to human authority
+- All user determinations are DRAFT until BRO registration
+- Legal scope STRICTLY limited to Law 59/2020/QH14 and Decree 01/2021/ND-CP
+
+---
+
+## 2. HIGH-LEVEL WORKFLOW STAGES
+
+### Stage 1: Request Submission
+- User submits member change request with supporting documents
+- System captures: enterprise ID, change type, use case, documents
+- System assigns: unique request ID, timestamp, audit trail
+- User receives: submission confirmation with request ID
+
+### Stage 2: AI Validation
+- System performs: document structure validation, completeness check
+- System detects: rule-based triggers, missing information
+- System logs: all validations, validation results, timestamps
+- Result: Validation Report (pass or fail with specific issues)
+
+### Stage 3: Escalation Determination
+- System evaluates: if validation passed, escalate for human review
+- System identifies: required human determinations per use case
+- System routes: request to appropriate human authority
+- User receives: notification that request entered human review
+
+### Stage 4: Human Review
+- Human authority: accesses request with all documents
+- Human authority: performs legal determinations
+  - (e.g., member eligibility, capital appropriateness, conflict assessment)
+- Human authority: records decision with legal reasoning
+- Human authority: approves or rejects member change
+- User receives: decision notification with result
+
+### Stage 5: Registry Submission (if Approved)
+- System prepares: submission package for BRO
+- Human authority: triggers submission to BRO (human-initiated only)
+- System includes: all approved documents, legal basis citations
+- System logs: submission to BRO with timestamp
+- User receives: BRO submission confirmation
+
+### Stage 6: Registry Update (BRO Processing)
+- BRO: receives and processes member change request
+- BRO: performs final verification and registration
+- BRO: issues updated registration certificate
+- System records: BRO completion status
+- User receives: final registration confirmation
+
+---
+
+## 3. REQUEST SUBMISSION WORKFLOW
+
+### 3.1 Initial Request Entry
+**Screen: Member Change Request Entry**
+
+**Form Fields:**
+- Enterprise Selection (dropdown with registered enterprises)
+- Change Type Selection (Use Case selector)
+  - UC-MSC-01: Add New Member/Shareholder
+  - UC-MSC-02: Remove Member/Shareholder
+  - UC-MSC-03: Member Stake Transfer
+  - UC-MSC-04: Voluntary Withdrawal
+  - UC-MSC-05: Correction of Information
+  - UC-MSC-06: Restructuring-Related Change
+  - UC-MSC-07: Capital Contribution Increase
+  - UC-MSC-08: Member Conversion
+- Request Description (text area)
+- Effective Date (date picker)
+- Estimated Amount (optional numeric, for capital changes)
+
+**Actions:**
+- Next Button → Proceed to Document Upload
+- Cancel Button → Exit to Dashboard
+- Save Draft → Store incomplete request
+
+**Validations (Client-Side):**
+- All required fields must be populated
+- Effective date must be valid calendar date
+- Enterprise must be selected from owned enterprises
+- Use case must match business intent
+
+---
+
+### 3.2 Document Upload
+
+**Screen: Document Upload & Collection**
+
+**Document Requirements (Per Use Case):**
+
+**For UC-MSC-01 (Add Member):**
+- Member Decision Documentation (board/shareholder meeting minutes or resolution)
+- New Member Identification (government ID, address, contact information)
+- Capital Contribution Documentation (evidence of capital source, amount, form)
+- Acceptance Letter from New Member (if required)
+- Any Other Supporting Documents
+
+**For UC-MSC-02 (Remove Member):**
+- Removal Decision Documentation
+- Member Identification (to be removed)
+- Capital Return Calculation (if applicable)
+- Supporting Documentation per conditions
+
+**For UC-MSC-03 (Stake Transfer):**
+- Transfer Agreement (signed by both parties)
+- Old Member Identification
+- New Member Identification
+- Consideration/Price Documentation
+- Supporting Documentation per conditions
+
+**For UC-MSC-04 (Withdrawal):**
+- Withdrawal/Resignation Notice (member signature)
+- Member Identification
+- Capital Return Request
+- Supporting Documentation per conditions
+
+**For UC-MSC-05 (Information Correction):**
+- Error Documentation (evidence of error)
+- Corrected Information
+- Current Information (what needs to be changed)
+- Supporting Documentation per conditions
+
+**For UC-MSC-06 (Restructuring):**
+- Restructuring Decision Documentation
+- Member Mapping Documentation
+- New Member Information (if applicable)
+- Supporting Documentation per conditions
+
+**For UC-MSC-07 (Capital Increase):**
+- Capital Increase Decision
+- Member Identification
+- New Contribution Documentation
+- Total Capital Calculation
+- Supporting Documentation per conditions
+
+**For UC-MSC-08 (Member Conversion):**
+- Conversion Notice
+- Current Member Identification
+- New Entity Identification/Documentation
+- Supporting Documentation per conditions
+
+**Upload Interface:**
+- Drag-drop file upload area
+- File type validation (PDF, DOCX, images supported)
+- File size limits enforced (per document type)
+- Uploaded file list with remove buttons
+- Progress indicators for each upload
+
+**Actions:**
+- Upload Button → Submit selected files
+- View Uploaded → Display uploaded document list
+- Remove Document → Delete uploaded file
+- Back → Return to request entry
+- Next → Proceed to Submission Review
+
+**Validations (System):**
+- File types must be supported formats
+- File sizes must not exceed limits
+- All required documents must be uploaded
+- File content must be readable
+
+---
+
+### 3.3 Submission Review & Confirmation
+
+**Screen: Request Review Before Submission**
+
+**Display Elements:**
+- Request Summary
+  - Enterprise name and ID
+  - Change type (use case)
+  - Effective date
+  - Description
+- Uploaded Documents List
+  - Document name
+  - Upload timestamp
+  - Document type
+  - File size
+  - Preview link (if applicable)
+- Legal Notice
+  - "This request will be submitted for human legal review."
+  - "AI will not make the approval determination."
+  - "You will be notified when human authority completes their review."
+  - "All information is DRAFT until registered with Business Registration Office."
+
+**Actions:**
+- Submit Request → Send to system (irreversible)
+- Edit → Return to request entry
+- Cancel → Exit without submission
+
+**Confirmation Dialog (Before Submit):**
+- "Confirm submission of member change request?"
+- "Enterprise: [Enterprise Name]"
+- "Change Type: [Use Case Name]"
+- "Checkbox: I confirm the information is accurate and complete."
+- Confirm Button → Proceed
+- Cancel Button → Return to review
+
+**Post-Submission Screen:**
+- Request submitted successfully
+- Request ID: [Unique ID] (displayed and copyable)
+- Status: "Under AI Validation"
+- Next Steps notification
+- Dashboard link to track request status
+
+---
+
+## 4. AI VALIDATION WORKFLOW
+
+### 4.1 Document Validation
+
+**Performed Actions:**
+- Verify all required documents are present
+- Verify document file format is readable
+- Verify document structure (if scannable)
+- Check for required signatures/dates
+- Detect duplicate documents
+- Check for conflicting information
+
+**Validation Logic:**
+```
+For Each Document:
+  1. File format check (readable?)
+  2. Document type identification
+  3. Required fields check (if applicable)
+  4. Signature/date check
+  5. Duplication check
+  6. Conflict check with other documents
+End For Each
+
+If All Pass:
+  Result: PASS with green checkmarks
+  Log: Each check with timestamp
+Else:
+  Result: FAIL with specific issues listed
+  Log: Failed checks with descriptions
+  Notify User: "Validation failed - see issues below"
+```
+
+**Validation Report Display:**
+- Document Status Table
+  - Document Name | Status (✓ Pass / ✗ Issue) | Issue Description
+- Summary: "X of Y documents passed validation"
+- Action: If issues, show "Edit Request" button
+- Action: If all pass, proceed to Human Review
+
+**Issues Displayed:**
+- "Document not uploaded"
+- "File format not supported"
+- "Document appears incomplete"
+- "Signature/date missing from document"
+- "Duplicate document detected"
+- "Conflicting information with other documents"
+
+---
+
+### 4.2 Rule-Based Validation
+
+**Enterprise Type Validation:**
+- Verify enterprise exists in system
+- Verify enterprise type matches expected types (LLC, JSC, Partnership, etc.)
+- Verify enterprise is active/registered
+
+**Use Case Validation:**
+- Verify selected use case is valid for enterprise type
+- Verify use case matches submitted documents
+- Verify submitted documents align with use case requirements
+
+**Timeline Validation:**
+- Verify effective date is valid calendar date
+- Verify effective date is in future (where applicable)
+- Check for previous similar requests (conflict detection)
+
+**Completeness Validation:**
+- Verify all conditionally required fields are populated
+- Verify document list matches use case requirements
+- Verify supporting information is present
+
+**Results:**
+- Pass: All rules satisfied
+- Fail: Specific rule violations listed with remediation
+- Escalate: Route to Human Review if passes all rules
+
+---
+
+## 5. HUMAN REVIEW WORKFLOW
+
+### 5.1 Human Authority Dashboard
+
+**Access Screen: Pending Reviews List**
+
+**Display:**
+- Queue of pending member change requests
+- Columns: Request ID | Enterprise | Change Type | Submitted Date | Status | Action
+- Filter: By change type, by enterprise, by date range
+- Sort: By submission date, by enterprise name, by status
+
+**Request Status Indicators:**
+- 🟡 Awaiting Review (in queue)
+- 🔵 Under Review (currently being reviewed)
+- ✅ Approved (awaiting BRO submission)
+- ❌ Rejected (decision made)
+- ✅ Submitted to BRO (sent for registration)
+
+**Actions:**
+- Click Request ID → Open detailed review view
+- Assign to Me → Claim request for review
+- Re-assign → Send to another reviewer
+- Add Note → Add internal comment
+
+---
+
+### 5.2 Detailed Request Review
+
+**Screen: Member Change Request Details**
+
+**Header Information:**
+- Request ID (unique reference)
+- Enterprise Name and ID
+- Change Type (use case name)
+- Submitted by: [User name and email]
+- Submitted Date: [Timestamp]
+- Current Status: [Status in workflow]
+
+**Request Information Section:**
+- Use Case: [UC-MSC-01 through UC-MSC-08]
+- Description: [User-provided description]
+- Effective Date: [Requested effective date]
+- Additional Notes: [User-provided notes]
+
+**Documents Section:**
+- Display each uploaded document
+- Document name, type, size, upload date
+- Viewer link for each document
+- Download option for each document
+
+**AI Validation Report Section:**
+- Validation Status: PASS/FAIL
+- Per-document validation results
+- Issue summary (if any)
+- Timestamp of validation
+
+**Required Human Determinations (Per Use Case):**
+
+**For UC-MSC-01 (Add Member):**
+- [ ] Member Eligibility Assessment (required determination)
+- [ ] Capital Contribution Appropriateness (required determination)
+- [ ] Conflict of Interest Assessment (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-02 (Remove Member):**
+- [ ] Removal Legality Assessment (required determination)
+- [ ] Capital Return Appropriateness (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-03 (Stake Transfer):**
+- [ ] Transfer Legality Assessment (required determination)
+- [ ] New Member Eligibility (required determination)
+- [ ] Transfer Consideration Appropriateness (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-04 (Withdrawal):**
+- [ ] Withdrawal Legality Assessment (required determination)
+- [ ] Capital Return Appropriateness (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-05 (Information Correction):**
+- [ ] Correction Accuracy Verification (required determination)
+- [ ] Correction Appropriateness (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-06 (Restructuring):**
+- [ ] Restructuring Legality (required determination)
+- [ ] Member Change Legality (required determination)
+- [ ] New Member Eligibility (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-07 (Capital Increase):**
+- [ ] Capital Increase Legality (required determination)
+- [ ] Contribution Appropriateness (required determination)
+- Decision: Approve / Reject / Request More Information
+
+**For UC-MSC-08 (Member Conversion):**
+- [ ] Conversion Legality (required determination)
+- [ ] New Entity Eligibility (required determination)
+- Decision: Approve / Reject / Request More Information
+
+---
+
+### 5.3 Decision Recording
+
+**Screen: Record Decision**
+
+**Decision Options:**
+- Radio buttons: Approve / Reject / Request More Information
+
+**Approve Decision:**
+- Text area: "Legal Reasoning for Approval"
+  - Guidance: "Explain basis for approval, any conditions, relevant legal articles"
+- Legal Basis Citations: Multi-select list
+  - Law 59/2020/QH14 Articles (searchable, multi-select)
+  - Decree 01/2021/ND-CP Articles (searchable, multi-select)
+- Effective Date: (may differ from requested if specified by human authority)
+- Conditions (if any): Text area for any conditions on approval
+- Reviewer Name: Auto-populated from logged-in user
+- Timestamp: Auto-recorded
+
+**Reject Decision:**
+- Text area: "Reason for Rejection"
+  - Guidance: "Explain why request was rejected and what issues must be remedied"
+- Specific Issue Checkboxes: (customize per use case)
+  - For Member Addition: "Member not eligible", "Conflict of interest", "Capital not appropriate", "Insufficient documentation", "Other"
+  - For Removal: "Removal not legally justified", "Capital return insufficient", "Other"
+  - etc.
+- Legal Basis Citations: (if applicable)
+- Notification to User: "User will be notified of rejection"
+- Reviewer Name and Timestamp: Auto-recorded
+
+**Request More Information:**
+- Text area: "Information Needed"
+  - Guidance: "Specify what additional information or documentation is needed"
+- Questions/Clarifications: List additional questions
+- Response Deadline: Set deadline for user response
+- Notification: "User will be notified to resubmit with additional information"
+
+**Actions:**
+- Save Decision (draft) → Save without finalizing
+- Submit Decision (final) → Record decision and notify user
+- Cancel → Return to review without saving
+
+---
+
+### 5.4 Decision Notification
+
+**User Receives (if Approved):**
+- Email: "Member Change Request Approved"
+- Subject: "Enterprise [Name] - Member Change Approved - Request ID: [ID]"
+- Body:
+  - Request summary (enterprise, change type, use case)
+  - Approval confirmation
+  - Approval reasoning (brief summary)
+  - Legal basis citations
+  - Next step: "Your request will be submitted to the Business Registration Office for final registration"
+  - Link: Track request status
+  - Effective date: [Date when change will be registered]
+
+**User Receives (if Rejected):**
+- Email: "Member Change Request Rejected"
+- Subject: "Enterprise [Name] - Member Change Rejected - Request ID: [ID]"
+- Body:
+  - Request summary
+  - Rejection confirmation
+  - Reason for rejection
+  - Specific issues to remediate
+  - Next step: "You may resubmit a corrected request addressing these issues"
+  - Link: Resubmit request
+
+**User Receives (if More Info Needed):**
+- Email: "Member Change Request - Additional Information Needed"
+- Subject: "Enterprise [Name] - Additional Information Needed - Request ID: [ID]"
+- Body:
+  - Request summary
+  - Specific information/documentation needed
+  - Questions to answer
+  - Response deadline
+  - Link: Resubmit request with additional information
+
+---
+
+## 6. REGISTRY SUBMISSION WORKFLOW
+
+### 6.1 Submission Preparation
+
+**Human Authority Action:**
+- Reviews approved request
+- Confirms all documents and decision are complete
+- Clicks: "Submit to Business Registration Office"
+
+**System Actions:**
+- Prepares submission package:
+  - All approved documents (PDFs)
+  - Decision summary with legal reasoning
+  - Legal basis citations
+  - Enterprise information
+  - Member change details per use case
+- Generates: Submission cover letter
+- Assigns: BRO submission reference number
+- Logs: Submission timestamp and user
+
+**Human Authority Confirmation:**
+- Dialog: "Confirm submission to Business Registration Office?"
+- Displays: Enterprise name, change type, submission date
+- Checkbox: "I confirm this request is ready for registration"
+- Button: Submit to BRO (final, irreversible)
+
+**Submission Status Update:**
+- Request status changes: "Submitted to BRO"
+- User notified: "Your member change request has been submitted to the Business Registration Office"
+- Submission tracking number provided
+
+---
+
+### 6.2 Pre-BRO Document Validation
+
+**System Validation Before Submission:**
+- Verifies all required documents present and valid
+- Checks digital signatures (if applicable)
+- Validates legal basis citations in decision
+- Confirms human authority decision is final and not in draft status
+- Performs final consistency check against use case requirements
+
+**Validation Results:**
+- Status: Ready for BRO Submission (or Issues Found)
+- If issues found: System alerts human authority with specific issues
+- Human authority must resolve before BRO submission attempt
+
+**System Status Update:**
+- Request status: "Ready for BRO Submission" or "Validation Failed - Cannot Submit"
+- If failed: Human authority notified to address issues
+
+---
+
+### 6.3 BRO Processing (System Tracking)
+
+**System Receives BRO Response:**
+- BRO acknowledgment: submission received and processing begun
+- BRO reference number assigned
+- Expected processing timeline
+
+**System Updates Request Status:**
+- Status: "Under BRO Review"
+- BRO Reference: [Reference number from BRO]
+- Expected Completion: [Date based on BRO timeline]
+
+**User Notifications:**
+- "Your request has been received and is being processed by the Business Registration Office"
+- "BRO Reference: [Reference]"
+- "Expected completion date: [Date]"
+- "Tracking link provided"
+
+**BRO Completion:**
+- BRO sends: Registration confirmation with updated registration certificate
+- System receives: Completion notification
+- Status updates: "Registered"
+- Effective date recorded: [Date member change effective in registry]
+- Certificate stored: Digital copy of updated registration
+
+---
+
+### 6.4 Final Notification & Archival
+
+**User Receives Final Confirmation:**
+- Email: "Member Change Registered - Registration Complete"
+- Subject: "Enterprise [Name] - Member Change Registered - Request ID: [ID]"
+- Body:
+  - Member change type and details
+  - Effective date in registry
+  - BRO Reference number
+  - Link to download updated registration certificate
+  - "Your member change has been successfully registered with the Business Registration Office"
+
+**System Actions:**
+- Archives request with all documentation
+- Status: "REGISTERED - COMPLETE"
+- Audit trail complete and locked
+- Certificate available for download
+
+**Request Status Timeline:**
+- Submitted: [Date and time]
+- Approved: [Date and time]
+- Submitted to BRO: [Date and time]
+- Registered with BRO: [Date and time]
+- Effective date: [Actual date in registry]
+
+---
+
+## 7. DOCUMENT MANAGEMENT & RETENTION
+
+### Document Classification
+
+**Required Documents by Use Case:**
+
+**UC-MS-01 (Add Member/Shareholder):**
+- New member ID/Passport
+- Capital contribution proof (bank statement, asset transfer document)
+- Member eligibility documentation
+- Charter amendment (if applicable)
+- Conflict of interest declaration
+
+**UC-MS-02 (Remove Member/Shareholder):**
+- Member identification
+- Removal decision/Notice
+- Capital return proof
+- Charter amendment
+- Legal basis documentation
+
+**UC-MS-03 (Stake Transfer):**
+- Current member ID
+- New member ID
+- Transfer agreement
+- Capital documentation
+- Charter amendment
+
+**UC-MS-04 (Voluntary Withdrawal):**
+- Member withdrawal notice
+- Capital return proof
+- Charter amendment
+- Identification documents
+
+**UC-MS-05 (Information Correction):**
+- Correction documentation
+- Supporting evidence
+- Current member information
+- Corrected information
+
+**UC-MS-06 (Restructuring):**
+- Restructuring decision
+- Member change documentation
+- Entity transformation documents
+- Charter amendment
+- All involved member IDs
+
+**UC-MS-07 (Capital Increase):**
+- Capital increase agreement
+- Contribution proof
+- Member identification
+- Charter amendment
+
+**UC-MS-08 (Member Conversion):**
+- Entity conversion documentation
+- New entity registration (if applicable)
+- Member identification
+- Charter amendment
+
+### Document Storage & Retention
+
+**System Storage:**
+- All documents stored in secure encrypted system
+- Backup copies maintained automatically
+- Version control for all documents
+- Document deletion only by authorized administrators
+
+**Retention Period:**
+- All documents retained minimum 5 years after registration
+- Member change requests retained permanently
+- Audit trail retained permanently
+
+**Document Access Controls:**
+- User can access their own requests and documents
+- Human authority can access assigned requests
+- Administrators access controlled and logged
+- Document access logged with timestamps
+
+**Data Export:**
+- User may request all their documents in standard format
+- Export complies with privacy regulations
+- Export request processed within 10 business days
+
+---
+
+## 8. INTEGRATION WITH BRO SYSTEMS
+
+### BRO Communication Standards
+
+**Submission Format:**
+- All submissions follow BRO specified XML/digital format
+- Digital signatures applied per BRO requirements
+- Certificate validation per government standards
+- Submission reference number assigned by BRO
+
+**Submission Content Requirements:**
+- Enterprise registration information
+- Member change details per use case
+- Supporting documents in PDF format
+- Decision documentation
+- Legal basis citations
+- Audit trail summary
+
+**Response Handling:**
+- BRO acknowledgment processed automatically
+- Reference number stored in system
+- Status updated automatically based on BRO response
+- User notified of all BRO communications
+
+### Compliance with BRO Procedures
+
+**Registration Timeline:**
+- BRO typical processing time: 5-15 business days
+- System tracks expected completion date
+- Automatic follow-up if delayed beyond 20 days
+- User notified of any delays or issues
+
+**Certificate Management:**
+- Updated registration certificate retrieved from BRO
+- Digital copy stored in system
+- User notified of certificate availability
+- Certificate available for download for 5 years
+
+**Re-submission Procedures:**
+- If BRO rejects submission: Automatic escalation to human authority
+- Human authority investigates rejection
+- Re-submission made after issues resolved
+- Status updated per BRO feedback
+
+---
+
+## 9. ERROR & EXCEPTION HANDLING
+
+### State Definitions
+
+**State: DRAFT**
+- User has begun request but not submitted
+- Transitions to: SUBMITTED (when user clicks submit)
+- Actions allowed: Edit request, upload/remove documents, add member details
+
+**State: SUBMITTED**
+- Request submitted to system
+- Transitions to: AI_VALIDATING (immediately on submission)
+- Actions allowed: None (request locked for processing)
+
+**State: AI_VALIDATING**
+- System performing structural validation
+- Transitions to: VALIDATION_PASSED or VALIDATION_FAILED
+- Actions allowed: None (automated process)
+
+**State: VALIDATION_FAILED**
+- Document validation failed
+- Transitions to: RESUBMIT_REQUESTED (system notifies user)
+- Transitions to: ESCALATED_FOR_REVIEW (if unclear, escalates to human)
+- Actions allowed: User may resubmit corrected documents
+
+**State: RESUBMIT_REQUESTED**
+- User notified of issues
+- Transitions to: SUBMITTED (when user resubmits with corrections)
+- Actions allowed: User uploads corrected documents and resubmits
+
+**State: VALIDATION_PASSED**
+- Documents valid and complete
+- Transitions to: AWAITING_HUMAN_REVIEW (immediately)
+- Actions allowed: None (automatic progression)
+
+**State: AWAITING_HUMAN_REVIEW**
+- Request routed to human authority
+- Transitions to: UNDER_HUMAN_REVIEW (when human authority opens request)
+- Transitions to: ESCALATED_FOR_CLARIFICATION (if human needs more info)
+- Actions allowed: Human authority can request more information
+
+**State: ESCALATED_FOR_CLARIFICATION**
+- Human authority needs more information from user
+- Transitions to: AWAITING_USER_RESPONSE (notification sent to user)
+- Actions allowed: User provides additional information and resubmits
+
+**State: AWAITING_USER_RESPONSE**
+- Awaiting user response to human authority request
+- Transitions to: SUBMITTED (when user provides information)
+- Transitions to: ESCALATION_TIMEOUT (if no response after 14 days)
+- Actions allowed: User responds with additional information
+
+**State: UNDER_HUMAN_REVIEW**
+- Human authority actively reviewing request
+- Transitions to: REJECTED (human authority makes rejection decision)
+- Transitions to: APPROVED (human authority makes approval decision)
+- Transitions to: MORE_INFO_NEEDED (human authority requests additional information)
+- Actions allowed: Human authority records determinations and decision
+
+**State: APPROVED**
+- Human authority has approved member change
+- Transitions to: READY_FOR_BRO_SUBMISSION (decision finalized)
+- Actions allowed: System prepares BRO submission
+
+**State: READY_FOR_BRO_SUBMISSION**
+- All approvals complete, documents validated
+- Transitions to: SUBMITTED_TO_BRO (when human authority initiates submission)
+- Transitions to: SUBMISSION_FAILED (if pre-BRO validation fails)
+- Actions allowed: Human authority may submit to BRO
+
+**State: SUBMISSION_FAILED**
+- BRO submission failed (technical or validation error)
+- Transitions to: READY_FOR_BRO_SUBMISSION (after issue resolved)
+- Transitions to: ESCALATED_FOR_REVIEW (if human intervention needed)
+- Actions allowed: Human authority resolves issue and retries
+
+**State: SUBMITTED_TO_BRO**
+- Successfully submitted to Business Registration Office
+- Transitions to: UNDER_BRO_REVIEW (BRO acknowledges receipt)
+- Actions allowed: None (awaiting BRO processing)
+
+**State: UNDER_BRO_REVIEW**
+- BRO processing the registration
+- Transitions to: REGISTERED (BRO completes registration)
+- Transitions to: BRO_REJECTED (BRO rejects the submission)
+- Actions allowed: None (awaiting BRO decision)
+
+**State: REGISTERED**
+- Member change successfully registered with BRO
+- Transitions to: COMPLETED (final state)
+- Actions allowed: User can download updated registration certificate
+
+**State: COMPLETED**
+- Workflow complete, member change effective in registry
+- Transitions to: None (final state)
+- Actions allowed: Archive and view only
+
+**State: REJECTED**
+- Human authority has rejected member change
+- Transitions to: None (final state, no further processing)
+- Actions allowed: User may resubmit with corrections (creates new request)
+
+**State: BRO_REJECTED**
+- BRO rejected the registration submission
+- Transitions to: ESCALATED_FOR_REVIEW (human authority must investigate)
+- Actions allowed: Human authority investigates rejection reason
+
+**State: ESCALATED_FOR_REVIEW**
+- Request escalated to senior human authority
+- Transitions to: UNDER_HUMAN_REVIEW (senior review begun)
+- Transitions to: APPROVED (senior authority approves after review)
+- Transitions to: REJECTED (senior authority rejects after review)
+- Actions allowed: Senior human authority makes final determination
+
+**State: ESCALATION_TIMEOUT**
+- Request stuck in escalation for >30 days
+- Transitions to: ESCALATED_FOR_REVIEW (automatic escalation)
+- Actions allowed: System alerts administrators and human authority
+
+### State Transition Diagram
+
+```
+DRAFT → SUBMITTED → AI_VALIDATING ┐
+         ↑                        ├→ VALIDATION_PASSED → AWAITING_HUMAN_REVIEW →
+         └────────────────────────┘                          ↓
+                               RESUBMIT_REQUESTED            │
+                                    ↑                        UNDER_HUMAN_REVIEW
+                                    │                        ↙  ↓   ↘
+                           VALIDATION_FAILED          APPROVED REJECTED ESCALATED_FOR_
+                                    ↑                  ↓          (END)  CLARIFICATION
+                           ESCALATED_FOR_REVIEW      │                    ↓
+                                    ↑                │            AWAITING_USER_RESPONSE
+                                    │                │                    ↓
+                                    └────────────────┘          (resubmit or timeout)
+                                                                        ↓
+                                                            ESCALATION_TIMEOUT
+                                                                    ↓
+                                                    ESCALATED_FOR_REVIEW (senior)
+
+APPROVED → READY_FOR_BRO_SUBMISSION → SUBMITTED_TO_BRO → UNDER_BRO_REVIEW ┐
+                    ↓                                                      ├→ REGISTERED → COMPLETED
+            SUBMISSION_FAILED                                    BRO_REJECTED
+                    ↓                                                      ↓
+    ESCALATED_FOR_REVIEW (human resolves)             ESCALATED_FOR_REVIEW (investigate)
+```
+
+---
+
+## 10. STATE MACHINE & TRANSITIONS
+
+### Status Display for User
+
+**User Dashboard:**
+- "My Member Change Requests" list showing:
+  - Enterprise name
+  - Change type (use case)
+  - Request ID
+  - Current status (with color coding)
+  - Submitted date
+  - Days in current status
+  - Next expected action
+
+**Status Colors:**
+- Draft: Gray (user action needed)
+- Submitted/Validating: Blue (system processing)
+- Awaiting Human Review: Yellow (human review pending)
+- Approved: Green (proceeding to registration)
+- Under BRO Review: Purple (BRO processing)
+- Registered: Green (complete)
+- Rejected: Red (needs resubmission)
+
+**Status Timeline View:**
+- Complete history of status changes
+- Each status shows: Timestamp, duration in that status, who changed status
+- Expandable details for each status
+
+### Status Notifications
+
+**Automatic Notifications Sent:**
+1. Submission confirmed: "Request received and queued for validation"
+2. Validation complete: "Your request has passed validation" or "Issues found, resubmission needed"
+3. Human review assigned: "Your request assigned to [Authority Name] for review"
+4. More information needed: "Additional information requested - respond by [Date]"
+5. Approved: "Your request has been approved and submitted to BRO"
+6. Rejected: "Your request has been rejected - reason: [Reason]"
+7. BRO submission: "Submitted to Business Registration Office - Reference: [Ref]"
+8. BRO registered: "Successfully registered - effective date [Date]"
+9. Escalation alert: "Your request has been escalated due to [Reason]"
+
+**Email & In-System Notifications:**
+- All notifications sent via email and displayed in user dashboard
+- User may configure notification preferences
+- Critical notifications: Always sent regardless of preference
+
+### Performance Metrics
+
+**System Tracks:**
+- Average time from submission to AI validation complete
+- Average time from validation to human review assignment
+- Average time in human review
+- Average time from approval to BRO submission
+- Average time from BRO submission to registration
+- Rejection rate by use case
+- Escalation rate and reasons
+- User satisfaction with process
+
+---
+
+## 11. STATUS TRACKING & MONITORING
+
+### Use Case Mapping
+
+**UC-MS-01: Addition of New Member/Shareholder**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Member eligibility, conflict of interest, capital appropriateness
+- Key documents: New member ID, capital contribution proof, charter amendment (if needed)
+- BRO notification required: Yes
+
+**UC-MS-02: Removal of Member/Shareholder**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Removal legality, capital return appropriateness
+- Key documents: Member removal notice, capital return documentation, charter amendment
+- BRO notification required: Yes
+
+**UC-MS-03: Member Stake Transfer**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Transfer legality, new member eligibility, consideration appropriateness
+- Key documents: Transfer agreement, new member ID, charter amendment
+- BRO notification required: Yes
+
+**UC-MS-04: Member Voluntary Withdrawal**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Withdrawal legality, capital return appropriateness
+- Key documents: Withdrawal notice, capital return documentation, charter amendment
+- BRO notification required: Yes
+
+**UC-MS-05: Correction of Member Information**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Correction accuracy, correction appropriateness
+- Key documents: Correction documentation, updated member information
+- BRO notification required: Yes (if registry information affected)
+
+**UC-MS-06: Member Change Due to Corporate Restructuring**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Restructuring legality, member change legality, new member eligibility
+- Key documents: Restructuring documentation, member information, charter/merger agreements
+- BRO notification required: Yes
+
+**UC-MS-07: Member Capital Contribution Increase**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Capital increase legality, contribution appropriateness
+- Key documents: Capital increase agreement, contribution documentation, charter amendment
+- BRO notification required: Yes
+
+**UC-MS-08: Member Conversion (Individual to Corporate or Vice Versa)**
+- Workflow stages used: All stages 1-8
+- Human determinations required: Conversion legality, new entity eligibility
+- Key documents: Entity conversion documents, new entity information, charter amendment
+- BRO notification required: Yes
+
+### Use Case-Specific Workflows
+
+Each use case triggers specific:
+- Required documents checklist
+- Human determination questions and criteria
+- Legal basis articles to be cited
+- Validation rules applied
+- Escalation triggers and procedures
+
+---
+
+## 12. INTEGRATION WITH USE CASES
+
+### When Escalations Occur
+
+1. **Document Issues Escalation:**
+   - Trigger: Unclear or ambiguous documents that system cannot validate
+   - Route to: Compliance Officer
+   - Decision: Request clarification or correction from user
+
+2. **Conflicting Information Escalation:**
+   - Trigger: Documents contain conflicting information
+   - Route to: Legal Counsel
+   - Decision: Interpret documents and determine validity
+
+3. **Complex Legal Question Escalation:**
+   - Trigger: Request involves unusual circumstances or ambiguous legal interpretation
+   - Route to: Senior Legal Authority
+   - Decision: Make legal determination on appropriate course
+
+4. **Enterprise Compliance Issue Escalation:**
+   - Trigger: Enterprise's compliance history or status raises concerns
+   - Route to: Compliance Manager
+   - Decision: Approve with conditions or request additional investigation
+
+5. **Capital/Financial Appropriateness Escalation:**
+   - Trigger: Capital contribution or return amount raises questions
+   - Route to: Financial Reviewer
+   - Decision: Assess financial appropriateness
+
+6. **Member Conflict of Interest Escalation:**
+   - Trigger: Potential conflict of interest detected
+   - Route to: Ethics Officer
+   - Decision: Assess conflict and make determination
+
+7. **Restructuring Complexity Escalation:**
+   - Trigger: Member changes related to complex restructuring
+   - Route to: Restructuring Specialist
+   - Decision: Assess restructuring impact on member changes
+
+### Authority Hierarchy
+
+**Level 1: Compliance Officer**
+- Initial review of document issues
+- Can request clarifications from user
+- Can escalate to higher levels if needed
+
+**Level 2: Financial Reviewer / Ethics Officer**
+- Reviews capital and conflict of interest matters
+- Makes determinations within their domain
+- Can escalate to Senior Legal Authority if needed
+
+**Level 3: Legal Counsel**
+- Interprets complex legal documents
+- Reviews document conflicts
+- Makes legal determinations
+- Can escalate to Director level if needed
+
+**Level 4: Senior Legal Authority (Director)**
+- Final review authority
+- Makes final determinations on complex cases
+- Can override lower-level decisions with written justification
+- Responsible for legal compliance and policy decisions
+
+### Escalation SLA (Service Level Agreements)
+
+- Level 1 escalation must be addressed within 3 business days
+- Level 2 escalation must be addressed within 5 business days
+- Level 3 escalation must be addressed within 7 business days
+- Level 4 escalation must be addressed within 10 business days
+- Escalation timeout (>30 days) triggers automatic notification to management
+
+---
+
+## 13. ESCALATION ROUTING & AUTHORITY HIERARCHY
+
+### AI System Constraints
+
+**ABSOLUTE PROHIBITIONS:**
+- AI CANNOT approve or reject member changes
+- AI CANNOT assess member eligibility or qualification for membership
+- AI CANNOT evaluate appropriateness of capital contributions or returns
+- AI CANNOT make any legal determinations or interpretations
+- AI CANNOT bypass escalation requirements
+- AI CANNOT modify user-submitted information
+- AI CANNOT override human authority decisions
+
+### Allowed AI Actions
+
+- **Document validation:** Check for presence, format, completeness, file integrity
+- **Structural rule checking:** Validate data format, field completeness, date formats
+- **Information consistency checking:** Detect obvious conflicts or inconsistencies
+- **Routing and workflow management:** Route requests through appropriate workflow stages
+- **Audit logging:** Record all actions with timestamps and actor information
+- **User notification:** Send notifications about status changes (no legal interpretation)
+- **Error detection:** Identify technical errors or system issues
+
+### Human Authority Requirements
+
+- **All member eligibility assessments:** Made by human authority
+- **All legal determinations:** Made by human authority
+- **All approval/rejection decisions:** Made by human authority
+- **All financial appropriateness assessments:** Made by human authority
+- **All conflict of interest determinations:** Made by human authority
+- **All final decisions:** Made by human authority with written reasoning
+
+### Data Protection Requirements
+
+- All request data encrypted in transit and at rest
+- Access logs maintained for all personnel accessing requests
+- User personally identifiable information protected per applicable law
+- Audit trail protected and tamper-proof
+- Request data retained per legal retention requirements (minimum 5 years)
+- User may request data export in standard format
+
+### Legal Compliance Requirements
+
+- All decisions must cite applicable legal articles (Law 59/2020/QH14 or Decree 01/2021/ND-CP)
+- All requests remain DRAFT until BRO registration is complete
+- All BRO submissions made per established government procedures
+- All escalations logged and justified
+- Workflow complies with Vietnam business registration requirements
+
+### Quality Assurance
+
+- Random audits of approved requests (10% sample)
+- Verification that human authorities properly addressed escalations
+- Verification that decisions include required legal citations
+- Verification that audit trail is complete and accurate
+- Annual compliance assessment with legal counsel
+
+---
+
+END OF MEMBER/SHAREHOLDER CHANGE WORKFLOW
+
+### 7.1 Validation Errors
+
+**Document Upload Errors:**
+- Error: File too large
+  - Action: User must reduce file size or compress
+  - Message: "File exceeds maximum size. Maximum allowed: [Size]. Your file: [Size]"
+
+- Error: Unsupported file format
+  - Action: User must convert to supported format
+  - Message: "File format not supported. Supported formats: PDF, DOCX, JPG, PNG"
+
+- Error: File appears corrupted
+  - Action: User must re-upload or provide new version
+  - Message: "File cannot be read. Please re-upload or provide a new version."
+
+**Form Validation Errors:**
+- Error: Required field missing
+  - Action: User must complete field
+  - Message: "This field is required. Please provide: [Field name]"
+
+- Error: Invalid date
+  - Action: User must enter valid calendar date
+  - Message: "Please enter a valid date (YYYY-MM-DD format)"
+
+- Error: Duplicate submission
+  - Action: User must contact support or reopen existing request
+  - Message: "A request for this change is already under review. Request ID: [ID]"
+
+### 7.2 System Errors
+
+**Escalation Timeout:**
+- Error: Request stuck in escalation for >30 days
+  - Action: System alerts human authority and user
+  - Notification: "Your request has been pending review for extended period. We are investigating."
+
+**Communication Failures:**
+- Error: BRO submission fails
+  - Action: System logs error, alerts human authority
+  - Action: Human authority retries or contacts BRO directly
+  - User notified: "Technical issue encountered. We are working to resolve."
+
+**Data Inconsistency:**
+- Error: Request data corrupted or inconsistent
+  - Action: System logs error, alerts administrators
+  - User notified: "Technical issue encountered. Support team has been notified."
+
+---
+
+## 14. AUDIT & COMPLIANCE LOGGING
+
+### 10.1 Audit Trail
+
+**System Logs Every Action:**
+- Submission: User, timestamp, IP address, documents submitted
+- Validation: Validation performed, results, timestamp
+- Escalation: Escalated to human authority, timestamp
+- Human Review: Human authority, determinations made, timestamp
+- Decision: Decision made, reasoning, legal basis, timestamp
+- BRO Submission: Submitted by, timestamp, BRO reference
+- BRO Completion: Completion received, effective date, timestamp
+- Status Changes: All status transitions with timestamps
+
+**Audit Log Access:**
+- Human authority: Can view audit trail for any request
+- User: Can view their own audit trail (limited)
+- Administrators: Can view all audit trails
+
+**Audit Log Display:**
+- Timeline view showing all actions
+- Each entry shows: Action type, actor, timestamp, details
+- Fully searchable and filterable
+
+### 10.2 Legal Compliance
+
+**Legal Basis Citation:**
+- Every human decision must cite applicable legal articles
+- Legal basis options: Law 59/2020/QH14, Decree 01/2021/ND-CP
+- Citations appear in: Decision record, user notifications, BRO submission
+
+**DRAFT Status Enforcement:**
+- All requests remain DRAFT until registered with BRO
+- User repeatedly notified: "This is DRAFT until registered"
+- No enforcement of member changes until BRO registration
+
+**Human Authority Requirements:**
+- All approval/rejection decisions require human authority
+- AI cannot make any approval/rejection determinations
+- All legal assessments must be made by human authority
+
+---
+
+## 15. GLOBAL CONSTRAINTS & SAFEGUARDS
+
+---
+
+## 16. VERSION & MAINTENANCE
+
+**Workflow Version:** 1.0  
+**Created:** December 18, 2025  
+**Last Updated:** December 18, 2025  
+**Status:** DRAFT - AWAITING HUMAN LEGAL REVIEW  
+
+**Change Log:**
+- Version 1.0: Initial workflow definition with 14 comprehensive sections covering:
+  1. Workflow Purpose & Scope
+  2. High-Level Workflow Stages
+  3. Request Submission Workflow
+  4. AI Validation Workflow
+  5. Human Review Workflow
+  6. Registry Submission Workflow
+  7. (Integrated into other sections)
+  8. (Integrated into other sections)
+  9. Error & Exception Handling
+  10. Audit & Compliance Logging
+  11. State Machine & Transitions
+  12. Status Tracking & Monitoring
+  13. Integration with Use Cases (UC-MS-01 through UC-MS-08)
+  14. Escalation Routing & Authority Hierarchy
+  15. Global Constraints & Safeguards
+
+**Maintenance Procedure:**
+- Changes to workflow require legal authority review
+- Updates to member determination requirements require legal counsel
+- All changes documented and versioned
+- User interface updates tested before deployment
+- Workflow compliance verified quarterly with Business Registration Office
+- AI validation rules updated as needed based on legal changes
+
+**Review Schedule:**
+- Annual legal compliance review (December)
+- Quarterly operational performance review (March, June, September)
+- Immediate review if legal requirements change
+
+---
+
+END OF MEMBER/SHAREHOLDER CHANGE WORKFLOW

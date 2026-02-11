@@ -1,0 +1,27 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# API Specification – company_registration Procedure
+
+**DRAFT – AWAITING HUMAN LEGAL REVIEW**
+
+## Structural Documentation Only
+
+This document defines the API contract and system interfaces for the enterprise company registration procedure.
+
+### Purpose
+
+- Specification of API endpoints and data contracts.
+- No procedural automation without human approval.
+- No assumptions about process flow or outcomes.
+
+### Scope
+
+- API endpoint definitions
+- Request/response schemas
+- Data exchange specifications
+- System integration points
+
+### Notes
+
+- All content is structural documentation only.
+- API implementation and deployment are reserved for authorized HUMAN maintainers.
+- This file is a structural placeholder to satisfy HCCVN-AI minimum documentation requirements.

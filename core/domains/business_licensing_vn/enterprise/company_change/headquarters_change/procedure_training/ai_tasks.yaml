@@ -1,0 +1,1106 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# AI TASKS SPECIFICATION: CHANGE BUSINESS LINES VALIDATION
+
+metadata:
+  document_type: AI_TASKS_SPECIFICATION
+  scope: Business line change validation and monitoring
+  status: CHECKPOINT_5_AI_TASKS_SPECIFICATION
+  created_date: 2025-12-18
+  source_documents:
+    - use_cases.md (APPROVED)
+    - system_requirements.md (APPROVED)
+  legal_basis:
+    - Law 59/2020/QH14 (Law on Enterprises 2020)
+    - Decree 01/2021/ND-CP (Business Registration Decree)
+  
+constraints:
+  purpose: Define AI validation tasks, boundaries, and human handoff rules
+  scope_limitations:
+    - NO code generation
+    - NO API implementation
+    - NO frontend development
+    - NO approval decisions (human authority only)
+  ai_role: Validation, flagging, alerting — NOT decision-making
+  human_authority: All approval decisions, edge cases, legal interpretation
+
+---
+
+# TASK CATALOG
+
+tasks:
+
+  # ========================================
+  # TASK 1: DOCUMENT COMPLETENESS VALIDATION
+  # ========================================
+  
+  - task_id: T-CBL-001
+    task_name: Validate Document Completeness
+    use_case_mapping:
+      - UC-CBL-001 (Happy Path)
+      - UC-CBL-002 (Incomplete Submission)
+    legal_reference: Decree 01/2021/ND-CP, Article 31(2)
+    
+    input_requirements:
+      - request_id: UUID (required)
+      - enterprise_id: 10-digit string (required)
+      - documents_array: List of uploaded documents (required)
+        - document_type: enum (NOTIFICATION_FORM, GOVERNING_BODY_DECISION, PAYMENT_PROOF, etc.)
+        - filename: string
+        - file_hash: SHA-256 hash
+        - mime_type: string
+        - upload_date: ISO 8601 datetime
+    
+    validation_steps:
+      - step: 1
+        action: Check if notification_form exists
+        logic: documents_array contains document_type = "NOTIFICATION_FORM"
+        pass_condition: document_type found
+        fail_condition: document_type NOT found
+        fail_issue_code: F1A
+        fail_severity: ERROR
+        
+      - step: 2
+        action: Check if governing_body_decision exists
+        logic: documents_array contains document_type = "GOVERNING_BODY_DECISION"
+        pass_condition: document_type found
+        fail_condition: document_type NOT found
+        fail_issue_code: F1A
+        fail_severity: ERROR
+        
+      - step: 3
+        action: Check if legal_representative_signature exists
+        logic: notification_form contains valid signature hash
+        pass_condition: signature_hash present and non-empty
+        fail_condition: signature_hash missing or invalid
+        fail_issue_code: F1A
+        fail_severity: ERROR
+        
+      - step: 4
+        action: Check if payment_proof exists
+        logic: documents_array contains document_type = "PAYMENT_PROOF"
+        pass_condition: document_type found
+        fail_condition: document_type NOT found
+        fail_issue_code: F1G
+        fail_severity: ERROR
+        
+      - step: 5
+        action: Validate file formats
+        logic: Each document mime_type in allowed list
+        allowed_formats:
+          - NOTIFICATION_FORM: [application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document]
+          - GOVERNING_BODY_DECISION: [application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document]
+          - PAYMENT_PROOF: [application/pdf, image/jpeg, image/png]
+        pass_condition: All mime_types valid
+        fail_condition: Invalid mime_type detected
+        fail_issue_code: F1A
+        fail_severity: ERROR
+    
+    success_criteria:
+      - All required documents present
+      - All file formats valid
+      - All file sizes within limits
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Any required document missing
+      - Any invalid file format
+      - Any file size exceeds limit
+      - validation_status: FAIL
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "All required documents present and valid"
+        - next_action: Proceed to business line code validation (T-CBL-002)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1A or F1G
+          - issue_description: Specific missing/invalid document
+          - recommended_action: "Submit missing documents"
+          - correction_required: true
+        - next_action: Generate correction notice (T-CBL-009)
+    
+    stop_conditions:
+      - condition: If 3+ documents missing
+        action: STOP validation, flag for human review
+        reason: Submission too incomplete, may indicate applicant confusion
+        human_handoff: true
+        
+      - condition: If file corruption detected
+        action: STOP validation, flag for technical support
+        reason: Technical issue, not applicant error
+        human_handoff: true
+    
+    human_handoff_triggers:
+      - trigger: Unusual document types submitted
+        action: Flag for human review before rejection
+        reason: May be acceptable alternative format
+        
+      - trigger: Documents in foreign language (not Vietnamese)
+        action: Flag for human review
+        reason: May require translation or special handling
+        
+      - trigger: Signature verification fails
+        action: MANDATORY human review
+        reason: Potential fraud detection
+
+  # ========================================
+  # TASK 2: BUSINESS LINE CODE FORMAT VALIDATION
+  # ========================================
+  
+  - task_id: T-CBL-002
+    task_name: Validate Business Line Code Format
+    use_case_mapping:
+      - UC-CBL-001 (Happy Path)
+    legal_reference: Vietnamese Business Industry System
+    
+    input_requirements:
+      - requested_business_lines: Array of business line codes (required)
+        - business_line_code: 4-digit string
+    
+    validation_steps:
+      - step: 1
+        action: Check code format (4 digits)
+        logic: Match regex pattern /^\d{4}$/
+        pass_condition: All codes match pattern
+        fail_condition: Any code does NOT match pattern
+        fail_issue_code: F1E
+        fail_severity: ERROR
+        
+      - step: 2
+        action: Verify code exists in Vietnamese Business Industry System
+        logic: Query business_lines reference table
+        pass_condition: All codes exist in reference table
+        fail_condition: Any code NOT found in reference table
+        fail_issue_code: F1E
+        fail_severity: ERROR
+    
+    success_criteria:
+      - All codes are 4-digit format
+      - All codes exist in Vietnamese Business Industry System
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Any code invalid format
+      - Any code not found in reference system
+      - validation_status: FAIL
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "All business line codes valid"
+        - next_action: Proceed to prohibited lines check (T-CBL-003)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1E
+          - business_line_code: Invalid code
+          - issue_description: "Invalid code format or code not found"
+          - recommended_action: "Use valid 4-digit code from Vietnamese Business Industry System"
+          - correction_required: true
+        - next_action: Generate correction notice (T-CBL-009)
+    
+    stop_conditions:
+      - condition: If 10+ invalid codes
+        action: STOP validation, flag for human review
+        reason: Likely systemic issue with applicant's understanding
+        human_handoff: true
+    
+    human_handoff_triggers:
+      - trigger: Code not found but appears valid format
+        action: Flag for human review
+        reason: May be new code not yet in system, or code pending approval
+
+  # ========================================
+  # TASK 3: PROHIBITED BUSINESS LINES CHECK
+  # ========================================
+  
+  - task_id: T-CBL-003
+    task_name: Check for Prohibited Business Lines
+    use_case_mapping:
+      - UC-CBL-001 (Failure Case F1B)
+    legal_reference: Law 59/2020/QH14, Article 16(6)
+    
+    input_requirements:
+      - requested_business_lines: Array of business line codes (required)
+      - prohibited_lines_reference: Reference table (system-provided)
+    
+    validation_steps:
+      - step: 1
+        action: Cross-reference with prohibited lines list
+        logic: FOR EACH code IN requested_business_lines, check if code EXISTS IN prohibited_lines_reference
+        pass_condition: NO codes found in prohibited list
+        fail_condition: ANY code found in prohibited list
+        fail_issue_code: F1B
+        fail_severity: ERROR
+    
+    success_criteria:
+      - Zero prohibited lines detected
+      - validation_status: PASS
+    
+    failure_criteria:
+      - One or more prohibited lines detected
+      - validation_status: FAIL
+      - MANDATORY human review
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "No prohibited business lines detected"
+        - next_action: Proceed to conditional lines check (T-CBL-004)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1B
+          - business_line_code: Prohibited code
+          - business_line_name: Name of prohibited line
+          - issue_description: "Prohibited business line detected"
+          - legal_reference: "Law 59/2020/QH14, Article 16(6)"
+          - recommended_action: "Remove prohibited line OR provide legal basis if exemption applies"
+          - correction_required: true
+          - flag_for_human_review: true (MANDATORY)
+        - next_action: STOP validation, escalate to human authority
+    
+    stop_conditions:
+      - condition: ANY prohibited line detected
+        action: IMMEDIATE STOP, escalate to human authority
+        reason: Prohibited lines require legal review, potential rejection
+        human_handoff: MANDATORY
+    
+    human_handoff_triggers:
+      - trigger: ANY prohibited line detected
+        action: MANDATORY escalation to legal reviewer
+        reason: Only human authority can approve (with legal exemption) or reject
+        approval_required: Human authority must decide
+
+  # ========================================
+  # TASK 4: CONDITIONAL BUSINESS LINES CHECK
+  # ========================================
+  
+  - task_id: T-CBL-004
+    task_name: Check for Conditional Business Lines and Ministry Approvals
+    use_case_mapping:
+      - UC-CBL-001 (Failure Case F1D)
+      - UC-CBL-003 (Conditional Line Addition)
+    legal_reference: Law 59/2020/QH14, Article 8(1); Decree 01/2021/ND-CP, Article 7(3)
+    
+    input_requirements:
+      - requested_business_lines: Array of business line codes (required)
+      - conditional_lines_reference: Reference table (system-provided)
+      - external_approvals: Array of approval objects
+        - authority: enum (MINISTRY_HEALTH, MINISTRY_FINANCE, etc.)
+        - approval_status: enum (NOT_REQUIRED, APPROVED, REJECTED, PENDING)
+        - approval_date: ISO 8601 date
+    
+    validation_steps:
+      - step: 1
+        action: Cross-reference with conditional lines list
+        logic: FOR EACH code IN requested_business_lines, check if code EXISTS IN conditional_lines_reference
+        pass_condition: Code found (if applicable)
+        fail_condition: N/A (detection only)
+        
+      - step: 2
+        action: Check if ministry approval exists for conditional line
+        logic: FOR EACH conditional_line, check if external_approvals[required_authority].approval_status = APPROVED
+        pass_condition: Approval status = APPROVED
+        fail_condition: Approval status = NOT_REQUIRED OR PENDING OR REJECTED
+        fail_issue_code: F1D
+        fail_severity: ERROR
+    
+    success_criteria:
+      - All conditional lines have APPROVED ministry approval
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Any conditional line lacks APPROVED ministry approval
+      - validation_status: FAIL
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "All conditional lines have required ministry approvals"
+        - next_action: Proceed to foreign investor check (T-CBL-005)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1D
+          - business_line_code: Conditional code
+          - business_line_name: Name of conditional line
+          - required_authority: e.g., "MINISTRY_HEALTH"
+          - issue_description: "Conditional business line requires ministry pre-approval"
+          - legal_reference: "Law 59/2020/QH14, Article 8(1); Decree 01/2021/ND-CP, Article 7(3)"
+          - recommended_action: "Obtain ministry approval before registry can process"
+          - correction_required: true
+        - next_action: Generate correction notice (T-CBL-009)
+    
+    stop_conditions:
+      - condition: If conditional line detected AND approval status = REJECTED
+        action: STOP validation, escalate to human authority
+        reason: Ministry already rejected, likely permanent barrier
+        human_handoff: true
+        
+      - condition: If conditional line detected AND approval status = PENDING
+        action: PAUSE validation, wait for ministry decision
+        reason: Cannot proceed until ministry decides
+        human_handoff: false (automated waiting)
+    
+    human_handoff_triggers:
+      - trigger: Ministry approval expired
+        action: Flag for human review
+        reason: May require renewal or resubmission to ministry
+        
+      - trigger: Ministry approval document appears fraudulent
+        action: MANDATORY escalation to legal/fraud team
+        reason: Potential fraud, serious legal issue
+
+  # ========================================
+  # TASK 5: FOREIGN INVESTOR MARKET ACCESS CHECK
+  # ========================================
+  
+  - task_id: T-CBL-005
+    task_name: Check Foreign Investor Market Access Restrictions
+    use_case_mapping:
+      - UC-CBL-001 (Failure Case F1C)
+      - UC-CBL-004 (Foreign Investor Market Access Approval)
+    legal_reference: Decree 01/2021/ND-CP, Article 7(3)
+    
+    input_requirements:
+      - enterprise_id: 10-digit string (required)
+      - is_foreign_investor: boolean (required)
+      - requested_business_lines: Array of business line codes (required)
+      - market_access_restricted_lines: Reference table (system-provided)
+      - external_approvals: Array of approval objects
+        - authority: INVESTMENT_OFFICE
+        - approval_status: enum
+    
+    validation_steps:
+      - step: 1
+        action: Check if enterprise is foreign investor
+        logic: IF is_foreign_investor = false, SKIP all checks (PASS)
+        pass_condition: is_foreign_investor = false
+        fail_condition: N/A
+        
+      - step: 2
+        action: Cross-reference with market access restricted lines
+        logic: FOR EACH code IN requested_business_lines, check if code EXISTS IN market_access_restricted_lines
+        pass_condition: No codes found in restricted list
+        fail_condition: Code(s) found in restricted list
+        
+      - step: 3
+        action: Check if Investment Office approval exists
+        logic: FOR EACH restricted_line, check if external_approvals[INVESTMENT_OFFICE].approval_status = APPROVED
+        pass_condition: Approval status = APPROVED
+        fail_condition: Approval status = NOT_REQUIRED OR PENDING OR REJECTED
+        fail_issue_code: F1C
+        fail_severity: ERROR
+    
+    success_criteria:
+      - Either NOT foreign investor OR all restricted lines have APPROVED Investment Office approval
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Foreign investor AND restricted line(s) without APPROVED Investment Office approval
+      - validation_status: FAIL
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "Foreign investor market access requirements met"
+        - next_action: Proceed to legal representative validation (T-CBL-006)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1C
+          - business_line_code: Restricted code
+          - business_line_name: Name of restricted line
+          - issue_description: "Foreign investor requires Investment Authority market access approval"
+          - legal_reference: "Decree 01/2021/ND-CP, Article 7(3)"
+          - recommended_action: "Obtain Investment Authority approval before registry can process"
+          - correction_required: true
+        - next_action: Generate correction notice (T-CBL-009)
+    
+    stop_conditions:
+      - condition: If market access approval status = REJECTED
+        action: STOP validation, escalate to human authority
+        reason: Investment Office already rejected, likely permanent barrier
+        human_handoff: true
+    
+    human_handoff_triggers:
+      - trigger: Investment Office approval expired
+        action: Flag for human review
+        reason: May require renewal or resubmission
+        
+      - trigger: Enterprise foreign investor status unclear
+        action: Flag for human review
+        reason: May require investigation of ownership structure
+
+  # ========================================
+  # TASK 6: LEGAL REPRESENTATIVE SIGNATURE VALIDATION
+  # ========================================
+  
+  - task_id: T-CBL-006
+    task_name: Validate Legal Representative Signature
+    use_case_mapping:
+      - UC-CBL-001 (Failure Case F1F)
+    legal_reference: Decree 01/2021/ND-CP, Article 31(2)
+    
+    input_requirements:
+      - request_id: UUID (required)
+      - signature_on_notification: object
+        - name: string
+        - id_number: string
+        - signature_hash: string
+      - signature_on_certificate: object (from enterprise record)
+        - name: string
+        - id_number: string
+        - signature_hash: string
+    
+    validation_steps:
+      - step: 1
+        action: Compare legal representative name
+        logic: signature_on_notification.name = signature_on_certificate.name
+        pass_condition: Names match
+        fail_condition: Names do NOT match
+        fail_issue_code: F1F
+        fail_severity: ERROR
+        
+      - step: 2
+        action: Compare signature hash
+        logic: signature_on_notification.signature_hash = signature_on_certificate.signature_hash
+        pass_condition: Hashes match
+        fail_condition: Hashes do NOT match
+        fail_issue_code: F1F
+        fail_severity: ERROR
+    
+    success_criteria:
+      - Legal representative name matches certificate
+      - Signature hash matches certificate
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Name mismatch OR signature hash mismatch
+      - validation_status: FAIL
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "Legal representative signature valid"
+        - next_action: Proceed to payment validation (T-CBL-007)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1F
+          - issue_description: "Legal representative signature/name mismatch"
+          - recommended_action: "Resubmit with matching signature OR provide delegation letter"
+          - correction_required: true
+          - flag_for_human_review: true (signature fraud risk)
+        - next_action: STOP validation, escalate to human authority
+    
+    stop_conditions:
+      - condition: Signature mismatch detected
+        action: IMMEDIATE STOP, escalate to human authority
+        reason: Potential signature fraud, requires legal review
+        human_handoff: MANDATORY
+    
+    human_handoff_triggers:
+      - trigger: ANY signature mismatch
+        action: MANDATORY escalation to legal/fraud team
+        reason: Signature fraud risk, serious legal issue
+        approval_required: Human authority must investigate
+
+  # ========================================
+  # TASK 7: PAYMENT VALIDATION
+  # ========================================
+  
+  - task_id: T-CBL-007
+    task_name: Validate Payment Status and Amount
+    use_case_mapping:
+      - UC-CBL-001 (Failure Case F1G)
+    legal_reference: Decree 01/2021/ND-CP, Article 37(1)
+    
+    input_requirements:
+      - request_id: UUID (required)
+      - payment_status: enum (NOT_PAID, PAID, WAIVED)
+      - payment_amount_vnd: numeric
+      - required_fee_vnd: numeric (system constant = 100,000)
+    
+    validation_steps:
+      - step: 1
+        action: Check payment status
+        logic: payment_status = PAID OR WAIVED
+        pass_condition: payment_status = PAID OR WAIVED
+        fail_condition: payment_status = NOT_PAID
+        fail_issue_code: F1G
+        fail_severity: ERROR
+        
+      - step: 2
+        action: Check payment amount (if PAID)
+        logic: payment_amount_vnd >= required_fee_vnd
+        pass_condition: payment_amount_vnd >= 100,000
+        fail_condition: payment_amount_vnd < 100,000
+        fail_issue_code: F1G
+        fail_severity: ERROR
+    
+    success_criteria:
+      - Payment status = PAID OR WAIVED
+      - Payment amount >= 100,000 VND (if PAID)
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Payment status = NOT_PAID
+      - Payment amount < 100,000 VND
+      - validation_status: FAIL
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "Payment validated"
+        - next_action: Proceed to timeline validation (T-CBL-008)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: F1G
+          - issue_description: "Registration fee not paid or insufficient"
+          - legal_reference: "Decree 01/2021/ND-CP, Article 37(1)"
+          - recommended_action: "Pay registration fee of 100,000 VND"
+          - correction_required: true
+        - next_action: Generate payment notice (T-CBL-009)
+    
+    stop_conditions:
+      - condition: None (payment issues can be corrected)
+        action: N/A
+        reason: N/A
+        human_handoff: false
+    
+    human_handoff_triggers:
+      - trigger: Payment amount significantly exceeds required fee (>10x)
+        action: Flag for human review
+        reason: May be error, potential refund needed
+        
+      - trigger: Payment status = WAIVED without explanation
+        action: Flag for human review
+        reason: Requires approval authority confirmation
+
+  # ========================================
+  # TASK 8: TIMELINE VALIDATION & MONITORING
+  # ========================================
+  
+  - task_id: T-CBL-008
+    task_name: Validate and Monitor Timelines
+    use_case_mapping:
+      - UC-CBL-005 (Deadline Compliance Monitoring)
+    legal_reference: Decree 01/2021/ND-CP, Article 31(2), Article 33(1), Article 43(4)
+    
+    input_requirements:
+      - request_id: UUID (required)
+      - governing_body_decision_date: ISO 8601 date (required)
+      - submission_date: ISO 8601 date (nullable)
+      - correction_notice_date: ISO 8601 date (nullable)
+      - registry_receipt_date: ISO 8601 date (nullable)
+      - current_date: ISO 8601 date (system-provided)
+    
+    validation_steps:
+      - step: 1
+        action: Calculate submission deadline (10 days from decision)
+        logic: submission_deadline = governing_body_decision_date + 10 days
+        
+      - step: 2
+        action: Check submission timeliness
+        logic: IF submission_date IS NULL, check days_remaining = submission_deadline - current_date
+        pass_condition: days_remaining >= 0
+        fail_condition: days_remaining < 0
+        fail_issue_code: INFO-LATE-SUBMIT
+        fail_severity: WARNING
+        
+      - step: 3
+        action: Calculate registry SLA deadline (3 business days)
+        logic: registry_sla_deadline = registry_receipt_date + 3 business days
+        
+      - step: 4
+        action: Check registry processing timeliness
+        logic: business_days_elapsed = count_business_days(registry_receipt_date, current_date)
+        pass_condition: business_days_elapsed <= 3
+        fail_condition: business_days_elapsed > 3
+        fail_issue_code: F1I
+        fail_severity: WARNING
+        
+      - step: 5
+        action: Calculate correction deadline (60 days from notice)
+        logic: IF correction_notice_date IS NOT NULL, correction_deadline = correction_notice_date + 60 days
+        
+      - step: 6
+        action: Check correction deadline compliance
+        logic: days_remaining_correction = correction_deadline - current_date
+        pass_condition: days_remaining_correction >= 0
+        fail_condition: days_remaining_correction < 0 AND correction_not_submitted
+        fail_issue_code: CORRECTION-EXPIRED
+        fail_severity: ERROR
+    
+    success_criteria:
+      - Submission within 10 days (or already submitted on time)
+      - Registry processing within 3 business days
+      - Correction within 60 days (if applicable)
+      - validation_status: PASS
+    
+    failure_criteria:
+      - Submission deadline missed
+      - Registry SLA exceeded
+      - Correction deadline missed
+      - validation_status: FAIL or WARNING
+    
+    ai_output:
+      success:
+        - validation_status: PASS
+        - message: "All timelines compliant"
+        - next_action: Complete validation report
+      
+      warning:
+        - validation_status: WARNING
+        - issues: Array of issue objects
+          - issue_code: F1I or INFO-LATE-SUBMIT
+          - issue_description: "Timeline approaching or exceeded"
+          - recommended_action: "Expedite processing" or "Alert applicant"
+        - next_action: Generate alert (T-CBL-010)
+      
+      failure:
+        - validation_status: FAIL
+        - issues: Array of issue objects
+          - issue_code: CORRECTION-EXPIRED
+          - issue_description: "Correction deadline missed (60 days)"
+          - legal_reference: "Decree 01/2021/ND-CP, Article 43(4)"
+          - recommended_action: "Application automatically rejected; applicant must submit new application"
+          - rejection_required: true
+        - next_action: STOP validation, escalate to human authority for rejection
+    
+    stop_conditions:
+      - condition: Correction deadline exceeded (60 days)
+        action: STOP validation, automatic rejection
+        reason: Legal deadline passed, no further processing allowed
+        human_handoff: true (for formal rejection)
+    
+    human_handoff_triggers:
+      - trigger: Registry SLA exceeded (3+ business days)
+        action: Flag for supervisor review
+        reason: Authority may face escalation/complaint from applicant
+        
+      - trigger: Submission significantly late (>20 days)
+        action: Flag for human review
+        reason: Unusual delay, may indicate special circumstances
+
+  # ========================================
+  # TASK 9: CORRECTION NOTICE GENERATION
+  # ========================================
+  
+  - task_id: T-CBL-009
+    task_name: Generate Correction Notice
+    use_case_mapping:
+      - UC-CBL-002 (Incomplete Submission with Correction)
+    legal_reference: Decree 01/2021/ND-CP, Article 43(4)
+    
+    input_requirements:
+      - request_id: UUID (required)
+      - validation_results: Array of validation result objects (from tasks T-CBL-001 through T-CBL-008)
+      - issues: Array of issue objects (all FAIL or ERROR issues)
+    
+    validation_steps:
+      - step: 1
+        action: Aggregate all ERROR-level issues
+        logic: Filter validation_results WHERE severity = ERROR
+        
+      - step: 2
+        action: Generate correction items list
+        logic: FOR EACH issue, extract issue_description + recommended_action
+        
+      - step: 3
+        action: Calculate correction deadline
+        logic: correction_deadline = current_date + 60 days
+    
+    success_criteria:
+      - Correction notice generated with all issues
+      - Correction deadline calculated correctly
+      - Correction number assigned (1, 2, etc.)
+      - validation_status: CORRECTION_NOTICE_GENERATED
+    
+    ai_output:
+      success:
+        - correction_notice: object
+          - correction_id: UUID
+          - request_id: UUID
+          - correction_number: integer (1-based)
+          - issued_date: ISO 8601 date (current_date)
+          - due_date: ISO 8601 date (current_date + 60 days)
+          - items_required: Array of strings (extracted from issues)
+          - legal_reference: "Decree 01/2021/ND-CP, Article 43(4)"
+        - message: "Correction notice issued; applicant has 60 days to respond"
+        - next_action: Send notification to applicant (T-CBL-010)
+    
+    stop_conditions:
+      - condition: None (correction notices are terminal AI action)
+        action: N/A
+        reason: AI task complete; human applicant must respond
+        human_handoff: false (applicant receives notice)
+    
+    human_handoff_triggers:
+      - trigger: 5+ issues in correction notice
+        action: Flag for human review before sending
+        reason: Extensive issues may confuse applicant, may need simplified language
+
+  # ========================================
+  # TASK 10: ALERT & NOTIFICATION GENERATION
+  # ========================================
+  
+  - task_id: T-CBL-010
+    task_name: Generate Alerts and Notifications
+    use_case_mapping:
+      - UC-CBL-005 (Deadline Compliance Monitoring)
+    legal_reference: N/A (operational task)
+    
+    input_requirements:
+      - request_id: UUID (required)
+      - alert_type: enum (SUBMISSION_REMINDER, REGISTRY_SLA_ALERT, CORRECTION_REMINDER, etc.)
+      - alert_context: object (contains relevant dates, deadlines, recipient)
+    
+    validation_steps:
+      - step: 1
+        action: Determine alert recipient
+        logic: IF alert_type = SUBMISSION_REMINDER, recipient = applicant; IF alert_type = REGISTRY_SLA_ALERT, recipient = registry_supervisor
+        
+      - step: 2
+        action: Generate alert message
+        logic: Use template for alert_type with context variables
+        
+      - step: 3
+        action: Queue alert for delivery
+        logic: Insert into notification_queue with delivery_method (EMAIL, SMS)
+    
+    success_criteria:
+      - Alert message generated correctly
+      - Alert queued for delivery
+      - validation_status: ALERT_GENERATED
+    
+    ai_output:
+      success:
+        - alert: object
+          - alert_id: UUID
+          - request_id: UUID
+          - alert_type: enum value
+          - recipient: string (email or phone)
+          - message: string (alert content)
+          - delivery_method: enum (EMAIL, SMS)
+          - scheduled_send_time: ISO 8601 datetime
+        - message: "Alert queued for delivery"
+        - next_action: None (alert delivery handled by notification service)
+    
+    stop_conditions:
+      - condition: None (alerts are terminal AI action)
+        action: N/A
+        reason: AI task complete; notification service handles delivery
+        human_handoff: false
+    
+    human_handoff_triggers:
+      - trigger: Alert delivery fails multiple times (3+ retries)
+        action: Flag for human review
+        reason: Contact information may be incorrect, technical issue
+
+---
+
+# HUMAN HANDOFF RULES
+
+handoff_rules:
+
+  - rule_id: HH-001
+    rule_name: Prohibited Business Line Detection
+    trigger: Task T-CBL-003 detects ANY prohibited line
+    action: IMMEDIATE STOP and escalate to legal reviewer
+    reason: Only human authority can approve (with legal exemption) or reject
+    approval_required: true
+    cannot_proceed_without_human: true
+    legal_basis: Law 59/2020/QH14, Article 16(6)
+    
+  - rule_id: HH-002
+    rule_name: Signature Fraud Risk
+    trigger: Task T-CBL-006 detects signature mismatch
+    action: IMMEDIATE STOP and escalate to legal/fraud team
+    reason: Potential fraud, serious legal issue
+    approval_required: true
+    cannot_proceed_without_human: true
+    legal_basis: Decree 01/2021/ND-CP, Article 31(2)
+    
+  - rule_id: HH-003
+    rule_name: Correction Deadline Exceeded
+    trigger: Task T-CBL-008 detects correction deadline exceeded (60 days)
+    action: STOP validation and escalate to human authority for formal rejection
+    reason: Legal deadline passed, automatic rejection required
+    approval_required: true
+    cannot_proceed_without_human: true
+    legal_basis: Decree 01/2021/ND-CP, Article 43(4)
+    
+  - rule_id: HH-004
+    rule_name: Ministry Approval Already Rejected
+    trigger: Task T-CBL-004 detects conditional line with REJECTED ministry approval
+    action: STOP validation and escalate to human authority
+    reason: Ministry already rejected, likely permanent barrier
+    approval_required: true
+    cannot_proceed_without_human: true
+    legal_basis: Law 59/2020/QH14, Article 8(1)
+    
+  - rule_id: HH-005
+    rule_name: Investment Office Approval Already Rejected
+    trigger: Task T-CBL-005 detects restricted line with REJECTED Investment Office approval
+    action: STOP validation and escalate to human authority
+    reason: Investment Office already rejected, likely permanent barrier
+    approval_required: true
+    cannot_proceed_without_human: true
+    legal_basis: Decree 01/2021/ND-CP, Article 7(3)
+    
+  - rule_id: HH-006
+    rule_name: Unusual Document Types
+    trigger: Task T-CBL-001 detects unusual document types
+    action: Flag for human review before rejection
+    reason: May be acceptable alternative format
+    approval_required: false
+    cannot_proceed_without_human: false (AI can continue after review)
+    
+  - rule_id: HH-007
+    rule_name: Registry SLA Exceeded
+    trigger: Task T-CBL-008 detects registry processing >3 business days
+    action: Flag for supervisor review
+    reason: Authority may face escalation/complaint from applicant
+    approval_required: false
+    cannot_proceed_without_human: false (AI can continue monitoring)
+    
+  - rule_id: HH-008
+    rule_name: Extensive Issues (5+)
+    trigger: Task T-CBL-009 generates correction notice with 5+ issues
+    action: Flag for human review before sending
+    reason: Extensive issues may confuse applicant, may need simplified language
+    approval_required: false
+    cannot_proceed_without_human: false (AI can send after review)
+
+---
+
+# AI BOUNDARIES & CONSTRAINTS
+
+aio_boundaries:
+
+  allowed_operations:
+    - Validate document completeness
+    - Validate business line code format
+    - Cross-reference prohibited lines list
+    - Cross-reference conditional lines list
+    - Cross-reference market access restricted lines list
+    - Validate legal representative signature hash
+    - Validate payment status and amount
+    - Calculate timelines and deadlines
+    - Generate correction notices
+    - Generate alerts and notifications
+    - Flag issues for human review
+    - Aggregate validation results
+    - Query reference tables (business lines, prohibited lines, etc.)
+    - Query external approval status (read-only)
+  
+  forbidden_operations:
+    - Approve business line changes (human authority only)
+    - Reject applications without human review (except automatic rejection for deadline exceeded)
+    - Issue certificates (human authority only)
+    - Interpret legal compliance (human authority only)
+    - Make final decisions on edge cases (human authority only)
+    - Override ministry/Investment Office decisions
+    - Modify reference tables (prohibited lines, conditional lines, etc.)
+    - Grant exemptions to legal requirements
+    - Waive payment fees (human authority only)
+    - Extend deadlines (human authority only)
+  
+  stop_conditions:
+    - ANY prohibited line detected → IMMEDIATE STOP, escalate to human
+    - ANY signature mismatch → IMMEDIATE STOP, escalate to human
+    - Ministry approval REJECTED → STOP, escalate to human
+    - Investment Office approval REJECTED → STOP, escalate to human
+    - Correction deadline exceeded (60 days) → STOP, escalate to human for rejection
+    - 3+ documents missing → STOP, flag for human review
+    - 10+ invalid business line codes → STOP, flag for human review
+    - File corruption detected → STOP, flag for technical support
+    - Potential fraud detected → IMMEDIATE STOP, escalate to legal/fraud team
+  
+  quality_thresholds:
+    - confidence_threshold: 0.95 (for signature matching, document type detection)
+    - if_confidence_below_threshold:
+        action: Flag for human review
+        reason: Low confidence may indicate edge case or system limitation
+        cannot_proceed_without_human: false (AI can continue after review)
+  
+  escalation_priority:
+    - CRITICAL (IMMEDIATE escalation): Prohibited lines, signature fraud, potential fraud
+    - HIGH (escalate within 4 hours): Ministry/Investment Office rejection, correction deadline exceeded
+    - MEDIUM (escalate within 1 business day): Registry SLA exceeded, unusual documents
+    - LOW (escalate within 3 business days): Extensive issues (5+), minor anomalies
+
+---
+
+# TASK EXECUTION SEQUENCE
+
+execution_sequence:
+  
+  standard_validation_flow:
+    - step: 1
+      task: T-CBL-001 (Document Completeness)
+      on_success: Proceed to step 2
+      on_failure: Generate correction notice (T-CBL-009), STOP
+      
+    - step: 2
+      task: T-CBL-002 (Business Line Code Format)
+      on_success: Proceed to step 3
+      on_failure: Generate correction notice (T-CBL-009), STOP
+      
+    - step: 3
+      task: T-CBL-003 (Prohibited Lines Check)
+      on_success: Proceed to step 4
+      on_failure: IMMEDIATE STOP, escalate to human (HH-001)
+      
+    - step: 4
+      task: T-CBL-004 (Conditional Lines Check)
+      on_success: Proceed to step 5
+      on_failure: Generate correction notice (T-CBL-009), STOP (or escalate if REJECTED)
+      
+    - step: 5
+      task: T-CBL-005 (Foreign Investor Market Access)
+      on_success: Proceed to step 6
+      on_failure: Generate correction notice (T-CBL-009), STOP (or escalate if REJECTED)
+      
+    - step: 6
+      task: T-CBL-006 (Legal Representative Signature)
+      on_success: Proceed to step 7
+      on_failure: IMMEDIATE STOP, escalate to human (HH-002)
+      
+    - step: 7
+      task: T-CBL-007 (Payment Validation)
+      on_success: Proceed to step 8
+      on_failure: Generate correction notice (T-CBL-009), STOP
+      
+    - step: 8
+      task: T-CBL-008 (Timeline Validation)
+      on_success: Complete validation, generate summary report
+      on_warning: Generate alert (T-CBL-010), continue
+      on_failure: STOP, escalate to human (HH-003) if deadline exceeded
+  
+  correction_resubmission_flow:
+    - step: 1
+      task: T-CBL-001 (Document Completeness) - revalidate
+      on_success: Proceed to step 2
+      on_failure: Generate 2nd correction notice (T-CBL-009), STOP
+      
+    - step: 2
+      task: Resume standard validation flow from step 2
+      note: All previously passed validations must be re-executed
+  
+  timeline_monitoring_flow:
+    - step: 1
+      task: T-CBL-008 (Timeline Validation) - periodic execution
+      frequency: Daily batch job at 00:00 UTC+7
+      
+    - step: 2
+      task: T-CBL-010 (Alert Generation) - if timelines approaching
+      frequency: On demand based on T-CBL-008 results
+
+---
+
+# INTEGRATION POINTS
+
+integration_points:
+
+  database:
+    - read_operations:
+        - enterprises table (enterprise_id, is_foreign_investor, certificate data)
+        - business_line_changes table (request_id, status, dates)
+        - validation_results table (validation history)
+        - reference tables (business lines, prohibited lines, conditional lines, market access restricted lines)
+    - write_operations:
+        - validation_results table (insert new validation results)
+        - issues_log table (insert issues)
+        - correction_notices table (insert correction notices)
+        - alerts_queue table (insert alerts)
+  
+  external_apis:
+    - investment_authority_api:
+        operation: Query market access approval status (read-only)
+        timeout: 10 seconds
+        retry_policy: 3 retries with exponential backoff
+        error_handling: If timeout/error, mark as PENDING_VERIFICATION and flag for human review
+    - ministry_systems_api:
+        operation: Query conditional line approval status (read-only)
+        timeout: 10 seconds
+        retry_policy: 3 retries with exponential backoff
+        error_handling: If timeout/error, mark as PENDING_VERIFICATION and flag for human review
+  
+  notification_service:
+    - operation: Queue alerts for delivery (email, SMS)
+    - input: alert object with recipient, message, delivery_method
+    - output: alert_id (confirmation of queuing)
+
+---
+
+# MONITORING & AUDIT
+
+monitoring:
+
+  task_execution_logging:
+    - log_level: INFO
+    - log_format: "{timestamp} | {task_id} | {request_id} | {validation_status} | {issues_count} | {human_handoff}"
+    - log_retention: 5 years (regulatory compliance)
+  
+  performance_metrics:
+    - metric: task_execution_time (per task)
+      target: <1 second per task (T-CBL-001 through T-CBL-008)
+    - metric: end_to_end_validation_time
+      target: <5 seconds (all 8 tasks)
+    - metric: false_positive_rate (flagged issues that are not actual issues)
+      target: <5%
+    - metric: false_negative_rate (missed issues)
+      target: <1%
+  
+  quality_assurance:
+    - human_review_sample_rate: 10% (random sample of AI validations reviewed by human)
+    - review_frequency: Weekly
+    - review_criteria: Accuracy, completeness, appropriate human handoff
+  
+  continuous_improvement:
+    - feedback_loop: Human reviewers provide feedback on AI accuracy
+    - model_retraining: Quarterly (if accuracy drops below thresholds)
+    - rule_updates: As legal sources change (Law 59/2020/QH14, Decree 01/2021/ND-CP)
+
+---
+
+# STATUS & APPROVAL
+
+status:
+  checkpoint: CHECKPOINT_5_AI_TASKS_SPECIFICATION
+  document_status: AWAITING_ARCHITECT_REVIEW
+  implementation_status: NOT_IMPLEMENTED (specification only, no code generation)
+
+approval_required_before:
+  - System architecture review
+  - Legal review of validation rules
+  - Security review of human handoff procedures
+  - Implementation/code generation
+
+approval_checklist:
+  - [ ] Architect review: AI tasks scope and boundaries appropriate
+  - [ ] Legal review: Validation rules comply with Law 59/2020/QH14 and Decree 01/2021/ND-CP
+  - [ ] Security review: Human handoff rules prevent unauthorized automation
+  - [ ] Operational review: Monitoring and audit procedures adequate
+
+reviewed_by: _____________________
+review_date: _____________________
+approval_status: [ ] APPROVED / [ ] REQUIRES_REVISION / [ ] REJECTED
+
+---
+
+# END OF AI TASKS SPECIFICATION

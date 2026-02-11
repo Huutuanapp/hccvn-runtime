@@ -1,0 +1,164 @@
+YÊU CẦU BỔ SUNG HỒ SƠ – ĐƠN ĐĂNG KÝ DOANH NGHIỆP
+
+Kính gửi: {applicant_name}
+
+Phòng Đăng ký kinh doanh thông báo kết quả xử lý hồ sơ như sau:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THÔNG TIN HỒ SƠ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mã hồ sơ:          {procedure_id}
+Loại thủ tục:      {procedure_type}
+Ngày nộp:          {submission_date}
+Người đại diện:    {representative_name}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KẾT QUẢ XỬ LÝ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ YÊU CẦU BỔ SUNG TÀI LIỆU
+
+Hồ sơ của Quý vị còn thiếu sót hoặc cần bổ sung. Vui lòng xem danh sách chi tiết bên dưới.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DANH SÁCH TÀI LIỆU CẦN BỔ SUNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{deficiency_list}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HẠN CHÓT NỘP TÀI LIỆU BỔ SUNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📅 Ngày hết hạn: {deadline_for_response}
+
+⚠️ LƯU Ý QUAN TRỌNG:
+- Nếu quá hạn không bổ sung, hồ sơ sẽ BỊ TỪ CHỐI.
+- Quý vị có thể nộp bổ sung trực tuyến qua Cổng Dịch vụ công hoặc trực tiếp tại Bộ phận Một cửa.
+- Vui lòng ghi rõ MÃ HỒ SƠ khi nộp bổ sung.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HƯỚNG DẪN NỘP BỔ SUNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CÁCH 1: Nộp trực tuyến
+- Truy cập: https://dichvucong.gov.vn
+- Đăng nhập tài khoản
+- Chọn "Nộp bổ sung hồ sơ"
+- Nhập mã hồ sơ: {procedure_id}
+- Tải lên tài liệu bổ sung (PDF, JPG)
+
+CÁCH 2: Nộp trực tiếp
+- Địa điểm: Bộ phận Một cửa, Sở Kế hoạch và Đầu tư
+- Giờ làm việc: 8:00 - 17:00 (Thứ 2 - Thứ 6)
+- Mang theo: Tài liệu gốc hoặc bản sao có công chứng
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GHI CHÚ PHÁP LÝ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{legal_notes}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIÊN HỆ HỖ TRỢ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nếu Quý vị cần hỗ trợ, vui lòng liên hệ:
+
+Phòng Đăng ký kinh doanh
+Điện thoại: 1900 xxxx
+Email: support@hccvn.gov.vn
+Giờ làm việc: 8:00 - 17:00 (Thứ 2 - Thứ 6)
+
+Trân trọng,
+Phòng Đăng ký kinh doanh
+Sở Kế hoạch và Đầu tư
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 Đây là email tự động. Vui lòng không trả lời email này.
+🔒 Thông tin này chỉ dành cho người nhận. Nếu nhận nhầm, vui lòng xóa.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REQUEST FOR ADDITIONAL DOCUMENTS – BUSINESS REGISTRATION
+
+Dear {applicant_name},
+
+The Business Registration Department notifies you of the following application result:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+APPLICATION INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Application ID:    {procedure_id}
+Procedure Type:    {procedure_type}
+Submission Date:   {submission_date}
+Representative:    {representative_name}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESULT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ ADDITIONAL DOCUMENTS REQUIRED
+
+Your application has deficiencies or requires additional documents. Please see the detailed list below.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIST OF REQUIRED DOCUMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{deficiency_list}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DEADLINE FOR SUBMISSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📅 Deadline: {deadline_for_response}
+
+⚠️ IMPORTANT NOTES:
+- If the deadline is missed, the application will be REJECTED.
+- You can submit documents online via the Public Service Portal or in person at the One-Stop-Shop.
+- Please clearly indicate the APPLICATION ID when submitting.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUBMISSION INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+METHOD 1: Online Submission
+- Access: https://dichvucong.gov.vn
+- Login to your account
+- Select "Submit Additional Documents"
+- Enter application ID: {procedure_id}
+- Upload documents (PDF, JPG)
+
+METHOD 2: In-Person Submission
+- Location: One-Stop-Shop, Department of Planning and Investment
+- Working Hours: 8:00 AM - 5:00 PM (Monday - Friday)
+- Bring: Original documents or notarized copies
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LEGAL NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{legal_notes}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUPPORT CONTACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For assistance, please contact:
+
+Business Registration Department
+Phone: 1900 xxxx
+Email: support@hccvn.gov.vn
+Working Hours: 8:00 AM - 5:00 PM (Monday - Friday)
+
+Best regards,
+Business Registration Department
+Department of Planning and Investment
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 This is an automated email. Please do not reply.
+🔒 This information is confidential. If received in error, please delete.

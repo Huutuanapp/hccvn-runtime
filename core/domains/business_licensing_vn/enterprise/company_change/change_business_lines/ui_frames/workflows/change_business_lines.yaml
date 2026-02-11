@@ -1,0 +1,302 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+draft_status: "DRAFT – AWAITING HUMAN LEGAL REVIEW"
+module: "Change Business Lines"
+legal_scope:
+  - "Law 59/2020/QH14 (Article XX placeholders only)"
+  - "Decree 01/2021/NĐ-CP (Article XX placeholders only)"
+decision_authority: "Human-only; AI does not approve/reject"
+ai_capability: "Structural validation only; no legal interpretation"
+notes: "Textual workflow only; no UI code/components; no API endpoints"
+workflow:
+  - section: "1. Workflow Purpose & Scope"
+    bullets:
+      - "Describe the procedural flow for changing business lines for an enterprise, limited to Law 59/2020/QH14 and Decree 01/2021/NĐ-CP."
+      - "Text-only description; neutral regulatory language; no UI widgets, no screens, no endpoints."
+      - "AI provides structural validation only; all determinations are made by human authority."
+  - section: "2. High-Level Workflow Stages"
+    bullets:
+      - "User Entry & Enterprise Selection"
+      - "Change Business Lines Type Selection (UC-CBL-01 → UC-CBL-08)"
+      - "Business Line Information Input"
+      - "Conditional & Special Approval Handling"
+      - "Document Upload & Validation (STRUCTURAL ONLY)"
+      - "AI Validation Feedback (DRAFT only)"
+      - "Escalation to Human Authority"
+      - "Human Review & Determination"
+      - "BRO Submission Preparation"
+      - "Registry Submission Workflow"
+      - "Status Tracking & Visibility"
+      - "Error & Exception Handling"
+      - "Audit & Compliance Visibility"
+      - "Global UI Safeguards & Constraints"
+  - section: "3. User Entry & Enterprise Selection"
+    steps:
+      - "Identify the enterprise subject to change based on registry identifiers."
+      - "Confirm user identity and role structurally (presence/format of credentials), without assessing authority or legality."
+      - "Load enterprise profile for context; do not infer missing data."
+      - "Record intent to change business lines (textual statement)."
+  - section: "4. Change Business Lines Type Selection (UC-CBL-01 → UC-CBL-08)"
+    bullets:
+      - "Explicit selection among defined use cases per procedure_training/use_cases.md:"
+      - "UC-CBL-01"
+      - "UC-CBL-02"
+      - "UC-CBL-03"
+      - "UC-CBL-04"
+      - "UC-CBL-05"
+      - "UC-CBL-06"
+      - "UC-CBL-07"
+      - "UC-CBL-08"
+      - "Record selected UC and proceed; no branching approval logic executed by AI."
+  - section: "5. Business Line Information Input"
+    bullets:
+      - "Capture textual descriptions of business lines to add/remove/update."
+      - "Capture classification codes (if applicable) as text; structural checks only."
+      - "Capture intended effective date as text; no validation beyond format."
+      - "No legal interpretation of eligibility, conditionality, or licensing."
+  - section: "6. Conditional & Special Approval Handling"
+    bullets:
+      - "Identify indicators suggesting conditional/special approvals may be required (flags only, e.g., certain keywords or codes)."
+      - "Do not decide; mark case for escalation per UC and proceed."
+      - "Legal references remain placeholders (Article XX) under the limited scope."
+  - section: "7. Document Upload & Validation (STRUCTURAL ONLY)"
+    bullets:
+      - "Collect supporting documents relevant to the selected UC (see use_cases.md)."
+      - "Validate structure: presence, file type, size, readable text; no substantive/legal content evaluation."
+      - "List missing documents for user awareness; do not block for substantive reasons."
+  - section: "8. AI Validation Feedback (DRAFT only)"
+    bullets:
+      - "Provide DRAFT feedback on structural completeness and formatting issues."
+      - "State limitations: AI does not assess legality, eligibility, or approvals."
+      - "Suggest escalation when structural anomalies or special approval flags are present."
+  - section: "9. Escalation to Human Authority"
+    bullets:
+      - "Escalation triggers: structural gaps, special approval indicators, ambiguous inputs, conflicting selections across UC-CBL-01 → UC-CBL-08."
+      - "Record escalation event with timestamp, actor, selected UC, and summary."
+      - "Transfer case to designated human authority; AI ceases determinations."
+  - section: "10. Human Review & Determination"
+    bullets:
+      - "Human authority reviews inputs, documents, and context; determines legality and next actions."
+      - "AI may present organized materials; no recommendations or approvals."
+      - "Outcomes recorded by human authority; AI logs status changes without interpreting them."
+  - section: "11. BRO Submission Preparation"
+    bullets:
+      - "Assemble a submission package structurally: forms, declarations, attachments per selected UC."
+      - "Check structural completeness (required fields present, document list compiled)."
+      - "No pre-approval logic; human authority verifies readiness."
+  - section: "12. Registry Submission Workflow"
+    bullets:
+      - "Human authority initiates submission to the Business Registry Office (BRO)."
+      - "Track submission steps and acknowledgements structurally."
+      - "No inference about approval; status reflects process milestones only."
+  - section: "13. Status Tracking & Visibility"
+    bullets:
+      - "Represent non-deterministic statuses: Draft, Under Structural Validation, Escalated, Under Human Review, Prepared for Submission, Submitted, Acknowledged, Finalized."
+      - "Maintain visibility for UC-CBL-01 → UC-CBL-08 cases."
+      - "No status implies approval; statuses are procedural."
+  - section: "14. Error & Exception Handling"
+    bullets:
+      - "Handle structural errors: missing data, unreadable files, unsupported formats, size limits."
+      - "Capture operational exceptions: connectivity issues, timeouts, duplicate submissions."
+      - "Provide neutral textual guidance; avoid prescriptive legal outcomes."
+  - section: "15. Audit & Compliance Visibility"
+    bullets:
+      - "Log actions: selection of UC, uploads, validations, escalations, submissions, status updates."
+      - "Retain timestamps, actor identifiers, immutable references to artifacts."
+      - "Reference legal scope as placeholders (Article XX) without interpretation."
+  - section: "16. Global UI Safeguards & Constraints"
+    bullets:
+      - "No UI widgets, components, or endpoint definitions in this file."
+      - "Data minimization: collect only information necessary for structural processing."
+      - "Neutral regulatory language throughout; avoid suggestive or determinative phrasing."
+      - "All decisions belong to human authority; AI provides structural assistance only."
+      - "Adhere strictly to Law 59/2020/QH14 and Decree 01/2021/NĐ-CP scope (Article XX placeholders)."
+metadata:
+  version: 1
+  last_updated: "2025-12-19"
+  references:
+    - "procedure_training/use_cases.md"
+    - "procedure_training/ai_guardrails.md"
+    - "procedure_training/system_requirements.md"
+workflow_id: WF-ENTERPRISE-COMPANY-REGISTRATION
+version: 1.0
+status: SPEC_ONLY_NO_UI_CODE
+
+principles:
+  - User always controls submission
+  - AI provides guidance, validation, alerts only
+  - No auto-submit
+  - Mandatory human confirmation at legal checkpoints
+
+actors:
+  - applicant_user
+  - ai_assistant
+  - authority_officer
+
+entry_conditions:
+  - User authenticated
+  - User selected procedure: "Enterprise Company Registration"
+
+exit_conditions:
+  - Application submitted by user
+  - Or workflow saved as draft
+
+steps:
+
+  - step_id: S1
+    name: Procedure Overview
+    screen: OverviewPage
+    purpose: Explain process, scope, and legal responsibilities
+    ai_support:
+      - explain_process_steps
+      - highlight_common_mistakes
+    user_actions:
+      - continue
+      - cancel
+    mandatory_human_confirmation: true
+
+  - step_id: S2
+    name: Applicant Information
+    screen: ApplicantInfoPage
+    inputs:
+      - applicant_type
+      - identity_information
+    ai_support:
+      - AT-001 Applicant Eligibility Validation
+    outputs:
+      - eligibility_status
+    ai_behavior:
+      if_flagged:
+        - show_warning
+        - block_continue_until_acknowledged
+    mandatory_human_confirmation: true
+
+  - step_id: S3
+    name: Enterprise Type Selection
+    screen: EntityTypePage
+    inputs:
+      - entity_type
+      - member_count
+    ai_support:
+      - AT-002 Entity Type Structure Validation
+    outputs:
+      - structure_validity
+    ai_behavior:
+      if_invalid:
+        - explain_constraints
+        - prevent_next_step
+    mandatory_human_confirmation: false
+
+  - step_id: S4
+    name: Enterprise Name Declaration
+    screen: EnterpriseNamePage
+    inputs:
+      - proposed_name
+    ai_support:
+      - AT-005 Enterprise Name Risk Detection
+    outputs:
+      - naming_risk_flags
+    ai_behavior:
+      if_flagged:
+        - show_risk_notice
+        - allow_user_override_with_confirmation
+    mandatory_human_confirmation: true
+
+  - step_id: S5
+    name: Member & Shareholder Details
+    screen: MemberInfoPage
+    inputs:
+      - member_list
+      - capital_commitments
+    ai_support:
+      - AT-006 Member Documentation Completeness
+    outputs:
+      - documentation_status
+    ai_behavior:
+      if_missing:
+        - highlight_missing_items
+    mandatory_human_confirmation: false
+
+  - step_id: S6
+    name: Charter Upload
+    screen: CharterUploadPage
+    inputs:
+      - charter_document
+    ai_support:
+      - AT-004 Charter Structure Validation
+    outputs:
+      - charter_validity
+    ai_behavior:
+      if_invalid:
+        - list_missing_sections
+        - block_continue
+    mandatory_human_confirmation: true
+
+  - step_id: S7
+    name: Capital Declaration
+    screen: CapitalInfoPage
+    inputs:
+      - registered_capital
+      - asset_type
+      - asset_details
+    ai_support:
+      - AT-011 Capital Asset Type Validation
+      - AT-012 Asset Valuation Requirement Detection
+    outputs:
+      - valuation_requirement
+    ai_behavior:
+      if_valuation_required:
+        - display_required_method
+        - request_human_acknowledgement
+    mandatory_human_confirmation: true
+
+  - step_id: S8
+    name: Application Review Summary
+    screen: ReviewPage
+    purpose: Final human review before submission
+    ai_support:
+      - AT-003 Application Completeness Check
+      - generate_summary
+    outputs:
+      - readiness_status
+      - unresolved_issues
+    ai_behavior:
+      if_issues_exist:
+        - block_submission
+    mandatory_human_confirmation: true
+
+  - step_id: S9
+    name: Submission Confirmation
+    screen: SubmitPage
+    purpose: Explicit legal confirmation
+    ai_support:
+      - none
+    user_actions:
+      - submit
+      - save_draft
+    mandatory_human_confirmation: true
+
+  - step_id: S10
+    name: Post-Submission Monitoring
+    screen: TrackingPage
+    purpose: Track processing and compliance timelines
+    ai_support:
+      - AT-007 Capital Contribution Monitoring
+      - AT-008 Authority SLA Monitoring
+      - AT-009 Change Notification Monitoring
+    outputs:
+      - timeline_status
+      - alerts
+    mandatory_human_confirmation: false
+
+audit:
+  log_events:
+    - step_entry
+    - ai_validation_output
+    - user_confirmation
+    - submission_action
+  retention_policy: GOVERNMENT_STANDARD
+
+constraints:
+  - No automatic legal decisions
+  - No auto-corrections without user consent
+  - All warnings must be explainable

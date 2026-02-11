@@ -1,0 +1,15 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+check:
+  id: "POST-RS-TAX-9A"
+  name: "Post-Resumption Tax Check"
+  procedure: "enterprise_resumption"
+  version: "DRAFT"
+  status: "documentation-only"
+  scope:
+    - "metadata reference"
+    - "structural checks only"
+    - "no tax judgment or payment decision"
+  references:
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/post_resumption_tax_check.yaml"
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/audit/events/2025-02-19_tax_check_completed.json"
+  notes: "Placeholder metadata pending human review; does not alter procedural status"

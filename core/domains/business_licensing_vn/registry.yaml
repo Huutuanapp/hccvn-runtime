@@ -1,0 +1,95 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+country: VN
+domain_name: Business Licensing & Registration Vietnam
+authority_root:
+  - Ministry of Planning and Investment
+  - Provincial / District People’s Committees
+  - Tax Authority
+  - Social Insurance Authority
+
+rules:
+  ai_decision_allowed: false
+  human_approval_required: true
+  legal_basis_required: true
+  local_variation_possible: true
+
+entity_types:
+
+  household_business:
+    procedures:
+      - registration
+      - modification
+      - suspension
+      - resumption
+      - dissolution
+
+  enterprise:
+    company_types:
+      - tnhh_1tv
+      - tnhh_2tv
+      - joint_stock
+      - private_enterprise
+      - partnership
+
+    procedures:
+      registration:
+        legal_basis:
+          - Law on Enterprises 2020
+          - Decree 01/2021/ND-CP
+
+      add_business_lines:
+        legal_basis:
+          - Decree 01/2021/ND-CP
+
+      change_company_name:
+        legal_basis:
+          - Decree 01/2021/ND-CP
+
+      change_headquarters_address:
+        legal_basis:
+          - Decree 01/2021/ND-CP
+
+      capital_change:
+        legal_basis:
+          - Law on Enterprises 2020
+
+      legal_representative_change:
+        legal_basis:
+          - Law on Enterprises 2020
+
+      member_shareholder_change:
+        legal_basis:
+          - Law on Enterprises 2020
+
+      information_update:
+        legal_basis:
+          - Decree 01/2021/ND-CP
+
+      temporary_suspension:
+        legal_basis:
+          - Decree 01/2021/ND-CP
+
+      resumption:
+        legal_basis:
+          - Decree 01/2021/ND-CP
+
+      dissolution:
+        legal_basis:
+          - Law on Enterprises 2020
+
+      bankruptcy_record:
+        legal_basis:
+          - Law on Bankruptcy
+        note: "AI records only, no legal decision"
+
+interlinked_procedures:
+  tax_registration: true
+  electronic_invoice: true
+  bank_account_notification: true
+  social_insurance_registration: true
+
+forbidden_actions:
+  - auto_approval
+  - legal_conclusion
+  - bypass_human_review
+  - altering_legal_basis

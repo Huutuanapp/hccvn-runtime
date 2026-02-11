@@ -1,0 +1,45 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+form_id: POST-RS-LBI-CHECK
+form_name: Post-resumption labor, social insurance, and e-invoice check (metadata)
+applies_to:
+  procedure: enterprise_resumption
+  entity_type: company
+
+sections:
+  labor:
+    has_employees:
+      required: true
+      type: boolean
+    contract_action:
+      required: false
+      allowed: [continue_existing, sign_new, none]
+
+  social_insurance:
+    unit_status:
+      required: true
+      allowed: [active, suspended, unknown]
+    arrears_flag:
+      required: false
+      type: boolean
+
+  e_invoice:
+    provider:
+      required: false
+    status:
+      required: true
+      allowed: [active, paused, unknown]
+    reactivation_required:
+      required: false
+      type: boolean
+
+ai_boundary:
+  allowed:
+    - presence check
+    - enum/format validation
+  forbidden:
+    - employment decision
+    - BHXH determination
+    - invoice issuance decision
+    - submission decision
+
+status: DRAFT

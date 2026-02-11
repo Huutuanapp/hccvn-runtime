@@ -1,0 +1,130 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+status: "DRAFT – AWAITING HUMAN LEGAL REVIEW"
+
+workflow_purpose_scope:
+  title: "Workflow Purpose & Scope"
+  description:
+    - "Textual workflow for enterprise resumption after temporary suspension."
+    - "Legal scope locked to Law 59/2020/QH14 and Decree 01/2021/NĐ-CP (Article XX placeholders)."
+    - "Structural guidance only; no legal interpretation or approval actions by AI."
+
+high_level_workflow_stages:
+  title: "High-Level Workflow Stages"
+  stages:
+    - "Pre-submission preparation"
+    - "Submission intake"
+    - "AI structural validation"
+    - "Escalation assessment"
+    - "Human authority review"
+    - "Registry submission (BRO)"
+    - "Status tracking and audit logging"
+
+request_submission_workflow:
+  title: "Request Submission Workflow"
+  steps:
+    - "User submits resumption request with enterprise ID, prior suspension reference, and intended resumption date."
+    - "System records request in DRAFT and captures metadata."
+    - "AI logs submission event for audit trace."
+
+ai_validation_workflow:
+  title: "AI Validation Workflow (Structural Only)"
+  steps:
+    - "AI checks format, presence, and basic completeness of required fields and documents."
+    - "AI does not interpret law, assess eligibility, or approve."
+    - "AI records validation results and flags detected gaps."
+
+human_review_workflow:
+  title: "Human Review Workflow"
+  steps:
+    - "Human authority reviews escalated items and overall readiness."
+    - "Human authority may request additional information."
+    - "Decisions and readiness confirmations are recorded by human authority only."
+
+registry_submission_workflow:
+  title: "Registry Submission Workflow"
+  steps:
+    - "Upon human authorization, dossier is prepared for BRO submission."
+    - "Status transitions to SUBMITTED_TO_BRO upon procedural handoff."
+    - "BRO actions are outside AI scope; AI only tracks procedural status."
+
+document_management_retention:
+  title: "Document Management & Retention"
+  rules:
+    - "Store references/metadata for uploaded documents; avoid unnecessary content storage."
+    - "Maintain linkage to prior suspension record and resumption date evidence."
+    - "Retain documents per policy; apply access controls for sensitive data."
+
+integration_bro_systems:
+  title: "Integration with BRO Systems"
+  notes:
+    - "Procedural handoff to BRO; no automated approval or legal validation."
+    - "Status SUBMITTED_TO_BRO reflects submission, not approval."
+    - "Feedback from BRO, if any, is recorded as procedural notes by human authority."
+
+error_exception_handling:
+  title: "Error & Exception Handling"
+  cases:
+    - "Missing mandatory documents: flag escalation; remain PENDING_REVIEW or ESCALATED."
+    - "Ambiguous resumption date or conflicts: flag escalation; require human review."
+    - "System upload/validation errors: log error, preserve state, allow retry."
+
+state_machine_transitions:
+  title: "State Machine & Transitions"
+  allowed_statuses:
+    - "DRAFT"
+    - "PENDING_REVIEW"
+    - "ESCALATED"
+    - "SUBMITTED_TO_BRO"
+  transitions:
+    - "DRAFT → PENDING_REVIEW: after submission and initial structural validation."
+    - "PENDING_REVIEW → ESCALATED: when triggers are detected."
+    - "ESCALATED → PENDING_REVIEW: after human resolution of triggers."
+    - "PENDING_REVIEW/ESCALATED → SUBMITTED_TO_BRO: after human authorization for registry submission."
+
+status_tracking_monitoring:
+  title: "Status Tracking & Monitoring"
+  notes:
+    - "Statuses are procedural milestones; no approval/rejection semantics."
+    - "AI may update status for structural progression and escalation; human controls resolution and submission."
+    - "All status changes logged for audit."
+
+integration_use_cases:
+  title: "Integration with Use Cases (UC-RS-01 → UC-RS-08)"
+  mapping:
+    - "UC-RS-01: standard resumption after voluntary suspension."
+    - "UC-RS-02: resumption post-financial difficulty."
+    - "UC-RS-03: resumption after regulatory suspension ends."
+    - "UC-RS-04: resumption after suspension period expiry."
+    - "UC-RS-05: resumption with updated business information."
+    - "UC-RS-06: resumption with pending tax obligations (escalation mandatory if tax issues present)."
+    - "UC-RS-07: resumption after legal dispute ends (escalation mandatory if litigation context)."
+    - "UC-RS-08: resumption after corporate restructuring (escalation if restructuring overlap or ambiguity)."
+
+escalation_routing_authority:
+  title: "Escalation Routing & Authority Hierarchy"
+  rules:
+    - "AI detects triggers and flags ESCALATED; no determinations."
+    - "Human authority reviews and resolves escalations; controls readiness for submission."
+    - "Triggers include: tax obligations; litigation; missing mandatory documents; ambiguous resumption date; restructuring overlaps (UC-RS-08)."
+
+audit_compliance_logging:
+  title: "Audit & Compliance Logging"
+  requirements:
+    - "Log submissions, validations, escalations, status changes, human determinations, and registry submissions."
+    - "Capture actor type (AI vs HUMAN), timestamps, request IDs, use case IDs, trigger reasons."
+    - "Append-only audit history; no deletions or overwrites."
+
+global_constraints_safeguards:
+  title: "Global Constraints & Safeguards"
+  rules:
+    - "No legal interpretation or approvals by AI."
+    - "Statuses limited to DRAFT, PENDING_REVIEW, ESCALATED, SUBMITTED_TO_BRO."
+    - "Escalation mandatory when triggers present; human authority decides outcomes."
+    - "Data handling follows least-privilege and minimal disclosure."
+
+version_maintenance:
+  title: "Version & Maintenance"
+  policies:
+    - "Workflow text changes require human approval and recorded version updates."
+    - "Retain revision history and rationale."
+    - "Maintain Article XX placeholders until human legal review provides authoritative references."

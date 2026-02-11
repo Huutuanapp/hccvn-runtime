@@ -1,0 +1,73 @@
+"""
+GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+"""
+"""Remove profile and business logic fields from users table
+
+Revision ID: 002_remove_profile_fields
+Revises: 001_add_auth_and_security_fields
+Create Date: 2026-01-03 10:00:00.000000
+
+GOVERNANCE: SECURITY FREEZE - AUTH-SERVICE MUST BE PURE AUTH ONLY
+
+REMOVED FIELDS:
+- phone: Profile data (belongs in user-service)
+- position: Profile data (belongs in user-service)
+- terms_accepted_at: Business logic (not auth)
+- allowed_ips: Business logic (not auth)
+- updated_at: Unnecessary (use last_login instead)
+
+RETAINED FIELDS (AUTH ONLY):
+- id, email, password_hash
+- role (RBAC)
+- is_active, is_verified
+- totp_secret, totp_enabled
+- reset_token, reset_token_expires
+- created_at
+
+"""
+from alembic import op
+import sqlalchemy as sa
+
+
+# revision identifiers, used by Alembic.
+revision = '002_remove_profile_fields'
+down_revision = '001_add_auth_and_security_fields'
+branch_labels = None
+depends_on = None
+
+
+def upgrade() -> None:
+    """
+    Remove non-authentication fields from users table.
+    
+    STRICT GOVERNANCE MODE:
+    - Drop profile fields (phone, position)
+    - Drop business logic fields (terms_accepted_at, allowed_ips)
+    - Drop unnecessary audit field (updated_at)
+    """
+    
+    # Drop columns
+    op.drop_column('users', 'phone')
+    op.drop_column('users', 'position')
+    op.drop_column('users', 'terms_accepted_at')
+    op.drop_column('users', 'allowed_ips')
+    op.drop_column('users', 'updated_at')
+    
+    # SECURITY FREEZE: Removed 5 non-auth fields from users table
+
+
+def downgrade() -> None:
+    """
+    Restore non-authentication fields (for rollback only).
+    
+    WARNING: This violates security governance. Use only in emergency.
+    """
+    
+    # Restore columns
+    op.add_column('users', sa.Column('phone', sa.String(20), nullable=True))
+    op.add_column('users', sa.Column('position', sa.String(255), nullable=True))
+    op.add_column('users', sa.Column('terms_accepted_at', sa.DateTime(), nullable=True))
+    op.add_column('users', sa.Column('allowed_ips', sa.ARRAY(sa.String(45)), nullable=True))
+    op.add_column('users', sa.Column('updated_at', sa.DateTime(), nullable=False, server_default=sa.func.now()))
+    
+    # WARNING: Restored non-auth fields (security governance violation - rollback only)

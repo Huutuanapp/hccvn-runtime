@@ -1,0 +1,28 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+version: "2026.01.18"
+rules:
+  # Auth endpoints - allow all authenticated users
+  - resource: "/api/auth/me"
+    actions: ["GET"]
+    roles: ["admin", "user", "business_owner", "approver"]
+    
+  - resource: "/api/auth/refresh"
+    actions: ["POST"]
+    roles: ["admin", "user", "business_owner", "approver"]
+  
+  # Admin endpoints
+  - resource: "/api/route"
+    actions: ["POST"]
+    roles: ["admin"]
+    when:
+      env: "production"
+  
+  # Business endpoints - business owners and approvers
+  - resource: "/api/business/*"
+    actions: ["GET", "POST", "PUT", "DELETE"]
+    roles: ["admin", "business_owner", "approver"]
+  
+  # User endpoints - all authenticated
+  - resource: "/api/users/*"
+    actions: ["GET"]
+    roles: ["admin", "user", "business_owner", "approver"]

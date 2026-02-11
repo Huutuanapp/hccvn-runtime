@@ -1,0 +1,168 @@
+"""
+GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+"""
+"""
+add auth_and_security_fields
+
+EN: Add comprehensive authentication and security fields to users table,
+    and create audit_logs table for compliance tracking.
+    
+    Revision: Initial migration for authentication service
+    
+VI: Thêm các trường xác thực và bảo mật toàn diện vào bảng users,
+    và tạo bảng audit_logs để theo dõi tuân thủ.
+    
+    Revision: Di chuyển ban đầu cho dịch vụ xác thực
+
+Revises:
+Revision ID: 001_add_auth_and_security_fields
+Create Date: 2026-01-03 00:00:00.000000
+
+Operations:
+1. Create users table with RBAC and 2FA support
+2. Create audit_logs table for security auditing
+"""
+
+from alembic import op
+import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
+
+
+# revision identifiers, used by Alembic.
+revision = '001_add_auth_and_security_fields'
+down_revision = None
+branch_labels = None
+depends_on = None
+
+
+def upgrade() -> None:
+    """
+    EN: Create users and audit_logs tables with all required fields
+    VI: Tạo các bảng users và audit_logs với tất cả các trường bắt buộc
+    """
+    
+    # ========== CREATE users TABLE ==========
+    op.create_table(
+        'users',
+        # EN: Primary key - unique identifier
+        # VI: Khóa chính - định danh duy nhất
+        sa.Column('id', sa.UUID(), nullable=False),
+        
+        # ========== AUTHENTICATION FIELDS ==========
+        # EN: Email - unique login identifier
+        # VI: Email - định danh đăng nhập duy nhất
+        sa.Column('email', sa.String(255), nullable=False),
+        
+        # EN: Password hash (bcrypt) - NEVER plaintext
+        # VI: Mật khẩu băm (bcrypt) - KHÔNG BAO GIỜ văn bản thuần
+        sa.Column('password_hash', sa.String(255), nullable=False),
+        
+        # ========== AUTHORIZATION FIELDS ==========
+        # EN: User role - ADMIN, REVIEWER, APPROVER, RECEIVER
+        # VI: Vai trò người dùng - ADMIN, REVIEWER, APPROVER, RECEIVER
+        sa.Column('role', sa.String(50), nullable=False, server_default='RECEIVER'),
+        
+        # EN: Account activation status
+        # VI: Trạng thái kích hoạt tài khoản
+        sa.Column('is_active', sa.Boolean(), nullable=False, server_default=sa.false()),
+        
+        # EN: Email verification status
+        # VI: Trạng thái xác minh email
+        sa.Column('is_verified', sa.Boolean(), nullable=False, server_default=sa.false()),
+        
+        # ========== 2FA & SECURITY FIELDS ==========
+        # EN: TOTP secret key (base32 encoded) for 2FA setup
+        # VI: Khóa bí mật TOTP (mã hóa base32) cho cấu hình 2FA
+        sa.Column('totp_secret', sa.String(32), nullable=True),
+        
+        # EN: Is TOTP 2FA enabled for this account
+        # VI: 2FA TOTP có được bật cho tài khoản này không
+        sa.Column('totp_enabled', sa.Boolean(), nullable=False, server_default=sa.false()),
+        
+        # EN: Password reset token (expires after 24 hours)
+        # VI: Mã thông báo đặt lại mật khẩu (hết hạn sau 24 giờ)
+        sa.Column('reset_token', sa.String(255), nullable=True),
+        
+        # EN: Expiration timestamp for password reset token
+        # VI: Thời điểm hết hạn cho mã thông báo đặt lại mật khẩu
+        sa.Column('reset_token_expires', sa.DateTime(), nullable=True),
+        
+        # ========== AUDIT FIELDS ==========
+        # EN: Account creation timestamp (immutable)
+        # VI: Thời điểm tạo tài khoản (bất biến)
+        sa.Column('created_at', sa.DateTime(), nullable=False, server_default=sa.func.now()),
+        
+        # ========== PRIMARY KEY & CONSTRAINTS ==========
+        sa.PrimaryKeyConstraint('id'),
+        sa.UniqueConstraint('email', name='uq_users_email'),
+    )
+    
+    # EN: Create indexes for common queries
+    # VI: Tạo chỉ mục cho các truy vấn phổ biến
+    op.create_index('ix_users_email', 'users', ['email'], unique=True)
+    op.create_index('ix_users_role', 'users', ['role'])
+    op.create_index('ix_users_is_active', 'users', ['is_active'])
+    op.create_index('ix_users_is_verified', 'users', ['is_verified'])
+    op.create_index('ix_users_created_at', 'users', ['created_at'])
+    op.create_index('ix_users_reset_token', 'users', ['reset_token'])
+    
+    # ========== CREATE audit_logs TABLE ==========
+    op.create_table(
+        'audit_logs',
+        
+        # EN: Primary key - audit log identifier
+        # VI: Khóa chính - định danh nhật ký kiểm toán
+        sa.Column('id', sa.UUID(), nullable=False),
+        
+        # EN: User who performed the action
+        # VI: Người dùng thực hiện hành động
+        sa.Column('actor_id', sa.UUID(), nullable=False),
+        
+        # EN: Type of action (ROLE_CHANGE, ACCOUNT_LOCK, etc.)
+        # VI: Loại hành động (ROLE_CHANGE, ACCOUNT_LOCK, v.v.)
+        sa.Column('action', sa.String(100), nullable=False),
+        
+        # EN: Target of action (user ID, feature name, etc.)
+        # VI: Mục tiêu của hành động (ID người dùng, tên tính năng, v.v.)
+        sa.Column('target', sa.String(255), nullable=False),
+        
+        # EN: Metadata as JSONB (flexible additional info)
+        # VI: Siêu dữ liệu dưới dạng JSONB (thông tin bổ sung linh hoạt)
+        sa.Column('metadata', postgresql.JSONB(), nullable=True),
+        
+        # EN: Audit log creation timestamp (immutable)
+        # VI: Thời điểm tạo nhật ký kiểm toán (bất biến)
+        sa.Column('created_at', sa.DateTime(), nullable=False, server_default=sa.func.now()),
+        
+        # ========== PRIMARY KEY & CONSTRAINTS ==========
+        sa.PrimaryKeyConstraint('id'),
+        
+        # EN: Foreign key to users table - who performed the action
+        # VI: Khóa ngoại tới bảng users - ai thực hiện hành động
+        sa.ForeignKeyConstraint(['actor_id'], ['users.id'], name='fk_audit_logs_actor_id'),
+    )
+    
+    # EN: Create indexes for audit log queries
+    # VI: Tạo chỉ mục cho các truy vấn nhật ký kiểm toán
+    op.create_index('ix_audit_logs_actor_id', 'audit_logs', ['actor_id'])
+    op.create_index('ix_audit_logs_action', 'audit_logs', ['action'])
+    op.create_index('ix_audit_logs_target', 'audit_logs', ['target'])
+    op.create_index('ix_audit_logs_created_at', 'audit_logs', ['created_at'])
+
+
+def downgrade() -> None:
+    """
+    EN: Drop audit_logs and users tables (reverse operation)
+    VI: Xóa bảng audit_logs và users (hoạt động đảo ngược)
+    
+    NOTE: This is DESTRUCTIVE. Only use in non-production environments.
+    EN: Lưu ý: Hoạt động này có tính chất hủy diệt. Chỉ sử dụng trong môi trường không phải sản xuất.
+    """
+    
+    # EN: Drop audit_logs table first (has FK to users)
+    # VI: Xóa bảng audit_logs trước tiên (có FK tới users)
+    op.drop_table('audit_logs')
+    
+    # EN: Drop users table
+    # VI: Xóa bảng users
+    op.drop_table('users')

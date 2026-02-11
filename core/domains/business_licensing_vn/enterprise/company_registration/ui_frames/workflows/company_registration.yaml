@@ -1,0 +1,184 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+workflow_id: WF-ENTERPRISE-COMPANY-REGISTRATION
+version: 1.0
+status: SPEC_ONLY_NO_UI_CODE
+
+principles:
+  - User always controls submission
+  - AI provides guidance, validation, alerts only
+  - No auto-submit
+  - Mandatory human confirmation at legal checkpoints
+
+actors:
+  - applicant_user
+  - ai_assistant
+  - authority_officer
+
+entry_conditions:
+  - User authenticated
+  - User selected procedure: "Enterprise Company Registration"
+
+exit_conditions:
+  - Application submitted by user
+  - Or workflow saved as draft
+
+steps:
+
+  - step_id: S1
+    name: Procedure Overview
+    screen: OverviewPage
+    purpose: Explain process, scope, and legal responsibilities
+    ai_support:
+      - explain_process_steps
+      - highlight_common_mistakes
+    user_actions:
+      - continue
+      - cancel
+    mandatory_human_confirmation: true
+
+  - step_id: S2
+    name: Applicant Information
+    screen: ApplicantInfoPage
+    inputs:
+      - applicant_type
+      - identity_information
+    ai_support:
+      - AT-001 Applicant Eligibility Validation
+    outputs:
+      - eligibility_status
+    ai_behavior:
+      if_flagged:
+        - show_warning
+        - block_continue_until_acknowledged
+    mandatory_human_confirmation: true
+
+  - step_id: S3
+    name: Enterprise Type Selection
+    screen: EntityTypePage
+    inputs:
+      - entity_type
+      - member_count
+    ai_support:
+      - AT-002 Entity Type Structure Validation
+    outputs:
+      - structure_validity
+    ai_behavior:
+      if_invalid:
+        - explain_constraints
+        - prevent_next_step
+    mandatory_human_confirmation: false
+
+  - step_id: S4
+    name: Enterprise Name Declaration
+    screen: EnterpriseNamePage
+    inputs:
+      - proposed_name
+    ai_support:
+      - AT-005 Enterprise Name Risk Detection
+    outputs:
+      - naming_risk_flags
+    ai_behavior:
+      if_flagged:
+        - show_risk_notice
+        - allow_user_override_with_confirmation
+    mandatory_human_confirmation: true
+
+  - step_id: S5
+    name: Member & Shareholder Details
+    screen: MemberInfoPage
+    inputs:
+      - member_list
+      - capital_commitments
+    ai_support:
+      - AT-006 Member Documentation Completeness
+    outputs:
+      - documentation_status
+    ai_behavior:
+      if_missing:
+        - highlight_missing_items
+    mandatory_human_confirmation: false
+
+  - step_id: S6
+    name: Charter Upload
+    screen: CharterUploadPage
+    inputs:
+      - charter_document
+    ai_support:
+      - AT-004 Charter Structure Validation
+    outputs:
+      - charter_validity
+    ai_behavior:
+      if_invalid:
+        - list_missing_sections
+        - block_continue
+    mandatory_human_confirmation: true
+
+  - step_id: S7
+    name: Capital Declaration
+    screen: CapitalInfoPage
+    inputs:
+      - registered_capital
+      - asset_type
+      - asset_details
+    ai_support:
+      - AT-011 Capital Asset Type Validation
+      - AT-012 Asset Valuation Requirement Detection
+    outputs:
+      - valuation_requirement
+    ai_behavior:
+      if_valuation_required:
+        - display_required_method
+        - request_human_acknowledgement
+    mandatory_human_confirmation: true
+
+  - step_id: S8
+    name: Application Review Summary
+    screen: ReviewPage
+    purpose: Final human review before submission
+    ai_support:
+      - AT-003 Application Completeness Check
+      - generate_summary
+    outputs:
+      - readiness_status
+      - unresolved_issues
+    ai_behavior:
+      if_issues_exist:
+        - block_submission
+    mandatory_human_confirmation: true
+
+  - step_id: S9
+    name: Submission Confirmation
+    screen: SubmitPage
+    purpose: Explicit legal confirmation
+    ai_support:
+      - none
+    user_actions:
+      - submit
+      - save_draft
+    mandatory_human_confirmation: true
+
+  - step_id: S10
+    name: Post-Submission Monitoring
+    screen: TrackingPage
+    purpose: Track processing and compliance timelines
+    ai_support:
+      - AT-007 Capital Contribution Monitoring
+      - AT-008 Authority SLA Monitoring
+      - AT-009 Change Notification Monitoring
+    outputs:
+      - timeline_status
+      - alerts
+    mandatory_human_confirmation: false
+
+audit:
+  log_events:
+    - step_entry
+    - ai_validation_output
+    - user_confirmation
+    - submission_action
+  retention_policy: GOVERNMENT_STANDARD
+
+constraints:
+  - No automatic legal decisions
+  - No auto-corrections without user consent
+  - All warnings must be explainable

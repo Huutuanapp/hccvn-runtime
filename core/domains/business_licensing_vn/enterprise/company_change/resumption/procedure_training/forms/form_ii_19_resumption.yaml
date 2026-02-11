@@ -1,0 +1,67 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+form:
+  id: "II-19"
+  name: "Appendix II-19 – Resumption Notification"
+  authority: "Circular 01/2021/TT-BKHĐT"
+  procedure: "enterprise_resumption"
+  version: "DRAFT"
+  status: "documentation-only"
+  scope:
+    - "metadata reference"
+    - "no legal interpretation"
+    - "no approval logic"
+  references:
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/form_ii_19_resumption.yaml"
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/use_cases.md"
+  notes: "Structural mapping placeholder pending human review"form_id: II-19
+form_name: Thông báo về việc tiếp tục kinh doanh trước thời hạn đã thông báo
+legal_source:
+  circular: "01/2021/TT-BKHĐT"
+  appendix: "Phụ lục II-19"
+applies_to:
+  entity_type: company
+  procedure: enterprise_resumption
+
+fields:
+  - id: enterprise_name
+    label: Tên doanh nghiệp
+    required: true
+    source: enterprise.registry
+
+  - id: enterprise_code
+    label: Mã số doanh nghiệp
+    required: true
+    source: enterprise.registry
+
+  - id: headquarters_address
+    label: Địa chỉ trụ sở chính
+    required: true
+
+  - id: suspension_notice_date
+    label: Ngày thông báo tạm ngừng kinh doanh
+    required: true
+    format: date
+
+  - id: resumption_date
+    label: Ngày dự kiến tiếp tục kinh doanh
+    required: true
+    format: date
+
+  - id: legal_representative
+    label: Người đại diện theo pháp luật
+    required: true
+
+constraints:
+  - resumption_date must be before suspension_end_date
+  - all identifiers must match registry data
+
+ai_boundary:
+  allowed:
+    - field presence check
+    - format validation
+  forbidden:
+    - auto-fill
+    - legal judgement
+    - submission decision
+
+status: DRAFT

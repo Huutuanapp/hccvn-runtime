@@ -1,0 +1,15 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+check:
+  id: "POST-RS-BANK-9B"
+  name: "Post-Resumption Bank Check"
+  procedure: "enterprise_resumption"
+  version: "DRAFT"
+  status: "documentation-only"
+  scope:
+    - "metadata reference"
+    - "structural checks only"
+    - "no KYC/AML or activation decision"
+  references:
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/post_resumption_bank_check.yaml"
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/audit/events/2025-02-19_bank_check_completed.json"
+  notes: "Placeholder metadata pending human review; does not alter procedural status"

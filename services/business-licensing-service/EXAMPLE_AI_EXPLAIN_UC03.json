@@ -1,0 +1,49 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+{
+  "case_id": "CASE-2026-009012",
+  "registration_id": "0987654321",
+  "detected_uc": "UC-03",
+  "confidence_score": 0.94,
+  "validation_passed": false,
+  "validation_errors": [
+    {
+      "rule_code": "UC03-TER-002",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 207",
+      "why_failed": "Lý do giải thể không hợp lệ: 'OWNER_REQUEST'. Lý do giải thể phải thuộc danh sách quy định.",
+      "how_to_fix": "Chọn lý do hợp lệ: BANKRUPTCY, MERGER, CONSOLIDATION, LEGAL_DISSOLUTION, VOLUNTARY_DISSOLUTION, ADMINISTRATIVE_DISSOLUTION, RETIREMENT, OTHER",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "termination_reason",
+      "expected_value": "Một trong: BANKRUPTCY, MERGER, CONSOLIDATION, LEGAL_DISSOLUTION, VOLUNTARY_DISSOLUTION, ADMINISTRATIVE_DISSOLUTION, RETIREMENT, OTHER",
+      "actual_value": "OWNER_REQUEST"
+    }
+  ],
+  "ai_analysis": {
+    "detected_uc_type": "UC-03",
+    "uc_name": "Giải thể doanh nghiệp",
+    "confidence": 0.94,
+    "reasons": [
+      "Có registration_id: 0987654321 → Doanh nghiệp đã thành lập",
+      "Phát hiện lý do giải thể (termination_reason)"
+    ],
+    "detected_fields": {
+      "termination_reason": "OWNER_REQUEST"
+    },
+    "rule_version": "V2_2025",
+    "processed_at": "2026-01-02T10:30:00Z"
+  },
+  "request_data": {
+    "registration_id": "0987654321",
+    "company_name": "CÔNG TY TNHH XYZ",
+    "termination_reason": "OWNER_REQUEST",
+    "termination_date": "2026-02-01"
+  },
+  "suggested_fix": {
+    "termination_reason": "VOLUNTARY_DISSOLUTION",
+    "explanation": "Nếu chủ doanh nghiệp tự nguyện giải thể, sử dụng 'VOLUNTARY_DISSOLUTION' thay vì 'OWNER_REQUEST'"
+  },
+  "status": "VALIDATION_FAILED",
+  "created_at": "2026-01-02T10:25:00Z",
+  "updated_at": "2026-01-02T10:30:00Z"
+}

@@ -1,0 +1,133 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# DECISION OUTPUT SCHEMA
+# File: core/contracts/decision.schema.yaml
+# Status: GOVERNANCE-LOCKED
+# Authority: docs/AI_RUNTIME_ORCHESTRATOR_DESIGN.md Section 5.2
+# Purpose: Define AI Runtime Orchestrator output contract
+
+# EN: This schema defines the ONLY valid output format from AI Runtime Orchestrator
+# VI: Schema này định nghĩa định dạng đầu ra DUY NHẤT hợp lệ từ AI Runtime Orchestrator
+
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "https://hccvn-ai.gov.vn/schemas/decision-output.schema.json"
+title: "AI Orchestrator Decision Output Schema"
+description: "Standardized output from AI Runtime Orchestrator"
+type: object
+
+required:
+  - decision_status
+  - next_step
+  - explanation_ref
+  - confidence
+  - request_id
+
+properties:
+  decision_status:
+    type: string
+    description: "Final decision status from orchestrator"
+    enum:
+      - PROPOSE       # AI proposes an action (not final)
+      - REQUIRE_HUMAN # Must escalate to human authority
+      - REFUSE        # AI refuses to proceed (error or policy violation)
+    examples:
+      - "PROPOSE"
+
+  next_step:
+    type: string
+    description: "Next action required: agent_name or 'human_review'"
+    minLength: 1
+    maxLength: 100
+    examples:
+      - "human_review"
+      - "proposal_agent_v1"
+      - "error_review"
+
+  explanation_ref:
+    type: string
+    description: "Reference to audit log entry with full explanation (UUID or audit ID)"
+    minLength: 1
+    examples:
+      - "audit_log_uuid_987fcdeb-51a2-43d7"
+      - "explanation_trace_id"
+
+  confidence:
+    type: number
+    description: "Aggregated confidence score (0.0-1.0)"
+    minimum: 0.0
+    maximum: 1.0
+    examples:
+      - 0.87
+
+  request_id:
+    type: string
+    format: uuid
+    description: "Original request ID (for traceability)"
+    examples:
+      - "123e4567-e89b-12d3-a456-426614174000"
+
+  policy_version:
+    type: string
+    description: "Governance policy version applied (ISO 8601 date)"
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+    examples:
+      - "2026-01-24"
+
+  escalation_reasons:
+    type: array
+    description: "Reasons for escalation (if decision_status=REQUIRE_HUMAN)"
+    items:
+      type: string
+      maxLength: 500
+    examples:
+      - - "Risk level HIGH"
+        - "Confidence below threshold (0.65 < 0.70)"
+
+  timestamp:
+    type: string
+    format: date-time
+    description: "Decision timestamp (ISO 8601 UTC)"
+    examples:
+      - "2026-01-24T10:30:45.123456Z"
+
+additionalProperties: false
+
+# GOVERNANCE RULES:
+# 1. decision_status MUST be one of: PROPOSE, REQUIRE_HUMAN, REFUSE
+# 2. confidence MUST be between 0.0 and 1.0
+# 3. explanation_ref MUST reference an existing audit log entry
+# 4. request_id MUST match the original request
+# 5. If decision_status=REQUIRE_HUMAN, escalation_reasons SHOULD be provided
+# 6. next_step="human_review" for REQUIRE_HUMAN or REFUSE
+# 7. This output does NOT constitute a legal decision (human approval required)
+
+examples:
+  - decision_status: "PROPOSE"
+    next_step: "human_review"
+    explanation_ref: "audit_log_uuid_987fcdeb-51a2-43d7"
+    confidence: 0.87
+    request_id: "123e4567-e89b-12d3-a456-426614174000"
+    policy_version: "2026-01-24"
+    escalation_reasons: []
+    timestamp: "2026-01-24T10:30:45.123456Z"
+
+  - decision_status: "REQUIRE_HUMAN"
+    next_step: "human_review"
+    explanation_ref: "audit_log_uuid_abc12345-6789-4def"
+    confidence: 0.65
+    request_id: "789abcde-f012-3456-7890-abcdef012345"
+    policy_version: "2026-01-24"
+    escalation_reasons:
+      - "Risk level HIGH"
+      - "Confidence below threshold (0.65 < 0.70)"
+    timestamp: "2026-01-24T11:45:30.789012Z"
+
+  - decision_status: "REFUSE"
+    next_step: "error_review"
+    explanation_ref: "error_trace_id"
+    confidence: 0.0
+    request_id: "def01234-5678-90ab-cdef-0123456789ab"
+    policy_version: "2026-01-24"
+    escalation_reasons:
+      - "Governance pre-check failed"
+      - "Missing required context"
+    timestamp: "2026-01-24T12:00:00.000000Z"

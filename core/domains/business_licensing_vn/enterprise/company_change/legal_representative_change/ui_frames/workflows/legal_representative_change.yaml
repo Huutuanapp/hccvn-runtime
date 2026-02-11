@@ -1,0 +1,679 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# UI WORKFLOW — ENTERPRISE LEGAL REPRESENTATIVE CHANGE
+
+**Status:** DRAFT - HUMAN REVIEW REQUIRED  
+**Legal Basis:** Law 59/2020/QH14, Decree 01/2021/ND-CP  
+**Created:** December 18, 2025  
+
+---
+
+## WORKFLOW OVERVIEW
+
+This workflow describes the user interaction, approval processes, escalations, and registry coordination for enterprise legal representative changes. The workflow is independent of UI implementation and focuses on the logical flow of actions and decisions.
+
+**Key Principle:** No legal determination is made by the system. All legal decisions are made by human authority and documented.
+
+---
+
+## 1. PRE-SUBMISSION PHASE
+
+### User Navigation: Select Change Type
+
+**Step 1.1: Enterprise Identification**
+- User selects or confirms enterprise ID
+- System displays current enterprise information (name, type, current legal representative)
+- User confirms correct enterprise
+
+**Step 1.2: Change Type Selection**
+- User presented with 8 change type options:
+  - UC-LRC-01: Appointment of New Legal Representative
+  - UC-LRC-02: Removal + Appointment of Successor
+  - UC-LRC-03: Temporary Power Delegation
+  - UC-LRC-04: Emergency Legal Representative Assignment
+  - UC-LRC-05: Correction of Legal Representative Information
+  - UC-LRC-06: Legal Representative Change Due to Corporate Restructuring
+  - UC-LRC-07: Provisional Legal Representative Appointment
+  - UC-LRC-08: Simple Legal Representative Replacement
+
+- User selects appropriate change type based on scenario
+- System displays guidance specific to selected type
+
+**Step 1.3: Guidance Display**
+- System displays:
+  - Use case description and trigger
+  - Required documents for this enterprise type
+  - Required decision authority (board, shareholders, etc.)
+  - Estimated timeline
+  - Legal basis articles
+- User reviews guidance
+
+**Escalation Path:** If user uncertain about change type, system offers escalation to human authority or legal support
+
+---
+
+## 2. REQUEST SUBMISSION PHASE
+
+### User Actions: Provide Change Information
+
+**Step 2.1: Enterprise Decision Documentation**
+- User uploads decision document:
+  - Board resolution or shareholder decision
+  - Required authority signatures/quorum
+  - Decision date and content
+
+**Step 2.2: Current Legal Representative (if removal)**
+- For removal scenarios (UC-LRC-02, UC-LRC-06, UC-LRC-07, UC-LRC-08):
+  - System displays current legal representative information
+  - User confirms or updates current representative details
+  - If resignation: User uploads resignation letter or acceptance
+
+**Step 2.3: New Legal Representative Information (if appointment)**
+- For appointment scenarios (UC-LRC-01 through UC-LRC-08):
+  - User enters new legal representative information:
+    - Full name
+    - Date of birth
+    - Government ID number and type
+    - Address and contact information
+    - Acceptance letter (user uploads PDF)
+  - System validates required fields are populated
+
+**Step 2.4: Supporting Documents**
+- User uploads required documents based on change type:
+  - New representative ID documents (copy of government ID)
+  - Certificate of no disqualifications (if required)
+  - Charter amendments (if required)
+  - Proof of address for new representative
+  - Delegation documents (if delegation)
+  - Emergency circumstances documentation (if emergency)
+  - Restructuring documentation (if restructuring)
+
+**Step 2.5: Effective Date (if applicable)**
+- User specifies effective date of change
+- System validates date is within acceptable range (future date or today)
+- For temporary delegation: User specifies delegation end date
+
+**Step 2.6: Additional Information**
+- For removal scenarios: User may specify reason for removal
+- For correction scenarios: User describes error and correction
+- For restructuring: User provides restructuring details
+- For emergency: User documents emergency circumstances
+
+**System Validation (Real-time as user enters):**
+- Required fields populated: ✓ / ✗
+- Document format acceptable: ✓ / ✗
+- Required documents attached: ✓ / ✗
+- Date format valid: ✓ / ✗
+
+**User Confirmation:**
+- System displays summary of all entered information
+- User confirms all information correct
+- User clicks "Submit Request"
+
+---
+
+## 3. AI VALIDATION PHASE
+
+### System Processing: Document and Information Validation
+
+**Step 3.1: Initial Validation**
+- System validates structural completeness:
+  - All required fields populated
+  - All required documents present
+  - Document formats acceptable
+  - No obvious errors or conflicts
+
+**Step 3.2: Validation Report Generation**
+- System generates validation report:
+  - Documents received and status
+  - Missing documents (if any)
+  - Structural validation results
+  - Any inconsistencies detected
+  - Processing timestamp and request ID
+
+**Step 3.3: Request Status Update**
+- Status: "Validated" or "Incomplete"
+- If incomplete: System notifies user of missing items, user corrects and resubmits
+
+**Step 3.4: Trigger Detection**
+- System identifies escalation triggers based on change type:
+  - UC-LRC-01: Eligibility assessment required
+  - UC-LRC-02: Removal legality + successor eligibility required
+  - UC-LRC-03: Delegation legality assessment required
+  - UC-LRC-04: EMERGENCY - immediate escalation required
+  - UC-LRC-05: Correction approval required
+  - UC-LRC-06: Restructuring legality + representative assessment required
+  - UC-LRC-07: Provisional appointment approval required
+  - UC-LRC-08: Successor eligibility assessment required
+
+**System Audit Log:**
+- Timestamp: [submission time]
+- User: [user ID]
+- Enterprise: [enterprise ID]
+- Change type: [selected use case]
+- Validation result: [complete/incomplete]
+- Documents received: [list of documents]
+- Next step: [escalation to human authority]
+
+---
+
+## 4. ESCALATION TO HUMAN AUTHORITY PHASE
+
+### System Routing: Prepare Escalation Package
+
+**Step 4.1: Escalation Package Preparation**
+- System prepares escalation package containing:
+  - Request ID and all metadata
+  - Complete validation report
+  - All submitted documents
+  - Enterprise information
+  - Change type and specific triggers
+  - Use case details and legal basis articles
+  - List of required determinations
+
+**Step 4.2: Escalation Queue Assignment**
+- System assigns request to appropriate queue based on change type:
+  - Standard appointment/removal → Standard Review Queue
+  - Emergency assignment → URGENT/Emergency Queue
+  - Restructuring → Complex Restructuring Queue
+  - Correction → Administrative Review Queue
+
+**Step 4.3: Human Authority Notification**
+- System sends notification to assigned reviewer:
+  - Request ID and enterprise
+  - Change type and triggers
+  - Required determinations
+  - Submission timestamp
+  - Deadline (if applicable)
+- Notification includes link to escalation package
+
+**Step 4.4: User Notification**
+- System notifies enterprise user:
+  - Request received and validated
+  - Status: "Escalated to Human Authority"
+  - Estimated review timeline
+  - What to expect next
+  - Link to request status (read-only access to non-sensitive information)
+
+**System Audit Log:**
+- Escalation timestamp: [time]
+- Escalation reason: [specific determination required]
+- Assigned reviewer: [human authority ID]
+- Documents included: [list]
+- Status: "Escalated"
+
+---
+
+## 5. HUMAN AUTHORITY REVIEW PHASE
+
+### Human Authority Actions: Make Legal Determinations
+
+**Step 5.1: Access Escalation Package**
+- Human authority logs into system
+- Views escalation queue
+- Opens request and accesses complete package
+- Reviews all submitted information and documents
+
+**Step 5.2: Legal Determinations (based on change type)**
+
+#### For UC-LRC-01 (New Appointment):
+- Human determines:
+  - [ ] Is candidate legally eligible to serve as legal representative?
+  - [ ] Are there any legal disqualifications?
+  - [ ] Are there conflicts of interest?
+  - [ ] Does candidate meet any professional requirements?
+  - **Decision:** Approve or Reject with reasoning
+
+#### For UC-LRC-02 (Removal + Appointment):
+- Human determines:
+  - [ ] Is removal legally compliant?
+  - [ ] Was decision made by appropriate authority?
+  - [ ] Is successor legally eligible?
+  - [ ] Are there conflicts of interest?
+  - [ ] If charter amendment required, is amendment compliant?
+  - **Decision:** Approve or Reject with reasoning
+
+#### For UC-LRC-03 (Temporary Delegation):
+- Human determines:
+  - [ ] Is delegation legally valid?
+  - [ ] Is scope of delegated authority appropriate?
+  - [ ] Is time period appropriate?
+  - [ ] Is delegation necessary?
+  - **Decision:** Approve or Reject with reasoning
+
+#### For UC-LRC-04 (Emergency Assignment):
+- Human determines IMMEDIATELY:
+  - [ ] Do circumstances constitute emergency?
+  - [ ] Is emergency authority appropriately qualified?
+  - [ ] What is appropriate duration of emergency assignment?
+  - [ ] When must permanent appointment occur?
+  - **Decision:** Approve or Reject IMMEDIATELY
+
+#### For UC-LRC-05 (Correction):
+- Human determines:
+  - [ ] Is error accurately documented?
+  - [ ] Is correction accurate?
+  - [ ] Is this a correction, not a change?
+  - **Decision:** Approve or Reject with reasoning
+
+#### For UC-LRC-06 (Restructuring):
+- Human determines:
+  - [ ] Is restructuring legally compliant?
+  - [ ] Does law require legal representative change?
+  - [ ] Is new representative legally eligible?
+  - [ ] Is restructuring + representative change appropriately documented?
+  - **Decision:** Approve or Reject with reasoning
+
+#### For UC-LRC-07 (Provisional Appointment):
+- Human determines:
+  - [ ] Is provisional appointment legally required?
+  - [ ] Is time period appropriate?
+  - [ ] Is provisional representative qualified?
+  - [ ] When must permanent appointment occur?
+  - **Decision:** Approve or Reject with reasoning
+
+#### For UC-LRC-08 (Simple Replacement):
+- Human determines:
+  - [ ] Is resignation valid and properly documented?
+  - [ ] Is successor legally eligible?
+  - [ ] Are there conflicts of interest?
+  - **Decision:** Approve or Reject with reasoning
+
+**Step 5.3: Documentation of Determination**
+- Human authority enters determination:
+  - Approval or Rejection decision
+  - Detailed reasoning with legal basis citations
+  - Reference to Law 59/2020/QH14 articles
+  - Reference to Decree 01/2021/ND-CP articles
+  - Any conditions or limitations on approval
+  - Human authority name and signature (digital)
+  - Timestamp of determination
+
+**Step 5.4: Submission of Determination**
+- Human authority clicks "Submit Determination"
+- System records determination with timestamp and reviewer ID
+- Status updates: "Determination Recorded"
+
+**System Audit Log:**
+- Determination timestamp: [time]
+- Reviewer: [human authority ID]
+- Change type: [use case ID]
+- Determination: [Approved/Rejected]
+- Reasoning: [documented]
+- Legal basis: [articles cited]
+
+---
+
+## 6. APPROVAL & PREPARATION PHASE
+
+### System Actions: Prepare Registration Package
+
+**Step 6.1: Review Determinations**
+- If human determination = APPROVED:
+  - System prepares registration notification package
+  - Compile all documents for BRO submission
+  - Generate registration notification document
+  - Create legal representative change summary
+
+- If human determination = REJECTED:
+  - System notifies enterprise user of rejection
+  - Explanation of rejection provided
+  - Option to resubmit with corrections
+  - Status: "Rejected" (end of workflow for this request)
+
+**Step 6.2: Registration Package Contents (if Approved)**
+- Enterprise information
+- Current legal representative (if applicable)
+- New legal representative details (if applicable)
+- Effective date of change
+- Decision documentation
+- Human authority determination and approval
+- Legal basis citations
+- Attestation: "This is DRAFT requiring human review"
+
+**Step 6.3: Pre-Submission Checklist**
+- System displays final checklist:
+  - [ ] All determinations received and approved
+  - [ ] All documents complete
+  - [ ] Legal basis verified
+  - [ ] Registration package prepared
+  - [ ] Enterprise user ready to submit to BRO
+
+**Step 6.4: Enterprise User Notification**
+- System notifies enterprise:
+  - Status: "Approved - Ready for BRO Submission"
+  - Registration package prepared
+  - Next step: Submit to Business Registration Office
+  - Link to download registration package
+  - Instructions for BRO submission
+  - Estimated timeline for BRO processing
+
+---
+
+## 7. REGISTRY SUBMISSION PHASE
+
+### User Action: Submit to Business Registration Office
+
+**Step 7.1: Download Registration Package**
+- Enterprise user downloads registration notification package:
+  - Format: PDF with all required documents
+  - Contains: Legal basis, determinations, attestation of human review
+  - Marked as: "DRAFT - REQUIRES HUMAN REVIEW AT BRO"
+
+**Step 7.2: BRO Submission**
+- User submits package to Business Registration Office through:
+  - Online registration portal, OR
+  - In-person at BRO office, OR
+  - Mail/authorized courier (if permitted)
+- BRO receives and processes registration
+
+**Step 7.3: BRO Verification**
+- BRO human authority reviews submission
+- BRO verifies compliance with legal requirements
+- BRO confirms all required information present
+- BRO issues decision: Approved or Rejected
+
+**Step 7.4: System Status Update (if BRO notification received)**
+- If approved by BRO:
+  - Status: "Registered"
+  - Effective date recorded
+  - Legal representative change complete
+  - System sends notification to enterprise
+
+- If rejected by BRO:
+  - Status: "Rejected by BRO"
+  - Reason for rejection provided
+  - Enterprise notified with instructions for correction
+
+**System Audit Log:**
+- BRO submission timestamp: [time]
+- Package submitted: [yes/no]
+- BRO decision received: [timestamp]
+- Final status: [Registered/Rejected]
+- Effective date of change: [date]
+
+---
+
+## 8. ERROR & ESCALATION PATHS
+
+### Path 1: Incomplete Submission
+
+**Trigger:** User submits incomplete or invalid documents
+
+**Workflow:**
+1. System identifies missing/invalid documents
+2. Validation report generated with specific issues
+3. User notified with list of required corrections
+4. Status: "Incomplete"
+5. User uploads corrected/missing documents
+6. System re-validates
+7. If complete → Resume normal workflow
+8. If still incomplete → Escalate to human support
+
+---
+
+### Path 2: Conflicting Information
+
+**Trigger:** Information in documents conflicts
+
+**Workflow:**
+1. System flags conflict
+2. Generates validation report with conflict details
+3. User notified of conflict
+4. Options provided:
+   - [ ] Resubmit with corrected information
+   - [ ] Escalate to human authority for guidance
+5. If resubmit → Re-validate
+6. If escalate → Route to human support queue
+
+---
+
+### Path 3: Unusual Circumstances
+
+**Trigger:** Request does not fit standard scenarios
+
+**Workflow:**
+1. System detects unusual pattern
+2. Flags for human review
+3. Routes to human support queue
+4. Human authority reviews and provides guidance
+5. User may resubmit with guidance, OR
+6. Human authority makes determination directly
+
+**Examples:**
+- Multiple simultaneous legal representative changes
+- Removal without identified successor
+- Cross-jurisdictional or international elements
+- Non-standard authority structures
+
+---
+
+### Path 4: Human Determination Rejection
+
+**Trigger:** Human authority rejects request
+
+**Workflow:**
+1. System records rejection with reasoning
+2. User notified with explanation
+3. Status: "Rejected"
+4. Options for user:
+   - [ ] Resubmit with corrections
+   - [ ] Accept rejection
+   - [ ] Request escalation/review
+
+**If Resubmit:**
+1. User corrects issues identified in rejection
+2. Resubmits as new request
+3. Resume validation and review workflow
+
+---
+
+### Path 5: Emergency Request (UC-LRC-04)
+
+**Trigger:** Emergency legal representative assignment required
+
+**Workflow:**
+1. User selects "Emergency Legal Representative Assignment"
+2. System flags as URGENT
+3. Minimal document requirement (emergency circumstances documentation)
+4. Immediate escalation to Emergency Review Queue
+5. Human authority reviews and determines IMMEDIATELY (within hours)
+6. If approved: Temporary authority issued immediately
+7. User notified: Temporary authorization active
+8. System tracks expiration date
+9. Alerts issued before expiration
+10. Process for permanent representative appointment triggered
+
+---
+
+## 9. STATUS TRACKING & USER VISIBILITY
+
+### Available Statuses
+
+| Status | Meaning | User Visibility |
+|--------|---------|-----------------|
+| Pending | Awaiting user action | Requesting documents |
+| Validated | Documents accepted by system | Awaiting human review |
+| Escalated | Routed to human authority | Under review |
+| Incomplete | Missing required documents | Requires correction |
+| Rejected | Rejected by human or system | Unable to proceed |
+| Approved | Approved by human authority | Ready for BRO submission |
+| Submitted | Submitted to BRO | Awaiting BRO processing |
+| Registered | Approved and registered by BRO | Change complete |
+| Cancelled | Request cancelled by user | No longer active |
+
+### User Access to Request Status
+
+**Information User Can View:**
+- Current status
+- Documents submitted
+- System validation report
+- Submission timeline
+- Next required steps
+
+**Information User CANNOT View:**
+- Human authority determinations (until public registry updated)
+- Internal system notes
+- Confidential reviewer comments
+- Other enterprise's information
+
+---
+
+## 10. NOTIFICATIONS & COMMUNICATIONS
+
+### Notification Events
+
+**User Notifications:**
+1. Request created: "Thank you for submitting..."
+2. Validation complete: "Your request has been validated"
+3. Escalated: "Your request is under review by human authority"
+4. Determination made: "Decision has been made..."
+5. Ready for BRO: "Your request is approved and ready for..."
+6. BRO received: "Notification submitted to BRO"
+7. Registered: "Your legal representative change is now registered"
+8. Rejected: "Your request has been rejected..."
+
+### Notification Delivery
+- Email to enterprise contact
+- SMS (if provided)
+- In-system message
+- Status dashboard update
+
+### Escalation Notifications
+- Human authority notified of new escalations
+- Priority notifications for emergency requests
+- Daily digest of pending determinations
+- Reminder notifications before deadline
+
+---
+
+## 11. AUDIT TRAIL & COMPLIANCE
+
+### Audit Log Captures
+- Request creation: user, timestamp, enterprise, change type
+- Document submission: user, timestamp, document type, file
+- Validation: timestamp, validator ID, result
+- Escalation: timestamp, reason, assigned reviewer
+- Determination: timestamp, reviewer, decision, reasoning
+- Approval: timestamp, approver
+- BRO submission: timestamp, method, reference
+- Registration: timestamp, effective date
+- All status changes with timestamp and user ID
+
+### Compliance Verification
+- Verify all required documents collected ✓
+- Confirm all escalations performed ✓
+- Check all legal citations accurate ✓
+- Validate use case followed correctly ✓
+- Verify human authority decisions recorded ✓
+
+### Export/Reporting
+- Generate audit trail report
+- Export request details
+- Generate compliance certificate
+- Compliance report for management
+
+---
+
+## 12. END-TO-END WORKFLOW DIAGRAM
+
+```
+START
+  ↓
+[1. PRE-SUBMISSION]
+  Select Enterprise → Select Change Type → Review Guidance
+  ↓
+[2. REQUEST SUBMISSION]
+  Provide Decision & Documents → Validate Fields → Confirm & Submit
+  ↓
+[3. AI VALIDATION]
+  Structural Validation → Generate Report → Pass/Fail?
+         ↓ FAIL                    ↓ PASS
+      Incomplete                 Continue
+      (user corrects)
+         ↓
+[4. ESCALATION]
+  Prepare Package → Assign Queue → Notify Human Authority
+  ↓
+[5. HUMAN REVIEW]
+  Access Package → Make Determinations → Approve/Reject?
+         ↓ REJECT                 ↓ APPROVE
+    Notify User                 Continue
+      ↓                            ↓
+   END                        [6. PREPARATION]
+   (Rejected)                Prepare Registration Package
+                                    ↓
+                            [7. BRO SUBMISSION]
+                         Download Package → Submit to BRO
+                                    ↓
+                            BRO Processes & Approves/Rejects?
+                              ↓ REJECT      ↓ APPROVE
+                             END            END
+                          (BRO Rejected)  (Registered)
+```
+
+---
+
+## 13. SPECIFIC WORKFLOW DIAGRAMS BY USE CASE
+
+### UC-LRC-01: Simple Appointment Workflow
+```
+User selects: Appointment → Provides new representative info
+       ↓
+AI validates documents → System routes to escalation
+       ↓
+Human reviews: Is candidate eligible?
+       ↓
+APPROVE → Prepare registration → Submit to BRO → Registered
+```
+
+### UC-LRC-02: Removal + Appointment Workflow
+```
+User selects: Removal + Appointment → Provides removal + new representative info
+       ↓
+AI validates documents → System routes to escalation
+       ↓
+Human reviews: Is removal legal? Is successor eligible? Update charter?
+       ↓
+APPROVE → Prepare combined notification → Submit to BRO → Registered
+```
+
+### UC-LRC-04: Emergency Assignment Workflow
+```
+User selects: EMERGENCY → Provides emergency circumstances + temporary authority info
+       ↓
+AI minimal validation → IMMEDIATE escalation to Emergency Queue
+       ↓
+Human reviews URGENTLY: Is this emergency? Is temporary authority appropriate?
+       ↓
+APPROVE IMMEDIATELY → Issue temporary authorization → Track expiration
+       ↓
+Plan permanent appointment → Submit permanent appointment process
+```
+
+---
+
+## 14. KEY DESIGN PRINCIPLES
+
+1. **No Legal Determination by System:** System validates structure only. All legal decisions made by human authority.
+
+2. **Transparent Escalation:** All escalations clear and visible. User knows what is being reviewed and why.
+
+3. **Complete Documentation:** Every action logged. Every decision recorded with reasoning.
+
+4. **Human Authority Final:** System recommends and routes. Human authority makes all legal decisions.
+
+5. **Error Tolerant:** If user submits incorrectly, system provides guidance and allows correction.
+
+6. **Emergency Priority:** Emergency requests routed immediately for urgent review.
+
+7. **Audit Trail:** Complete trace from request to registration with all decisions documented.
+
+8. **DRAFT Status:** All outputs marked as DRAFT pending human review and BRO approval.
+
+---
+
+**END OF WORKFLOW**
+
+**Status:** DRAFT - AWAITING HUMAN REVIEW  
+**Review Required Before:** Implementation in production UI  
+**Next Steps:** Human authority review → Approval → UI Development

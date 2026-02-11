@@ -1,0 +1,114 @@
+THÔNG BÁO PHÊ DUYỆT HỒ SƠ – ĐƠN ĐĂNG KÝ DOANH NGHIỆP
+
+Kính gửi: {applicant_name}
+
+Phòng Đăng ký kinh doanh thông báo kết quả xử lý hồ sơ như sau:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THÔNG TIN HỒ SƠ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mã hồ sơ:          {procedure_id}
+Loại thủ tục:      {procedure_type}
+Ngày nộp:          {submission_date}
+Người đại diện:    {representative_name}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KẾT QUẢ XỬ LÝ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ HỒ SƠ ĐÃ ĐƯỢC PHÊ DUYỆT
+
+Hồ sơ của Quý vị đã được phê duyệt và đang chờ ký cấp Giấy chứng nhận đăng ký doanh nghiệp.
+
+BƯỚC TIẾP THEO:
+1. Hồ sơ sẽ được trình lãnh đạo có thẩm quyền ký trong vòng 24-48 giờ.
+2. Sau khi ký, Quý vị sẽ nhận được thông báo nhận Giấy chứng nhận.
+3. Quý vị có thể nhận kết quả tại Bộ phận Một cửa hoặc qua đường bưu điện (nếu đã đăng ký).
+
+THỜI GIAN DỰ KIẾN HOÀN THÀNH:
+{expected_completion_date}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GHI CHÚ PHÁP LÝ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{legal_notes}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIÊN HỆ HỖ TRỢ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nếu Quý vị có thắc mắc, vui lòng liên hệ:
+
+Phòng Đăng ký kinh doanh
+Điện thoại: 1900 xxxx
+Email: support@hccvn.gov.vn
+Giờ làm việc: 8:00 - 17:00 (Thứ 2 - Thứ 6)
+
+Trân trọng,
+Phòng Đăng ký kinh doanh
+Sở Kế hoạch và Đầu tư
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 Đây là email tự động. Vui lòng không trả lời email này.
+🔒 Thông tin này chỉ dành cho người nhận. Nếu nhận nhầm, vui lòng xóa.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NOTIFICATION OF APPLICATION APPROVAL – BUSINESS REGISTRATION
+
+Dear {applicant_name},
+
+The Business Registration Department notifies you of the following application result:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+APPLICATION INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Application ID:    {procedure_id}
+Procedure Type:    {procedure_type}
+Submission Date:   {submission_date}
+Representative:    {representative_name}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESULT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ APPLICATION APPROVED
+
+Your application has been approved and is awaiting authorized signature for business registration certificate issuance.
+
+NEXT STEPS:
+1. The application will be submitted to authorized management for signature within 24-48 hours.
+2. After signing, you will receive a notification to collect the certificate.
+3. You can collect the certificate at the One-Stop-Shop or via postal service (if registered).
+
+EXPECTED COMPLETION:
+{expected_completion_date}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LEGAL NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{legal_notes}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUPPORT CONTACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For inquiries, please contact:
+
+Business Registration Department
+Phone: 1900 xxxx
+Email: support@hccvn.gov.vn
+Working Hours: 8:00 AM - 5:00 PM (Monday - Friday)
+
+Best regards,
+Business Registration Department
+Department of Planning and Investment
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 This is an automated email. Please do not reply.
+🔒 This information is confidential. If received in error, please delete.

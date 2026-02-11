@@ -1,0 +1,131 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.1, pluggy-1.6.0
+rootdir: D:\HCCVN-AI\services\business-licensing-service
+plugins: anyio-4.11.0, Faker-38.0.0, asyncio-0.21.1
+asyncio: mode=Mode.STRICT
+collected 118 items
+
+tests\test_advisors.py ................................                  [ 27%]
+tests\test_ai_flow_router.py .......................                     [ 46%]
+tests\test_review_flow.py ....                                           [ 50%]
+tests\test_audit_trace.py ............................                   [ 73%]
+tests\test_confidence_policy.py ...............................          [100%]
+
+============================== warnings summary ===============================
+app\db\database.py:79
+  D:\HCCVN-AI\services\business-licensing-service\app\db\database.py:79: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\pytest_asyncio\plugin.py:156: 5074 warnings
+  C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\pytest_asyncio\plugin.py:156: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    return asyncio.iscoroutinefunction(obj)
+
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\fastapi\routing.py:233: 36 warnings
+  C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\fastapi\routing.py:233: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\starlette\_utils.py:40: 42 warnings
+tests/test_review_flow.py: 2 warnings
+  C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\starlette\_utils.py:40: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    return asyncio.iscoroutinefunction(obj) or (callable(obj) and asyncio.iscoroutinefunction(obj.__call__))
+
+app\main.py:162
+  D:\HCCVN-AI\services\business-licensing-service\app\main.py:162: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\fastapi\applications.py:4495
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\fastapi\applications.py:4495
+  C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+app\main.py:177
+  D:\HCCVN-AI\services\business-licensing-service\app\main.py:177: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+tests/test_advisors.py: 6 warnings
+tests/test_ai_flow_router.py: 23 warnings
+  D:\HCCVN-AI\services\business-licensing-service\app\ai\flow_router.py:85: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.timestamp = datetime.utcnow()
+
+tests/test_advisors.py: 12 warnings
+tests/test_ai_flow_router.py: 38 warnings
+  D:\HCCVN-AI\services\business-licensing-service\app\ai\rules\rule_version.py:84: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_advisors.py: 6 warnings
+tests/test_ai_flow_router.py: 19 warnings
+  D:\HCCVN-AI\services\business-licensing-service\app\ai\flow_router.py:402: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat(),
+
+tests/test_advisors.py: 6 warnings
+tests/test_ai_flow_router.py: 19 warnings
+tests/test_audit_trace.py: 26 warnings
+  D:\HCCVN-AI\services\business-licensing-service\app\ai\audit_trace.py:159: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.utcnow(),
+
+tests/test_ai_flow_router.py::TestExplainability::test_generate_explanation
+tests/test_ai_flow_router.py::TestExplainability::test_ai_decision_explanation_to_dict
+  D:\HCCVN-AI\services\business-licensing-service\app\ai\explainability.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.timestamp = datetime.utcnow()
+
+tests/test_review_flow.py::test_hitl_disabled_returns_503
+tests/test_review_flow.py::test_create_and_queue_review_task
+tests/test_review_flow.py::test_create_and_queue_review_task
+tests/test_review_flow.py::test_decision_requires_reason
+tests/test_review_flow.py::test_decision_requires_reason
+tests/test_review_flow.py::test_decision_success_with_reason
+tests/test_review_flow.py::test_decision_success_with_reason
+  D:\HCCVN-AI\services\business-licensing-service\app\core\rate_limiter.py:48: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_review_flow.py::test_create_and_queue_review_task
+tests/test_review_flow.py::test_decision_requires_reason
+tests/test_review_flow.py::test_decision_success_with_reason
+  D:\HCCVN-AI\services\business-licensing-service\app\services\review_service.py:86: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_review_flow.py::test_create_and_queue_review_task
+tests/test_review_flow.py::test_decision_requires_reason
+tests/test_review_flow.py::test_decision_success_with_reason
+tests/test_review_flow.py::test_decision_success_with_reason
+  D:\HCCVN-AI\services\business-licensing-service\app\core\audit_logger.py:105: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.timestamp = datetime.utcnow()
+
+tests/test_review_flow.py::test_create_and_queue_review_task
+  D:\HCCVN-AI\services\business-licensing-service\tests\test_review_flow.py:92: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    assert sla_due > datetime.utcnow() - timedelta(seconds=5)
+
+tests/test_review_flow.py::test_decision_success_with_reason
+  D:\HCCVN-AI\services\business-licensing-service\app\services\review_service.py:161: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_audit_trace.py::TestDecisionTraceImmutability::test_trace_has_timestamp
+  D:\HCCVN-AI\services\business-licensing-service\tests\test_audit_trace.py:111: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    age = datetime.utcnow() - sample_trace.timestamp
+
+tests/test_audit_trace.py::TestAuditLoggerRetrieval::test_get_traces_empty_date
+  D:\HCCVN-AI\services\business-licensing-service\tests\test_audit_trace.py:294: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    past_date = datetime.utcnow() - timedelta(days=30)
+
+tests/test_audit_trace.py::TestAuditLoggerRetrieval::test_get_trace_by_id
+tests/test_audit_trace.py::TestAuditLoggerRetrieval::test_get_trace_by_id_not_found
+  D:\HCCVN-AI\services\business-licensing-service\app\ai\audit_trace.py:322: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    end_date = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===================== 118 passed, 5336 warnings in 2.08s ======================

@@ -1,0 +1,129 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# INPUT REQUEST SCHEMA
+# File: core/contracts/input.schema.yaml
+# Status: GOVERNANCE-LOCKED
+# Authority: docs/AI_RUNTIME_ORCHESTRATOR_DESIGN.md Section 5.1
+# Purpose: Define AI Runtime Orchestrator input contract
+
+# EN: This schema defines the ONLY valid input format to AI Runtime Orchestrator
+# VI: Schema này định nghĩa định dạng đầu vào DUY NHẤT hợp lệ cho AI Runtime Orchestrator
+
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "https://hccvn-ai.gov.vn/schemas/orchestrator-input.schema.json"
+title: "AI Orchestrator Input Request Schema"
+description: "Standardized input to AI Runtime Orchestrator"
+type: object
+
+required:
+  - request_id
+  - actor_id
+  - actor_role
+  - purpose
+  - payload_ref
+  - risk_class
+
+properties:
+  request_id:
+    type: string
+    format: uuid
+    description: "Unique request identifier (UUID v4)"
+    examples:
+      - "123e4567-e89b-12d3-a456-426614174000"
+
+  actor_id:
+    type: string
+    format: uuid
+    description: "User/system actor UUID"
+    examples:
+      - "987fcdeb-51a2-43d7-9f12-1234567890ab"
+
+  actor_role:
+    type: string
+    description: "Role of the actor making the request"
+    enum:
+      - CITIZEN     # Public user submitting request
+      - OFFICER     # Government officer processing request
+      - REVIEWER    # Senior reviewer/supervisor
+      - SYSTEM      # Automated system actor
+    examples:
+      - "OFFICER"
+
+  purpose:
+    type: string
+    description: "Purpose code defining the type of administrative procedure"
+    minLength: 1
+    maxLength: 100
+    pattern: "^[A-Z_]+$"
+    examples:
+      - "BUSINESS_LICENSE_PROCESSING"
+      - "COMPANY_REGISTRATION"
+      - "LICENSE_RENEWAL"
+
+  payload_ref:
+    type: string
+    description: "Reference to document bundle or request payload (file ID, bundle ID, etc.)"
+    minLength: 1
+    maxLength: 255
+    examples:
+      - "doc_bundle_2026_001"
+      - "file_storage_id_abc123"
+
+  risk_class:
+    type: string
+    description: "Pre-classified risk level (may be re-evaluated by orchestrator)"
+    enum:
+      - LOW       # Standard processing, minimal oversight
+      - MEDIUM    # Moderate risk, requires validation
+      - HIGH      # High risk, mandatory human review
+    examples:
+      - "MEDIUM"
+
+  metadata:
+    type: object
+    description: "Optional metadata for additional context"
+    additionalProperties: true
+    examples:
+      - procedure_code: "UC-01"
+        submission_date: "2026-01-24"
+        province: "Hanoi"
+
+additionalProperties: false
+
+# GOVERNANCE RULES:
+# 1. ALL required fields MUST be present (missing field = reject immediately)
+# 2. request_id MUST be unique (idempotency)
+# 3. actor_id MUST reference a valid user or system actor
+# 4. actor_role MUST match the actor's actual role (verified by auth service)
+# 5. purpose MUST be a valid procedure code (uppercase, underscore-separated)
+# 6. payload_ref MUST reference existing payload in storage
+# 7. risk_class is initial classification (ARO may override)
+# 8. metadata is optional but MUST NOT contain sensitive data
+
+examples:
+  - request_id: "123e4567-e89b-12d3-a456-426614174000"
+    actor_id: "987fcdeb-51a2-43d7-9f12-1234567890ab"
+    actor_role: "OFFICER"
+    purpose: "BUSINESS_LICENSE_PROCESSING"
+    payload_ref: "doc_bundle_2026_001"
+    risk_class: "MEDIUM"
+    metadata:
+      procedure_code: "UC-01"
+      submission_date: "2026-01-24"
+      province: "Hanoi"
+
+  - request_id: "789abcde-f012-3456-7890-abcdef012345"
+    actor_id: "abc12345-6789-4def-0123-456789abcdef"
+    actor_role: "CITIZEN"
+    purpose: "COMPANY_REGISTRATION"
+    payload_ref: "file_storage_id_xyz789"
+    risk_class: "LOW"
+
+  - request_id: "def01234-5678-90ab-cdef-0123456789ab"
+    actor_id: "111aaaaa-2222-bbbb-3333-cccccccccccc"
+    actor_role: "REVIEWER"
+    purpose: "LICENSE_RENEWAL"
+    payload_ref: "renewal_bundle_2026_042"
+    risk_class: "HIGH"
+    metadata:
+      renewal_type: "ANNUAL"
+      original_license_id: "LIC-2025-12345"

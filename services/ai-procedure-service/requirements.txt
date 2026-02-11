@@ -1,0 +1,77 @@
+# File Path: services/ai-procedure-service/requirements.txt
+# Purpose (EN): Python dependencies for AI Procedure Service
+# Purpose (VI): Các thư viện Python cho Dịch vụ Xử lý Thủ tục AI
+# Status: NEW FILE
+
+# Web Framework
+# FastAPI: Modern web framework for building APIs with Python 3.7+
+fastapi==0.109.0
+
+# ASGI Server
+# Uvicorn: Lightning-fast ASGI server for production
+uvicorn[standard]==0.27.0
+
+# Database
+# SQLAlchemy: SQL toolkit and ORM for database operations
+sqlalchemy==2.0.25
+# Psycopg2: PostgreSQL adapter for Python
+psycopg2-binary==2.9.9
+# Alembic: Database migration tool for SQLAlchemy
+alembic==1.13.1
+
+# Data Validation
+# Pydantic: Data validation using Python type annotations
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# HTTP Client
+# HTTPX: Async HTTP client for service-to-service communication
+httpx==0.26.0
+
+# Document Processing (Placeholder implementations)
+# PyPDF2: PDF reading and extraction
+PyPDF2==3.0.1
+# python-docx: Microsoft Word document processing
+python-docx==1.1.0
+# Pillow: Image processing library
+Pillow==10.2.0
+
+# NLP Processing (Placeholder - will use rule-based for now)
+# spaCy: Industrial-strength NLP
+# spacy==3.7.2  # Commented out - using placeholder
+
+# File Upload
+# python-multipart: Multipart form data parsing for file uploads
+python-multipart==0.0.6
+
+# Date/Time
+# python-dateutil: Extensions to standard datetime module
+python-dateutil==2.8.2
+
+# Environment Variables
+# python-dotenv: Read .env files for configuration
+python-dotenv==1.0.0
+
+# Security
+# passlib: Password hashing library
+passlib[bcrypt]==1.7.4
+# python-jose: JWT token creation and validation
+python-jose[cryptography]==3.3.0
+
+# Logging
+# structlog: Structured logging for Python
+structlog==24.1.0
+
+# Testing (Development)
+pytest==7.4.4
+pytest-asyncio==0.23.3
+pytest-cov==4.1.0
+httpx==0.26.0  # For testing async requests
+
+# Code Quality (Development)
+black==23.12.1
+flake8==7.0.0
+mypy==1.8.0
+
+# Data processing
+pandas>=2.2.0

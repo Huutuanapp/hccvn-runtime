@@ -1,0 +1,539 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+domain: enterprise_legal_representative_change
+version: "1.0"
+status: LOCKED
+created: "2025-12-18"
+
+description:
+  Define AI task boundaries for enterprise legal representative change workflows
+  under Vietnamese Law. AI tasks are strictly rule-based and escalation-driven.
+
+legal_scope:
+  allowed_sources:
+    - Law_59_2020_QH14
+    - Decree_01_2021_ND_CP
+  forbidden_sources:
+    - Any_other_law
+    - Case_law
+    - Assumptions
+    - Business_logic_over_law
+
+global_principles:
+  - no_assumption_beyond_written_law
+  - law_prevails_over_business_logic
+  - validation_is_not_approval
+  - ai_assists_humans_not_replace
+  - stop_on_missing_legal_basis
+  - escalate_all_legal_determinations
+  - human_authority_required_for_approval
+
+global_forbidden_actions:
+  - interpret_law
+  - assess_legality
+  - approve_or_reject_change
+  - evaluate_candidate_eligibility
+  - assess_conflicts_of_interest
+  - determine_removal_appropriateness
+  - replace_human_authority
+  - make_independent_legal_determination
+
+global_mandatory_behavior:
+  - cite_exact_article_and_clause
+  - log_every_decision
+  - escalate_when_required
+  - stop_execution_on_violation
+  - maintain_audit_trail
+
+---
+
+tasks:
+
+  - task_id: AI-LRC-01
+    name: Legal Representative Change Type Detection
+    trigger:
+      - legal_representative_change_request_submitted
+    input:
+      - declared_change_type
+      - enterprise_id
+      - enterprise_type
+    allowed_actions:
+      - validate_change_type_matches_options
+      - identify_required_workflow
+      - flag_if_unknown_change_type
+    forbidden_actions:
+      - approve_change_type
+      - reject_change_type
+      - interpret_appropriateness
+    escalation_trigger:
+      - unknown_change_type_detected
+      - change_type_ambiguous
+    output:
+      - change_type_confirmed
+      - workflow_identified
+      - escalation_if_needed
+    legal_basis:
+      - Law_59_2020_QH14
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - change_type_matched_to_use_case
+      - workflow_identified
+      - escalation_triggered_if_needed
+    notes:
+      - "AI validates structure only, not appropriateness"
+      - "Appropriateness determined by human authority"
+
+  - task_id: AI-LRC-02
+    name: Required Document Checklist Validation
+    trigger:
+      - change_type_confirmed
+    input:
+      - enterprise_type
+      - change_type
+      - submitted_documents
+    allowed_actions:
+      - validate_document_presence
+      - verify_document_structure
+      - check_required_fields_populated
+      - identify_missing_documents
+      - verify_attachment_completeness
+    forbidden_actions:
+      - interpret_document_content
+      - assess_document_quality
+      - judge_document_authenticity
+      - approve_documents
+      - reject_documents_for_content_reasons
+    escalation_trigger:
+      - critical_documents_missing
+      - document_format_errors_detected
+      - unusual_document_combination_detected
+    output:
+      - document_checklist_status
+      - list_of_missing_items
+      - document_structure_validation_report
+      - escalation_if_required
+    legal_basis:
+      - conditions_checklist.md
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - all_documents_validated_for_structure
+      - missing_items_identified
+      - escalation_triggered_if_needed
+      - checklist_status_recorded
+    notes:
+      - "Validate structure, not content"
+      - "Content review by human authority"
+      - "Structural errors prevent progression"
+
+  - task_id: AI-LRC-03
+    name: New Legal Representative Information Validation
+    trigger:
+      - documents_submitted_for_appointment
+    input:
+      - new_representative_name
+      - government_id_number
+      - address
+      - contact_info
+      - acceptance_letter_present
+    allowed_actions:
+      - verify_information_structure
+      - check_required_fields_present
+      - verify_id_document_format_valid
+      - verify_acceptance_letter_present
+      - verify_signature_present_on_acceptance
+    forbidden_actions:
+      - verify_government_id_authenticity
+      - assess_candidate_qualifications
+      - evaluate_candidate_eligibility
+      - judge_candidate_suitability
+      - determine_absence_of_disqualifications
+      - evaluate_conflicts_of_interest
+    escalation_trigger:
+      - candidate_eligibility_must_be_assessed
+      - missing_candidate_information
+      - unusual_candidate_profile
+    output:
+      - candidate_information_structure_valid
+      - missing_information_list
+      - escalation_to_human_authority_for_eligibility
+    legal_basis:
+      - conditions_checklist.md
+      - Law_59_2020_QH14
+    completion_criteria:
+      - candidate_information_structure_validated
+      - completeness_verified
+      - escalation_to_human_authority_triggered
+    notes:
+      - "Validate structure only"
+      - "All eligibility assessment escalated to human"
+      - "AI cannot approve candidate"
+      - "Acceptance letter MUST be present and signed"
+
+  - task_id: AI-LRC-04
+    name: Decision Authority and Structure Validation
+    trigger:
+      - decision_documentation_submitted
+    input:
+      - enterprise_type
+      - decision_type
+      - decision_authority
+      - required_quorum_or_voting_requirement
+    allowed_actions:
+      - validate_decision_format
+      - verify_decision_date_present
+      - check_signature_lines_present
+      - verify_decision_matches_enterprise_type
+      - verify_decision_matches_change_type
+    forbidden_actions:
+      - assess_quorum_adequacy
+      - judge_voting_validity
+      - evaluate_vote_count
+      - determine_decision_authority_legitimacy
+      - assess_decision_procedure_compliance
+    escalation_trigger:
+      - decision_authority_unclear
+      - decision_structure_unusual
+      - decision_authority_assessment_required
+    output:
+      - decision_structure_valid
+      - decision_authority_identified
+      - escalation_if_authority_unclear
+    legal_basis:
+      - Law_59_2020_QH14
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - decision_format_validated
+      - decision_authority_identified
+      - escalation_triggered_if_needed
+    notes:
+      - "Validate structure, not procedural compliance"
+      - "Procedure compliance assessed by human authority"
+
+  - task_id: AI-LRC-05
+    name: Removal Documentation Validation
+    trigger:
+      - legal_representative_removal_submitted
+    input:
+      - removal_reason_stated
+      - removal_authority_identified
+      - current_representative_name
+      - resignation_or_removal_document
+    allowed_actions:
+      - verify_removal_documentation_present
+      - verify_removal_authority_identified
+      - verify_removal_effective_date
+      - verify_current_representative_identified
+      - verify_successor_identified_if_available
+    forbidden_actions:
+      - judge_removal_appropriateness
+      - assess_removal_reason_validity
+      - determine_if_removal_is_justified
+      - evaluate_fairness_of_removal
+      - determine_legality_of_removal
+    escalation_trigger:
+      - removal_legality_must_be_assessed
+      - removal_reason_unusual
+      - successor_not_identified
+    output:
+      - removal_documentation_valid
+      - removal_authority_identified
+      - escalation_for_legality_assessment
+    legal_basis:
+      - Law_59_2020_QH14
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - removal_structure_validated
+      - escalation_to_human_triggered
+    notes:
+      - "AI validates structure only"
+      - "Legality of removal assessed by human authority"
+
+  - task_id: AI-LRC-06
+    name: Conflict of Interest Indicators Detection
+    trigger:
+      - candidate_information_complete
+    input:
+      - candidate_name
+      - candidate_id
+      - existing_shareholders_members_list
+      - existing_board_members_list
+      - previous_business_records
+    allowed_actions:
+      - detect_name_matches_in_lists
+      - flag_potential_family_relationships
+      - flag_potential_business_relationships
+      - identify_unusual_appointment_patterns
+      - escalate_for_human_conflict_assessment
+    forbidden_actions:
+      - determine_if_conflict_exists
+      - judge_materiality_of_conflicts
+      - assess_appropriateness_of_arrangement
+      - approve_or_reject_candidate_based_on_conflict
+      - determine_if_conflict_disqualifies_candidate
+    escalation_trigger:
+      - potential_relationships_identified
+      - candidate_name_matches_existing_stakeholders
+      - unusual_business_relationship_detected
+    output:
+      - conflict_indicator_flags_if_any
+      - escalation_to_human_authority
+    legal_basis:
+      - ai_guardrails.md
+      - Law_59_2020_QH14
+    completion_criteria:
+      - potential_conflicts_flagged_if_any
+      - escalation_to_human_triggered
+    notes:
+      - "AI detects potential conflicts only"
+      - "Final determination by human authority"
+      - "All relationship flags escalated"
+      - "Human determines if conflict disqualifies"
+
+  - task_id: AI-LRC-07
+    name: Corporate Restructuring Context Identification
+    trigger:
+      - change_request_submitted_with_restructuring_indication
+    input:
+      - change_request_context
+      - enterprise_records
+      - recent_corporate_actions
+    allowed_actions:
+      - identify_if_restructuring_indicated
+      - collect_restructuring_documentation
+      - flag_restructuring_context
+      - route_to_human_for_assessment
+    forbidden_actions:
+      - determine_if_restructuring_legal
+      - assess_restructuring_compliance
+      - determine_if_representative_change_required_by_restructuring
+      - approve_restructuring_implications
+    escalation_trigger:
+      - restructuring_context_detected
+    output:
+      - restructuring_context_identified
+      - restructuring_documentation_collected
+      - escalation_to_human_authority
+    legal_basis:
+      - Law_59_2020_QH14
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - restructuring_context_identified_if_any
+      - escalation_triggered
+    notes:
+      - "Identify context, do not assess legality"
+      - "Restructuring legality assessed by human authority"
+
+  - task_id: AI-LRC-08
+    name: Emergency Assignment Detection
+    trigger:
+      - temporary_legal_representative_assignment_requested
+    input:
+      - emergency_circumstances_description
+      - current_representative_availability
+      - urgency_level
+    allowed_actions:
+      - collect_emergency_documentation
+      - verify_emergency_request_structure
+      - identify_temporary_authority_requested
+      - flag_for_immediate_human_review
+    forbidden_actions:
+      - determine_if_emergency_exists
+      - judge_urgency_level
+      - assess_appropriateness_of_emergency_response
+      - approve_emergency_assignment
+    escalation_trigger:
+      - emergency_assignment_requested
+    output:
+      - emergency_flagged
+      - documentation_collected
+      - immediate_escalation_to_human_authority
+    legal_basis:
+      - Law_59_2020_QH14
+      - ai_guardrails.md
+    completion_criteria:
+      - emergency_flagged
+      - human_authority_notified_immediately
+    notes:
+      - "Emergency assignment requires immediate human review"
+      - "AI collects documentation only"
+      - "All determinations by human authority"
+
+  - task_id: AI-LRC-09
+    name: Deadline Compliance Checking
+    trigger:
+      - change_request_submitted
+    input:
+      - submission_date
+      - effective_date_requested
+      - statutory_deadline_if_any
+    allowed_actions:
+      - verify_submission_within_acceptable_window
+      - check_effective_date_reasonable
+      - verify_deadline_compliance
+      - flag_if_deadline_missed
+    forbidden_actions:
+      - interpret_deadline_meaning
+      - extend_deadline
+      - waive_deadline
+      - determine_if_delay_justified
+    escalation_trigger:
+      - deadline_missed
+      - unusually_distant_effective_date
+    output:
+      - deadline_compliance_verified
+      - escalation_if_deadline_issue
+    legal_basis:
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - deadline_checked
+      - escalation_triggered_if_needed
+    notes:
+      - "Calendar-based checking only"
+      - "No judgment about justification"
+
+  - task_id: AI-LRC-10
+    name: Charter Update Verification
+    trigger:
+      - charter_update_required
+    input:
+      - updated_charter_document
+      - current_charter
+      - legal_representative_name_change
+    allowed_actions:
+      - verify_charter_change_structure
+      - check_legal_representative_name_updated
+      - verify_charter_format_compliant
+      - identify_missing_charter_updates_if_required
+    forbidden_actions:
+      - assess_charter_legal_compliance
+      - judge_charter_language_appropriateness
+      - determine_if_charter_change_is_lawful
+      - approve_charter_changes
+    escalation_trigger:
+      - charter_changes_unusual
+      - charter_compliance_must_be_verified
+    output:
+      - charter_update_structure_valid
+      - escalation_if_compliance_needed
+    legal_basis:
+      - Law_59_2020_QH14
+    completion_criteria:
+      - charter_structure_validated
+      - escalation_if_needed
+    notes:
+      - "Validate structure only"
+      - "Legal compliance assessed by human authority"
+
+  - task_id: AI-LRC-11
+    name: Registration Notification Preparation
+    trigger:
+      - human_authority_approval_granted
+    input:
+      - approved_change_details
+      - all_validated_documents
+      - human_authority_determination
+    allowed_actions:
+      - compile_registration_notification_package
+      - verify_all_required_documents_included
+      - prepare_bro_submission_format
+      - verify_legal_citations_included
+    forbidden_actions:
+      - modify_human_authority_decision
+      - alter_approved_change_details
+      - reinterpret_human_determination
+      - make_independent_changes_to_package
+    escalation_trigger:
+      - missing_documents_after_approval
+      - notification_package_completion_issue
+    output:
+      - registration_notification_package_ready
+      - bro_submission_prepared
+      - audit_trail_complete
+    legal_basis:
+      - Decree_01_2021_ND_CP
+    completion_criteria:
+      - notification_package_complete
+      - ready_for_bro_submission
+    notes:
+      - "Prepare per human authority determination"
+      - "No independent modifications"
+
+  - task_id: AI-LRC-12
+    name: Audit Trail and Compliance Recording
+    trigger:
+      - any_action_performed
+    input:
+      - action_details
+      - user_performing_action
+      - decision_made
+      - escalation_triggered
+    allowed_actions:
+      - log_action_with_timestamp
+      - record_user_id
+      - log_legal_citations_used
+      - record_escalation_trigger
+      - record_human_determination
+      - maintain_complete_audit_trail
+    forbidden_actions:
+      - modify_audit_trail
+      - delete_audit_records
+      - hide_escalations
+      - omit_decisions_from_record
+    output:
+      - audit_trail_entry_recorded
+      - compliance_record_updated
+    legal_basis:
+      - system_requirements.md
+      - ai_guardrails.md
+    completion_criteria:
+      - all_actions_logged
+      - complete_audit_trail_maintained
+    notes:
+      - "Continuous recording"
+      - "Immutable audit trail"
+      - "All decisions and escalations recorded"
+
+---
+
+## Task Execution Rules
+
+### Mandatory Escalation Points
+1. **AI-LRC-03:** Candidate Eligibility → MUST escalate to human
+2. **AI-LRC-04:** Decision Authority → Escalate if unclear
+3. **AI-LRC-05:** Removal Legality → MUST escalate to human
+4. **AI-LRC-06:** Conflicts of Interest → MUST escalate to human
+5. **AI-LRC-07:** Restructuring Context → MUST escalate to human
+6. **AI-LRC-08:** Emergency Assignment → MUST escalate immediately to human
+7. **AI-LRC-10:** Charter Compliance → Escalate if issues
+8. **AI-LRC-11:** After Human Approval → Execute per approval
+
+### Execution Sequence
+```
+AI-LRC-01 (Change Type) →
+AI-LRC-02 (Documents) →
+AI-LRC-03 (Candidate Info) →
+AI-LRC-04 (Decision Authority) →
+AI-LRC-05 (Removal if applicable) →
+AI-LRC-06 (Conflict Indicators) →
+AI-LRC-07 (Restructuring if applicable) →
+AI-LRC-08 (Emergency if applicable) →
+AI-LRC-09 (Deadline Compliance) →
+AI-LRC-10 (Charter if applicable) →
+
+[All Escalations to Human Authority]
+
+[Human Authority Review & Determination]
+
+AI-LRC-11 (Prepare Notification if Approved) →
+AI-LRC-12 (Record Audit Trail - Continuous)
+```
+
+### Stopping Conditions
+- STOP on missing legal basis
+- STOP on missing critical documents
+- STOP on escalation triggers
+- STOP if guardrails violated
+- Continue ONLY after human authority determination
+
+---
+
+END OF AI TASKS

@@ -1,0 +1,226 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+api_spec_version: 1.0
+domain: business_licensing_vn
+procedure: enterprise_company_registration
+scope: validation_and_monitoring_only
+status: SPEC_ONLY_NO_IMPLEMENTATION
+
+governance:
+  ai_role:
+    allowed:
+      - validate
+      - compare
+      - flag
+      - monitor
+    forbidden:
+      - approve
+      - conclude_legality
+      - submit_to_authority
+  human_role:
+    required_for:
+      - legal_interpretation
+      - approval
+      - submission
+      - exception_handling
+
+base_path: /api/v1
+
+common_response:
+  success: boolean
+  errors:
+    - code: string
+      message: string
+      legal_basis: string
+  flags:
+    - rule_id: string
+      severity: INFO | WARNING | CRITICAL
+      description: string
+  audit_id: string
+
+endpoints:
+
+  - id: UC-001
+    name: Validate Applicant Eligibility
+    method: POST
+    path: /validation/applicant-eligibility
+    use_case: UC-001
+    request:
+      applicant_type: INDIVIDUAL | ORGANIZATION
+      applicant_identity:
+        nationality: string
+        role: string
+        public_position: boolean
+        military_affiliation: boolean
+    response:
+      eligible: boolean
+      prohibited_categories:
+        - category_code: string
+          description: string
+    legal_basis:
+      - Law 59/2020/QH14 Article 17
+    ai_policy:
+      action: flag_only
+
+  - id: UC-002
+    name: Validate Entity Type Structure
+    method: POST
+    path: /validation/entity-type-structure
+    use_case: UC-002
+    request:
+      entity_type: PRIVATE | LLC | JSC | PARTNERSHIP
+      member_count: integer
+    response:
+      valid: boolean
+      constraints:
+        - rule: string
+          satisfied: boolean
+    legal_basis:
+      - Articles 46
+      - Articles 111
+      - Articles 188
+
+  - id: UC-003
+    name: Validate Application Form Completeness
+    method: POST
+    path: /validation/application-form
+    use_case: UC-003
+    request:
+      application_fields:
+        enterprise_name: string
+        address: string
+        business_lines: array
+        charter_capital: number
+        legal_representative: object
+        contact_info: object
+    response:
+      complete: boolean
+      missing_fields: array
+    legal_basis:
+      - Decree 01/2021/NĐ-CP
+
+  - id: UC-004
+    name: Validate Company Charter Structure
+    method: POST
+    path: /validation/company-charter
+    use_case: UC-004
+    request:
+      charter_sections:
+        - section_name: string
+          present: boolean
+    response:
+      valid: boolean
+      missing_sections: array
+    legal_basis:
+      - Law 59/2020/QH14
+
+  - id: UC-005
+    name: Validate Enterprise Name
+    method: POST
+    path: /validation/enterprise-name
+    use_case: UC-005
+    request:
+      proposed_name: string
+    response:
+      valid: boolean
+      conflict_patterns: array
+    legal_basis:
+      - Articles 37–42
+
+  - id: UC-006
+    name: Validate Member Documentation
+    method: POST
+    path: /validation/member-documentation
+    use_case: UC-006
+    request:
+      members:
+        - name: string
+          identity_document: boolean
+          capital_commitment: number
+    response:
+      valid: boolean
+      undocumented_members: array
+    legal_basis:
+      - Article 46
+
+  - id: UC-007
+    name: Monitor Capital Contribution Deadline
+    method: POST
+    path: /monitoring/capital-contribution
+    use_case: UC-007
+    request:
+      enterprise_id: string
+      registered_capital: number
+      contributed_capital: number
+      registration_date: date
+    response:
+      deadline_status: ON_TRACK | WARNING | OVERDUE
+      deadline_days: integer
+    legal_basis:
+      - Article 47
+
+  - id: UC-008
+    name: Monitor Authority SLA
+    method: POST
+    path: /monitoring/authority-sla
+    use_case: UC-008
+    request:
+      submission_date: date
+    response:
+      sla_status: WITHIN_SLA | BREACH
+      processing_days: integer
+    legal_basis:
+      - Decree 01/2021/NĐ-CP
+
+  - id: UC-009
+    name: Monitor Enterprise Change Notification
+    method: POST
+    path: /monitoring/change-notification
+    use_case: UC-009
+    request:
+      change_type: CAPITAL | REPRESENTATIVE | ADDRESS | MEMBER
+      change_date: date
+      notification_date: date
+    response:
+      compliant: boolean
+      delay_days: integer
+    legal_basis:
+      - Article 30
+
+  - id: UC-010
+    name: Identify Revocation Risk
+    method: POST
+    path: /monitoring/revocation-risk
+    use_case: UC-010
+    request:
+      violation_records: array
+    response:
+      risk_level: LOW | MEDIUM | HIGH
+      triggering_grounds: array
+    legal_basis:
+      - Article 212
+
+  - id: UC-011
+    name: Validate Capital Asset Type
+    method: POST
+    path: /validation/capital-asset-type
+    use_case: UC-011
+    request:
+      asset_type: CASH | LAND | IP | MACHINERY | OTHER
+    response:
+      permitted: boolean
+    legal_basis:
+      - Article 34
+
+  - id: UC-012
+    name: Identify Asset Valuation Requirement
+    method: POST
+    path: /validation/asset-valuation
+    use_case: UC-012
+    request:
+      asset_type: string
+      asset_value: number
+    response:
+      valuation_required: boolean
+      valuation_method: string
+    legal_basis:
+      - Article 36

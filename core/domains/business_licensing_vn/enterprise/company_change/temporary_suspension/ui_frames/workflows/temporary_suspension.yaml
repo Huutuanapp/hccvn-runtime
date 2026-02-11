@@ -1,0 +1,131 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+status: "DRAFT – AWAITING HUMAN LEGAL REVIEW"
+
+workflow_purpose_scope:
+  title: "Workflow Purpose & Scope"
+  description:
+    - "Textual workflow description for handling temporary suspension requests."
+    - "Legal scope locked to Law 59/2020/QH14 and Decree 01/2021/NĐ-CP (Article XX placeholders)."
+    - "Structural and procedural only; no legal interpretation or approvals by AI."
+
+workflow_actors:
+  title: "Workflow Actors"
+  actors:
+    - "User: submits suspension request data and documents."
+    - "AI System: structural validation, trigger detection, audit event logging, routing to human authority."
+    - "Human Authority: performs all legal/business determinations and decisions."
+    - "Business Registration Office (BRO): receives submitted dossiers after human authorization."
+
+supported_use_cases:
+  title: "Supported Use Cases"
+  list:
+    - "UC-TS-01 Voluntary Temporary Suspension"
+    - "UC-TS-02 Temporary Suspension Due to Financial Difficulty"
+    - "UC-TS-03 Temporary Suspension Due to Force Majeure"
+    - "UC-TS-04 Temporary Suspension of Conditional Business Lines"
+    - "UC-TS-05 Temporary Suspension with Tax Obligations Pending"
+    - "UC-TS-06 Extension of Temporary Suspension Period"
+    - "UC-TS-07 Early Resumption After Suspension"
+    - "UC-TS-08 Temporary Suspension During Corporate Restructuring"
+
+pre_submission_phase:
+  title: "Pre-Submission Phase"
+  steps:
+    - "User gathers required suspension details (enterprise identifiers, intended dates, reasons)."
+    - "User prepares supporting documents (licenses, tax status, restructuring context as applicable)."
+    - "AI provides structural prompts only; no determinations."
+
+request_submission_phase:
+  title: "Request Submission Phase"
+  steps:
+    - "User submits suspension request with declared start/end dates or duration."
+    - "System records request in state DRAFT."
+    - "AI logs submission event for audit trail."
+
+document_upload_completeness:
+  title: "Document Upload & Completeness Checks"
+  steps:
+    - "User uploads supporting files."
+    - "AI checks presence/format of required documents (structural only)."
+    - "Missing mandatory documents trigger escalation flagging."
+
+ai_structural_validation_phase:
+  title: "AI Structural Validation Phase"
+  steps:
+    - "AI validates format, presence, and basic completeness of fields and attachments."
+    - "AI does not assess legality, eligibility, or approval."
+    - "Validation results recorded for audit."
+
+escalation_detection_triggers:
+  title: "Escalation Detection & Triggers"
+  rules:
+    - "Missing mandatory documents."
+    - "Ambiguous suspension duration or conflicting dates."
+    - "Pending tax obligations or unresolved tax status."
+    - "Conditional business lines or regulatory requirements present."
+    - "Suspension during corporate restructuring."
+    - "Overlapping suspension/resumption requests."
+  handling:
+    - "AI flags ESCALATED and routes to human authority when triggers present."
+    - "AI records trigger reasons; no decisions made by AI."
+
+human_authority_review:
+  title: "Human Authority Review Phase"
+  steps:
+    - "Human authority reviews escalated cases and all legal/compliance considerations."
+    - "Human authority may request additional information or clarifications."
+    - "AI only supports with structural context and audit logging."
+
+decision_recording_human_only:
+  title: "Decision Recording (Human Only)"
+  steps:
+    - "Human authority records determinations and readiness for submission."
+    - "Status transitions beyond validation are human-controlled."
+    - "AI does not approve or reject; AI records status updates."
+
+registry_submission_phase:
+  title: "Registry (BRO) Submission Phase"
+  steps:
+    - "Upon human authorization, dossier is prepared for BRO."
+    - "System marks status SUBMITTED_TO_BRO after handoff."
+    - "BRO actions are outside AI scope; AI only tracks procedural status."
+
+status_tracking_visibility:
+  title: "Status Tracking & Visibility"
+  allowed_statuses:
+    - "DRAFT"
+    - "PENDING_REVIEW"
+    - "ESCALATED"
+    - "SUBMITTED_TO_BRO"
+  notes:
+    - "No approved/rejected states; statuses are procedural milestones only."
+    - "AI may update status for structural progression; human controls escalation resolution and submission."
+
+error_exception_handling:
+  title: "Error & Exception Handling"
+  cases:
+    - "Missing documents: flag escalation; keep in PENDING_REVIEW or ESCALATED."
+    - "Ambiguous duration or conflicts: flag escalation; require human review."
+    - "System errors in upload/validation: log error, maintain state, prompt for re-upload."
+
+audit_traceability:
+  title: "Audit & Traceability"
+  requirements:
+    - "Log submissions, validations, escalations, status changes, and human determinations."
+    - "Capture actor type (AI vs HUMAN), timestamps, request IDs, trigger reasons."
+    - "Maintain append-only audit history; no deletions or in-place modifications."
+
+global_constraints_safeguards:
+  title: "Global Constraints & Safeguards"
+  rules:
+    - "No legal interpretation or approvals by AI."
+    - "Escalation is mandatory for triggers (missing documents, ambiguous duration, legal/financial flags)."
+    - "Procedural safeguards apply to all use cases UC-TS-01 through UC-TS-08."
+    - "Data handling follows least-privilege and minimal disclosure principles."
+
+versioning_maintenance:
+  title: "Versioning & Maintenance"
+  policies:
+    - "Changes to workflow text require human approval and recorded version updates."
+    - "Retain history of revisions and rationale."
+    - "Keep Article XX placeholders until human legal review provides authoritative references."

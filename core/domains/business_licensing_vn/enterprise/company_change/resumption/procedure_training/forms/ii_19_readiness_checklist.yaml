@@ -1,0 +1,24 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+readiness:
+  id: "II-19-READINESS-11A"
+  name: "Registry Submission Readiness – Resumption (II-19)"
+  procedure: "enterprise_resumption"
+  version: "DRAFT"
+  status: "documentation-only"
+  scope:
+    - "metadata reference"
+    - "structural readiness checklist"
+    - "no submission"
+    - "no legal interpretation"
+  checklist:
+    - "Identifiers verified (enterprise_code, tax_code)"
+    - "resume_date within suspension window"
+    - "Tax: no enforcement flags OR documented resolution"
+    - "Bank: account status acknowledged"
+    - "Labor/BHXH/E-Invoice: ops actions planned (if any)"
+  references:
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/form_ii_19_resumption.yaml"
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/post_resumption_tax_check.yaml"
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/post_resumption_bank_check.yaml"
+    - path: "domains/business_licensing_vn/enterprise/company_change/resumption/procedure_training/forms/post_resumption_labor_bhxh_invoice.yaml"
+  notes: "Documentation-only readiness metadata; does not alter procedural status"

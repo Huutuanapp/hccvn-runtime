@@ -1,0 +1,85 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+{
+  "case_id": "CASE-2026-001234",
+  "registration_id": null,
+  "detected_uc": "UC-01",
+  "confidence_score": 0.98,
+  "validation_passed": false,
+  "validation_errors": [
+    {
+      "rule_code": "UC01-REG-001",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 27, Khoản 1",
+      "why_failed": "Thiếu tên doanh nghiệp. Tên doanh nghiệp là thông tin bắt buộc khi đăng ký thành lập.",
+      "how_to_fix": "Nhập tên doanh nghiệp đầy đủ theo đúng quy định: không trùng tên, không vi phạm thuần phong mỹ tục.",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "company_name",
+      "expected_value": "Tên doanh nghiệp hợp lệ (không trống)",
+      "actual_value": null
+    },
+    {
+      "rule_code": "UC01-REG-002",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 30, Khoản 2",
+      "why_failed": "Thiếu vốn điều lệ. Doanh nghiệp phải công bố vốn điều lệ tại thời điểm thành lập.",
+      "how_to_fix": "Nhập số vốn điều lệ (VNĐ) mà các thành viên cam kết góp. Tối thiểu: 0 VNĐ (theo quy định mới).",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "charter_capital",
+      "expected_value": "Số tiền > 0",
+      "actual_value": null
+    },
+    {
+      "rule_code": "UC01-REG-003",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 27, Khoản 3",
+      "why_failed": "Thiếu địa chỉ trụ sở chính. Địa chỉ trụ sở chính là nơi liên hệ chính thức của doanh nghiệp.",
+      "how_to_fix": "Nhập địa chỉ trụ sở chính đầy đủ: số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố.",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "headquarters_address",
+      "expected_value": "Địa chỉ đầy đủ",
+      "actual_value": null
+    },
+    {
+      "rule_code": "UC01-REG-004",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 13",
+      "why_failed": "Thiếu người đại diện theo pháp luật. Mọi doanh nghiệp phải có ít nhất 01 người đại diện.",
+      "how_to_fix": "Chỉ định người đại diện theo pháp luật (Giám đốc/Tổng giám đốc/Chủ tịch HĐQT) với thông tin CMND/CCCD.",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "legal_representative",
+      "expected_value": "Thông tin người đại diện",
+      "actual_value": null
+    },
+    {
+      "rule_code": "UC01-REG-005",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 27, Khoản 4",
+      "why_failed": "Thiếu ngành nghề kinh doanh. Doanh nghiệp phải khai báo ngành nghề đăng ký kinh doanh.",
+      "how_to_fix": "Chọn ít nhất 01 mã ngành nghề theo Hệ thống ngành nghề kinh tế Việt Nam (VSIC 2018).",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "business_lines",
+      "expected_value": "Danh sách ngành nghề (ít nhất 1)",
+      "actual_value": null
+    }
+  ],
+  "ai_analysis": {
+    "detected_uc_type": "UC-01",
+    "uc_name": "Đăng ký thành lập doanh nghiệp",
+    "confidence": 0.98,
+    "reasons": [
+      "Không có registration_id → Doanh nghiệp chưa thành lập",
+      "Đây là hồ sơ đăng ký mới"
+    ],
+    "detected_fields": {},
+    "rule_version": "V2_2025",
+    "processed_at": "2026-01-02T08:30:00Z"
+  },
+  "status": "VALIDATION_FAILED",
+  "created_at": "2026-01-02T08:25:12Z",
+  "updated_at": "2026-01-02T08:30:00Z"
+}

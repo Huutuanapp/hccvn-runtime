@@ -1,0 +1,26 @@
+copilot:
+  mode: locked
+  entrypoint: tools/governance_authoritative.ps1
+  allow_chat: false
+  allow_free_generation: false
+  allow_root_write: false
+  allow_uncategorized_files: false
+  require_bilingual_docs: true
+
+  governance_defaults:
+    profile: production
+    fail_hard: true
+    bilingual: true
+    output_dir: audit
+    flags:
+      - validate_docker
+      - validate_compose
+      - validate_helm
+      - validate_openapi
+      - generate_canonical_map
+      - generate_diff_report
+
+  ci_profiles:
+    - development
+    - staging
+    - production

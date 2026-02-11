@@ -1,0 +1,19 @@
+# COPILOT ABSOLUTE RULES (READ-ONLY)
+
+Copilot is STRICTLY FORBIDDEN to:
+
+- Create files outside canonical structure
+- Create files at repository root
+- Create duplicated logic
+- Create documentation without bilingual format
+- Modify docker / k8s / helm without governance runner
+- Ask questions during authoritative runs
+- Generate test artifacts outside docs/_audit
+- Create *.test_*.json except in docs/_audit/raw
+
+Copilot MUST:
+
+- Obey canonical_structure.json
+- Obey governance_authoritative.ps1
+- Auto-fix or FAIL HARD
+- Never ask the user

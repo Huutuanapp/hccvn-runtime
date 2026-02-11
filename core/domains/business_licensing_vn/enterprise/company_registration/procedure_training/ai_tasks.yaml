@@ -1,0 +1,220 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+ai_tasks_version: 1.0
+domain: business_licensing_vn
+procedure: enterprise_company_registration
+status: SPEC_ONLY_NO_AUTOMATION
+
+principles:
+  - AI is a support tool only
+  - AI must never approve, conclude, or submit
+  - All outputs require human confirmation
+  - Every task must be auditable and reversible
+
+ai_capabilities:
+  allowed:
+    - validate_inputs
+    - compare_against_checklist
+    - detect_missing_information
+    - detect_risk_patterns
+    - monitor_deadlines
+    - generate_explanations
+  forbidden:
+    - legal_interpretation
+    - legal_approval
+    - authority_submission
+    - autonomous_decision
+
+human_control:
+  mandatory_review_for:
+    - any CRITICAL flag
+    - any legal ambiguity
+    - final submission
+    - exception handling
+
+tasks:
+
+  - task_id: AT-001
+    name: Applicant Eligibility Validation
+    related_use_case: UC-001
+    purpose: Detect prohibited applicant categories
+    input:
+      - applicant_profile
+    process:
+      - Compare applicant attributes against prohibited categories checklist
+    output:
+      - eligibility_status
+      - flagged_categories
+    ai_action: FLAG_ONLY
+    human_action_required: true
+    legal_basis:
+      - Law 59/2020/QH14 Article 17
+
+  - task_id: AT-002
+    name: Entity Type Structure Validation
+    related_use_case: UC-002
+    purpose: Validate enterprise type structural constraints
+    input:
+      - entity_type
+      - member_count
+    process:
+      - Match entity type with allowed member count ranges
+    output:
+      - valid_structure
+      - violated_constraints
+    ai_action: VALIDATE_ONLY
+    human_action_required: true
+
+  - task_id: AT-003
+    name: Application Form Completeness Check
+    related_use_case: UC-003
+    purpose: Detect missing or incomplete registration fields
+    input:
+      - application_form
+    process:
+      - Compare submitted fields against required fields checklist
+    output:
+      - completeness_status
+      - missing_fields
+    ai_action: VALIDATE_ONLY
+    human_action_required: false
+
+  - task_id: AT-004
+    name: Company Charter Structure Validation
+    related_use_case: UC-004
+    purpose: Validate mandatory charter sections
+    input:
+      - charter_document
+    process:
+      - Check presence of mandatory charter sections
+    output:
+      - structure_valid
+      - missing_sections
+    ai_action: VALIDATE_ONLY
+    human_action_required: true
+
+  - task_id: AT-005
+    name: Enterprise Name Risk Detection
+    related_use_case: UC-005
+    purpose: Detect naming conflicts or prohibited patterns
+    input:
+      - proposed_enterprise_name
+    process:
+      - Compare name against prohibited patterns list
+    output:
+      - name_validity
+      - conflict_patterns
+    ai_action: FLAG_ONLY
+    human_action_required: true
+
+  - task_id: AT-006
+    name: Member Documentation Completeness
+    related_use_case: UC-006
+    purpose: Detect missing member documentation
+    input:
+      - member_list
+    process:
+      - Verify identity and capital commitment presence
+    output:
+      - documentation_complete
+      - undocumented_members
+    ai_action: VALIDATE_ONLY
+    human_action_required: false
+
+  - task_id: AT-007
+    name: Capital Contribution Deadline Monitoring
+    related_use_case: UC-007
+    purpose: Monitor statutory capital contribution deadlines
+    input:
+      - registration_date
+      - registered_capital
+      - contributed_capital
+    process:
+      - Calculate remaining days vs legal deadline
+    output:
+      - deadline_status
+      - days_remaining
+    ai_action: MONITOR_ONLY
+    human_action_required: true
+    escalation:
+      levels:
+        - WARNING
+        - CRITICAL
+
+  - task_id: AT-008
+    name: Authority SLA Monitoring
+    related_use_case: UC-008
+    purpose: Monitor processing time compliance
+    input:
+      - submission_date
+    process:
+      - Compare elapsed days against SLA threshold
+    output:
+      - sla_status
+      - breach_indicator
+    ai_action: MONITOR_ONLY
+    human_action_required: true
+
+  - task_id: AT-009
+    name: Enterprise Change Notification Compliance
+    related_use_case: UC-009
+    purpose: Detect late or missing change notifications
+    input:
+      - change_event
+    process:
+      - Compare change date with notification date
+    output:
+      - compliance_status
+      - delay_days
+    ai_action: FLAG_ONLY
+    human_action_required: true
+
+  - task_id: AT-010
+    name: Revocation Risk Detection
+    related_use_case: UC-010
+    purpose: Detect revocation risk patterns
+    input:
+      - violation_history
+    process:
+      - Match violations against revocation grounds
+    output:
+      - risk_level
+      - triggering_grounds
+    ai_action: FLAG_ONLY
+    human_action_required: true
+
+  - task_id: AT-011
+    name: Capital Asset Type Validation
+    related_use_case: UC-011
+    purpose: Validate permitted capital asset types
+    input:
+      - asset_type
+    process:
+      - Compare asset type against permitted list
+    output:
+      - permitted
+    ai_action: VALIDATE_ONLY
+    human_action_required: false
+
+  - task_id: AT-012
+    name: Asset Valuation Requirement Detection
+    related_use_case: UC-012
+    purpose: Detect mandatory asset valuation cases
+    input:
+      - asset_details
+    process:
+      - Compare asset type and value against valuation rules
+    output:
+      - valuation_required
+      - required_method
+    ai_action: FLAG_ONLY
+    human_action_required: true
+
+audit:
+  required:
+    - task_id
+    - input_reference
+    - output_summary
+    - ai_action
+    - human_decision
+    - timestamp
+  retention_policy: GOVERNMENT_STANDARD

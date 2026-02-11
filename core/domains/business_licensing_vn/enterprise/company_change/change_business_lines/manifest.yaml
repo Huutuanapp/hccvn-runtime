@@ -1,0 +1,33 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+procedure_id: enterprise_company_registration
+procedure_name: Đăng ký thành lập doanh nghiệp
+company_types:
+  - tnhh_1tv
+  - tnhh_2tv
+
+authority:
+  primary: Phòng Đăng ký kinh doanh – Sở KH&ĐT
+  coordination:
+    - Cơ quan Thuế
+    - Cơ quan Khắc dấu (nếu áp dụng)
+
+legal_basis:
+  - Law on Enterprises 2020
+  - Decree 01/2021/ND-CP
+  - Circular 01/2021/TT-BKHDT
+
+sla_days: 3
+online_supported: true
+
+outputs:
+  - Giấy chứng nhận đăng ký doanh nghiệp
+  - Mã số doanh nghiệp (đồng thời là MST)
+
+ai_policy:
+  allowed:
+    - eligibility_check
+    - document_completeness_check
+    - form_guidance
+  forbidden:
+    - approval
+    - legal_conclusion

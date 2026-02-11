@@ -1,0 +1,47 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+{
+  "case_id": "CASE-2026-005678",
+  "registration_id": "0123456789",
+  "detected_uc": "UC-02",
+  "confidence_score": 0.97,
+  "validation_passed": false,
+  "validation_errors": [
+    {
+      "rule_code": "UC02-AME-CAPITAL",
+      "law_name": "Luật Doanh nghiệp 2020",
+      "article": "Điều 47",
+      "why_failed": "Thông tin thay đổi vốn điều lệ không đúng định dạng. Cần có: vốn cũ, vốn mới, phương thức thay đổi.",
+      "how_to_fix": "Cung cấp JSON với các trường: old_capital (số tiền cũ), new_capital (số tiền mới), change_method (tăng/giảm).",
+      "rule_version": "V2_2025",
+      "severity": "ERROR",
+      "field_name": "charter_capital_change",
+      "expected_value": "Object {old_capital, new_capital, change_method}",
+      "actual_value": "<class 'str'>"
+    }
+  ],
+  "ai_analysis": {
+    "detected_uc_type": "UC-02",
+    "uc_name": "Thay đổi thông tin đăng ký doanh nghiệp",
+    "confidence": 0.97,
+    "reasons": [
+      "Có registration_id: 0123456789 → Doanh nghiệp đã thành lập",
+      "Phát hiện thay đổi vốn điều lệ (charter_capital_change)"
+    ],
+    "detected_fields": {
+      "charter_capital_change": "present"
+    },
+    "amendment_types": [
+      "CAPITAL_CHANGE"
+    ],
+    "rule_version": "V2_2025",
+    "processed_at": "2026-01-02T09:15:00Z"
+  },
+  "request_data": {
+    "registration_id": "0123456789",
+    "company_name": "CÔNG TY TNHH ABC",
+    "charter_capital_change": "5000000000"
+  },
+  "status": "VALIDATION_FAILED",
+  "created_at": "2026-01-02T09:10:12Z",
+  "updated_at": "2026-01-02T09:15:00Z"
+}

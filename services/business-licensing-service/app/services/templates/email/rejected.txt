@@ -1,0 +1,174 @@
+THÔNG BÁO TỪ CHỐI HỒ SƠ – ĐƠN ĐĂNG KÝ DOANH NGHIỆP
+
+Kính gửi: {applicant_name}
+
+Phòng Đăng ký kinh doanh thông báo kết quả xử lý hồ sơ như sau:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THÔNG TIN HỒ SƠ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mã hồ sơ:          {procedure_id}
+Loại thủ tục:      {procedure_type}
+Ngày nộp:          {submission_date}
+Người đại diện:    {representative_name}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KẾT QUẢ XỬ LÝ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ HỒ SƠ BỊ TỪ CHỐI
+
+Hồ sơ của Quý vị không được chấp thuận do các lý do sau:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LÝ DO TỪ CHỐI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{deficiency_list}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GHI CHÚ PHÁP LÝ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{legal_notes}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUYỀN KHIẾU NẠI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nếu Quý vị không đồng ý với quyết định này, Quý vị có quyền:
+
+1. Khiếu nại lên Giám đốc Sở Kế hoạch và Đầu tư trong vòng 30 ngày kể từ ngày nhận thông báo này.
+2. Khởi kiện tại Tòa án hành chính theo quy định của pháp luật.
+
+THỜI HẠN KHIẾU NẠI:
+- Trong vòng 30 ngày kể từ ngày: {notification_date}
+
+CÁCH THỨC KHIẾU NẠI:
+- Nộp đơn khiếu nại bằng văn bản tại Bộ phận Một cửa
+- Hoặc gửi qua đường bưu điện đến:
+  
+  Sở Kế hoạch và Đầu tư
+  [Địa chỉ]
+  
+- Đơn khiếu nại phải nêu rõ: lý do khiếu nại, yêu cầu cụ thể, chữ ký và họ tên người khiếu nại
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NỘP LẠI HỒ SƠ MỚI (NẾU MUỐN)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quý vị có thể nộp lại hồ sơ mới sau khi khắc phục các lý do từ chối nêu trên.
+
+HƯỚNG DẪN NỘP LẠI:
+- Chuẩn bị đầy đủ tài liệu theo quy định
+- Khắc phục các lý do từ chối
+- Nộp hồ sơ mới qua Cổng Dịch vụ công hoặc trực tiếp tại Bộ phận Một cửa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIÊN HỆ HỖ TRỢ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Nếu Quý vị cần giải thích chi tiết hoặc hỗ trợ, vui lòng liên hệ:
+
+Phòng Đăng ký kinh doanh
+Điện thoại: 1900 xxxx
+Email: support@hccvn.gov.vn
+Giờ làm việc: 8:00 - 17:00 (Thứ 2 - Thứ 6)
+
+Trân trọng,
+Phòng Đăng ký kinh doanh
+Sở Kế hoạch và Đầu tư
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 Đây là email tự động. Vui lòng không trả lời email này.
+🔒 Thông tin này chỉ dành cho người nhận. Nếu nhận nhầm, vui lòng xóa.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NOTIFICATION OF APPLICATION REJECTION – BUSINESS REGISTRATION
+
+Dear {applicant_name},
+
+The Business Registration Department notifies you of the following application result:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+APPLICATION INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Application ID:    {procedure_id}
+Procedure Type:    {procedure_type}
+Submission Date:   {submission_date}
+Representative:    {representative_name}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESULT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ APPLICATION REJECTED
+
+Your application has not been approved due to the following reasons:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REASONS FOR REJECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{deficiency_list}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LEGAL NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+{legal_notes}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RIGHT TO APPEAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If you disagree with this decision, you have the right to:
+
+1. File a complaint to the Director of the Department of Planning and Investment within 30 days from the date of receiving this notification.
+2. File a lawsuit at the Administrative Court as prescribed by law.
+
+COMPLAINT DEADLINE:
+- Within 30 days from: {notification_date}
+
+HOW TO FILE A COMPLAINT:
+- Submit a written complaint at the One-Stop-Shop
+- Or send via postal mail to:
+  
+  Department of Planning and Investment
+  [Address]
+  
+- The complaint must state clearly: reasons for complaint, specific requests, signature and full name of complainant
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESUBMIT NEW APPLICATION (IF DESIRED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You may submit a new application after addressing the reasons for rejection stated above.
+
+RESUBMISSION INSTRUCTIONS:
+- Prepare all required documents as prescribed
+- Address all reasons for rejection
+- Submit new application via Public Service Portal or in person at One-Stop-Shop
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUPPORT CONTACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For detailed explanation or assistance, please contact:
+
+Business Registration Department
+Phone: 1900 xxxx
+Email: support@hccvn.gov.vn
+Working Hours: 8:00 AM - 5:00 PM (Monday - Friday)
+
+Best regards,
+Business Registration Department
+Department of Planning and Investment
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 This is an automated email. Please do not reply.
+🔒 This information is confidential. If received in error, please delete.

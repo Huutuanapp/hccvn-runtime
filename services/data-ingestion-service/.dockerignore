@@ -1,0 +1,25 @@
+# Docker build ignore file
+# EN: Files to exclude from Docker context
+# VI: Các tệp bị loại trừ khỏi ngữ cảnh Docker
+
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.env.local
+.git
+.gitignore
+.dockerignore
+README.md
+docs/
+tests/
+logs/
+data/uploads/
+.vscode
+.idea
+*.egg-info
+.pytest_cache

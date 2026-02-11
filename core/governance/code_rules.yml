@@ -1,0 +1,27 @@
+# Code Consistency Rules for HCCVN-AI
+# This ruleset defines allowed patterns and violations for the codebase
+
+rules:
+  imports:
+    # tfy.* imports are allowed within HCCVN-AI services
+    allowed_patterns:
+      - "tfy.*"
+    # Patterns that will trigger violations
+    forbidden_patterns: []
+
+  code_quality:
+    # Debug print statements are not allowed in production code
+    forbidden_patterns:
+      - "print\\("
+    # Exceptions: allowed in scripts/ directory, test files, and verify scripts
+    exceptions:
+      - "**/scripts/**"
+      - "**/tests/**"
+      - "**/*_test.py"
+      - "**/conftest.py"
+      - "**/verify_*.py"
+      - "**/alembic/**"
+
+# Phase and enforcement level
+phase: "code"
+enforcement: "strict"

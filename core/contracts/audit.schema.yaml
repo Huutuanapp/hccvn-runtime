@@ -1,0 +1,205 @@
+# GOVERNED_BY_SSOT: GOVERNANCE_FROZEN.md
+# AUDIT EVENT SCHEMA
+# File: core/contracts/audit.schema.yaml
+# Status: GOVERNANCE-LOCKED
+# Authority: docs/AI_AGENT_OBSERVABILITY_AND_AUDIT.md
+# Purpose: Define immutable audit event structure for all AI agent executions
+
+# EN: This schema enforces full traceability and auditability for every AI decision
+# VI: Schema này ép buộc khả năng truy vết và kiểm toán đầy đủ cho mọi quyết định AI
+
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "https://hccvn-ai.gov.vn/schemas/audit-event.schema.json"
+title: "Audit Event Schema"
+description: "Immutable audit event for AI agent execution and human decisions"
+type: object
+
+required:
+  - trace_id
+  - span_id
+  - event_type
+  - actor_type
+  - action
+  - result
+  - policy_version
+  - timestamp
+
+properties:
+  trace_id:
+    type: string
+    format: uuid
+    description: "Root trace ID for request (UUID v4)"
+    examples:
+      - "123e4567-e89b-12d3-a456-426614174000"
+
+  span_id:
+    type: string
+    format: uuid
+    description: "Agent execution span ID (UUID v4)"
+    examples:
+      - "987fcdeb-51a2-43d7-9f12-1234567890ab"
+
+  event_type:
+    type: string
+    description: "Event type (e.g., AGENT_EXECUTED, ORCHESTRATION_COMPLETED, HUMAN_DECISION)"
+    enum:
+      - AGENT_EXECUTED
+      - AGENT_ERROR
+      - ORCHESTRATION_STARTED
+      - ORCHESTRATION_COMPLETED
+      - ORCHESTRATION_FAILED
+      - HUMAN_DECISION
+      - GOVERNANCE_VIOLATION
+      - POLICY_CHECK
+    examples:
+      - "AGENT_EXECUTED"
+
+  actor_type:
+    type: string
+    description: "Type of actor performing action"
+    enum:
+      - HUMAN
+      - AI
+      - SYSTEM
+    examples:
+      - "AI"
+
+  actor_id:
+    type: string
+    format: uuid
+    description: "Actor UUID (null for SYSTEM actors)"
+    nullable: true
+    examples:
+      - "abc12345-6789-4def-0123-456789abcdef"
+
+  agent_id:
+    type: string
+    description: "Agent identifier (if applicable)"
+    nullable: true
+    examples:
+      - "validation_agent_v1"
+
+  agent_version:
+    type: string
+    description: "Agent version (semantic versioning)"
+    nullable: true
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+    examples:
+      - "1.0.0"
+
+  action:
+    type: string
+    description: "Action performed (uppercase)"
+    minLength: 1
+    maxLength: 100
+    examples:
+      - "EXECUTE_VALIDATION_AGENT"
+      - "ORCHESTRATE"
+      - "HUMAN_APPROVE"
+
+  result:
+    type: string
+    description: "Action result"
+    enum:
+      - SUCCESS
+      - FAILURE
+    examples:
+      - "SUCCESS"
+
+  reasoning:
+    type: string
+    description: "Explanation/reasoning for action (mandatory for explainability)"
+    nullable: true
+    maxLength: 5000
+    examples:
+      - "Validation passed: All required fields present and valid"
+
+  input_hash:
+    type: string
+    description: "SHA256 hash of input data (for immutability verification)"
+    nullable: true
+    pattern: "^[a-f0-9]{64}$"
+    examples:
+      - "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+  output_hash:
+    type: string
+    description: "SHA256 hash of output data (for immutability verification)"
+    nullable: true
+    pattern: "^[a-f0-9]{64}$"
+    examples:
+      - "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca7"
+
+  latency_ms:
+    type: integer
+    description: "Execution latency in milliseconds"
+    nullable: true
+    minimum: 0
+    examples:
+      - 245
+
+  confidence:
+    type: number
+    description: "Confidence score (0.0-1.0)"
+    nullable: true
+    minimum: 0.0
+    maximum: 1.0
+    examples:
+      - 0.87
+
+  policy_version:
+    type: string
+    description: "Governance policy version (ISO 8601 date)"
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+    examples:
+      - "2026-01-24"
+
+  timestamp:
+    type: string
+    format: date-time
+    description: "Event timestamp (ISO 8601 UTC)"
+    examples:
+      - "2026-01-24T10:30:45.123456Z"
+
+  context_snapshot:
+    type: object
+    description: "Immutable context snapshot (for replay)"
+    additionalProperties: true
+    examples:
+      - request_id: "123e4567-e89b-12d3-a456-426614174000"
+        actor_id: "abc12345-6789-4def-0123-456789abcdef"
+        payload_ref: "doc_bundle_2026_001"
+
+additionalProperties: false
+
+# GOVERNANCE RULES:
+# 1. Audit events are APPEND-ONLY (no updates, no deletes)
+# 2. All fields marked required MUST be present
+# 3. actor_type=HUMAN requires actor_id (not null)
+# 4. actor_type=AI requires agent_id and agent_version
+# 5. Every AI execution MUST emit audit event
+# 6. Audit events MUST be immutable after creation
+# 7. timestamp MUST be in UTC
+# 8. policy_version MUST match current governance version
+
+examples:
+  - trace_id: "123e4567-e89b-12d3-a456-426614174000"
+    span_id: "987fcdeb-51a2-43d7-9f12-1234567890ab"
+    event_type: "AGENT_EXECUTED"
+    actor_type: "AI"
+    actor_id: null
+    agent_id: "validation_agent_v1"
+    agent_version: "1.0.0"
+    action: "EXECUTE_VALIDATION_AGENT"
+    result: "SUCCESS"
+    reasoning: "Validation passed: All required fields present and valid"
+    input_hash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    output_hash: "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca7"
+    latency_ms: 245
+    confidence: 0.87
+    policy_version: "2026-01-24"
+    timestamp: "2026-01-24T10:30:45.123456Z"
+    context_snapshot:
+      request_id: "123e4567-e89b-12d3-a456-426614174000"
+      actor_id: "abc12345-6789-4def-0123-456789abcdef"
+      payload_ref: "doc_bundle_2026_001"
