@@ -34,7 +34,7 @@ PyPDF2==3.0.1
 # python-docx: Microsoft Word document processing
 python-docx==1.1.0
 # Pillow: Image processing library
-Pillow==10.2.0
+Pillow==12.1.1
 
 # NLP Processing (Placeholder - will use rule-based for now)
 # spaCy: Industrial-strength NLP
@@ -42,7 +42,7 @@ Pillow==10.2.0
 
 # File Upload
 # python-multipart: Multipart form data parsing for file uploads
-python-multipart==0.0.6
+python-multipart==0.0.22
 
 # Date/Time
 # python-dateutil: Extensions to standard datetime module
